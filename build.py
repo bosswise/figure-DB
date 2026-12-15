@@ -1,0 +1,1073 @@
+#!/usr/bin/env python3
+"""피규어 박물관 정적 빌드: 시트 스냅샷/CSV -> 검증 -> 정적 사이트.
+
+사람이 숫자를 타이핑하지 않게, uid는 시트 A열 값을 고정 uid로 사용한다.
+사용법:
+  python3 build.py                      # data/sheet_snapshot_raw.json 사용
+  python3 build.py --csv sheet.csv      # 게시 CSV 파일 사용
+  SHEET_CSV_URL=... python3 build.py --csv-url   # 자동화용
+"""
+import argparse, csv, difflib, html, io, json, os, re, shutil, sys, urllib.request
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ORIG_IMAGES = ROOT.parent / "extracted" / "figure-DB-main" / "images"
+
+FIELDS = ["uid","manufacturer","series","character","scale","original_price","limited",
+          "position","image","memo","category","image_page","real_name","release_date",
+          "search_keyword","mania_price_raw","live_price_raw","mania_engine","_s",
+          "affiliate_link","donor","english_name"]
+
+SHOPS = [
+    ("매니아하우스", "https://maniahouse.co.kr/product/search.html?keyword={q}"),
+    ("코믹스아트", "https://comics-art.co.kr/product/search.html?keyword={q}"),
+    ("피규어프레소", "https://figurepresso.com/product/search.html?keyword={q}"),
+    ("알라딘", "https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&SearchWord={q}"),
+    ("아미아미", "https://www.amiami.com/eng/search/list/?s_keywords={q_en}"),
+    ("만다라케", "https://order.mandarake.co.jp/order/listPage/list.xhtml?keyword={q}"),
+]
+
+# 표시용 라벨 매핑 (데이터 원본값은 바꾸지 않는다. docs/design_theme.md)
+POS_LABEL = {"Nendoroid": "넨도로이드", "Scale": "스케일", "figma": "피그마", "Mini": "미니",
+             "plastic model": "프라모델", "Goods": "굿즈", "Noodle Stopper": "누들 스토퍼",
+             "Action": "액션", "Hyper Body": "하이퍼 바디", "Look-up": "룩업",
+             "Action figure": "액션 피규어"}
+CAT_LABEL = {"Anime": "애니메이션", "ANIME": "애니메이션", "Game": "게임",
+             "VOCALOID": "보컬로이드", "Vocaloid": "보컬로이드", "Original": "오리지널",
+             "ETC": "기타", "VTuber": "버튜버"}
+# 카테고리 대소문자 변형 정규화 (빌드 단계 매핑, 시트 원본은 바꾸지 않는다).
+# ANIME 49건 -> Anime, Vocaloid 86건 -> VOCALOID 로 합쳐 패싯이 갈라지지 않게 한다.
+# 시리즈 표기 변형(하츠네미쿠/하츠네 미쿠 등)은 합치지 않고
+# data/normalization_suggestions.json 제안 목록으로만 남긴다.
+CATEGORY_CANONICAL = {"anime": "Anime", "game": "Game", "vocaloid": "VOCALOID",
+                      "original": "Original", "etc": "ETC", "vtuber": "VTuber"}
+
+def canonical_category(value):
+    v = clean(value)
+    return CATEGORY_CANONICAL.get(v.casefold(), v)
+FONT_LINKS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
+              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
+THEME_SCRIPT = ("<script>document.documentElement.dataset.theme=localStorage.getItem('theme')"
+                "||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>")
+
+# 회원 시스템(Supabase) 설정: config/supabase.json의 publishable key는 공개용이다.
+# 보안은 DB RLS 정책(supabase/schema.sql)이 담당한다. secret key는 넣지 않는다.
+def load_supabase_config():
+    p = ROOT / "config" / "supabase.json"
+    if not p.exists():
+        return {}
+    try:
+        cfg = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    if cfg.get("supabase_url") and cfg.get("supabase_publishable_key"):
+        return {"url": cfg["supabase_url"].rstrip("/"), "key": cfg["supabase_publishable_key"]}
+    return {}
+
+SUPABASE = load_supabase_config()
+
+# 도감 보강 확정분: scripts/apply_enrichment.py가 검수 결정 JSON을 받아
+# data/enrichment_approved.json을 만들면 그 uid만 상세 페이지에 공식 제원·
+# 사진 갤러리가 붙는다. 파일이 없으면 기존 빌드와 동일하다.
+# ENRICHMENT_APPROVED_PATH로 경로를 바꿀 수 있다(미리보기·용량 측정용).
+def load_enrichment_approved():
+    p = Path(os.environ.get("ENRICHMENT_APPROVED_PATH",
+                            ROOT / "data" / "enrichment_approved.json"))
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    return {int(k): v for k, v in data.items()}
+
+ENRICHMENT = load_enrichment_approved()
+
+def enrichment_section(it):
+    """검수 확정된 보강 제원·공식 사진 갤러리. 미확정 uid는 빈 문자열."""
+    rec = ENRICHMENT.get(it["uid"])
+    if not rec:
+        return ""
+    off = rec.get("official") or {}
+    price = off.get("price_raw") or (
+        f"{off['price']:,} {off.get('price_currency') or ''}".strip()
+        if isinstance(off.get("price"), (int, float)) else "")
+    release = off.get("original_release_month") or off.get("release_month") or ""
+    rerelease = ", ".join(off.get("rerelease_months") or [])
+    rows = [("공식 제목", off.get("title")), ("공식 시리즈", off.get("series_official")),
+            ("공식 제조사", off.get("manufacturer_official")),
+            ("공식 가격", price), ("공식 발매월", release),
+            ("재판월", rerelease),
+            ("높이", f"{off['height_mm']}mm" if off.get("height_mm") else ""),
+            ("스케일", off.get("scale_ratio")), ("소재", off.get("material")),
+            ("원형", off.get("sculptor")), ("협력", off.get("cooperation")),
+            ("사양", off.get("specifications")), ("JAN", off.get("jan")),
+            ("저작권 표기", off.get("copyright"))]
+    spec = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>"
+                   for k, v in rows if v not in (None, ""))
+    imgs = [i for i in (rec.get("images") or []) if i.get("source_url")][:6]
+    gallery = ""
+    if imgs:
+        cells = "".join(
+            f'<a href="{esc(i["source_url"])}" target="_blank" rel="noopener">'
+            f'<img loading="lazy" src="{esc(i["source_url"])}" '
+            f'alt="{esc(it["character"])} 공식 사진 {n + 1}"></a>'
+            for n, i in enumerate(imgs))
+        gallery = f'<div class="official-gallery">{cells}</div>'
+    attribution = next((i.get("attribution") for i in imgs if i.get("attribution")), "")
+    source = rec.get("source_url") or ""
+    credit = esc(attribution) if attribution else "제조사 공식 제품 페이지"
+    if source:
+        credit += (f' · <a href="{esc(source)}" target="_blank" rel="noopener">'
+                   f'공식 페이지에서 확인</a>')
+    return f"""<section class="enrichment">
+<h3>공식 제원 · Official Specifications</h3>
+<dl class="spec">{spec}</dl>
+{gallery}
+<div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>{credit}
+<span class="takedown">사진·정보의 권리는 각 제조사와 원작 권리자에게 있습니다.</span></div>
+</section>"""
+
+def member_scripts(prefix="", community=False):
+    if not SUPABASE:
+        return ""
+    out = (f'<script src="{prefix}assets/member-config.js"></script>\n'
+           f'<script src="{prefix}assets/member.js" data-prefix="{prefix}"></script>')
+    if community:
+        out += f'\n<script src="{prefix}assets/community.js"></script>'
+    return out
+
+def esc(s): return html.escape(str(s if s is not None else ""), quote=True)
+def clean(s): return str(s if s is not None else "").strip()
+def to_int(s):
+    s = re.sub(r"[^0-9-]", "", str(s or ""))
+    try: return int(s)
+    except ValueError: return None
+
+def load_rows(args):
+    if args.csv_url:
+        url = os.environ.get("SHEET_CSV_URL", "")
+        if not url: sys.exit("SHEET_CSV_URL 환경변수가 없습니다.")
+        text = urllib.request.urlopen(url, timeout=60).read().decode("utf-8-sig")
+        rows = list(csv.reader(io.StringIO(text)))
+    elif args.csv:
+        rows = list(csv.reader(open(args.csv, encoding="utf-8-sig", newline="")))
+    else:
+        data = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+        rows = data["values"]
+    header, body = rows[0], rows[1:]
+    items = []
+    for r in body:
+        r = list(r) + [""] * (len(FIELDS) - len(r))
+        d = dict(zip(FIELDS, r[:len(FIELDS)]))
+        if not clean(d["uid"]) and not clean(d["character"]):
+            continue
+        images = [x.strip() + ".jpg" for x in clean(d["image"]).split(",") if x.strip()]
+        year = clean(d["release_date"])[:4]
+        items.append({
+            "uid": to_int(d["uid"]),
+            "manufacturer": clean(d["manufacturer"]), "series": clean(d["series"]),
+            "character": clean(d["character"]), "scale": clean(d["scale"]),
+            "original_price": to_int(d["original_price"]),
+            "limited": clean(d["limited"]).upper() == "TRUE",
+            "position": clean(d["position"]), "images": images,
+            "memo": clean(d["memo"]), "category": canonical_category(d["category"]),
+            "image_page": to_int(d["image_page"]), "real_name": clean(d["real_name"]),
+            "release_date": clean(d["release_date"]),
+            "year": int(year) if year.isdigit() else None,
+            "search_keyword": clean(d["search_keyword"]),
+            "donor": clean(d["donor"]), "english_name": clean(d["english_name"]),
+            "_affiliate_link": clean(d["affiliate_link"]),
+            "_mania_price_raw": clean(d["mania_price_raw"]),
+        })
+    return header, items
+
+def norm_key(s):
+    return re.sub(r"[\s\-_·./()]+", "", str(s)).casefold()
+
+def normalization_suggestions(items):
+    out = {}
+    for field in ["series", "manufacturer", "category", "position"]:
+        groups = defaultdict(Counter)
+        for it in items:
+            v = it[field]
+            if v: groups[norm_key(v)][v] += 1
+        sugg = []
+        for key, counter in sorted(groups.items()):
+            if len(counter) > 1:
+                canonical = counter.most_common(1)[0][0]
+                sugg.append({"suggested_canonical": canonical,
+                             "variants": dict(counter.most_common()),
+                             "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요"})
+        out[field] = sugg
+    # 제조사 오타 후보 (편집 유사도) — 제안만 하고 합치지 않는다
+    makers = Counter(it["manufacturer"] for it in items if it["manufacturer"])
+    cand = []
+    names = sorted(makers)
+    for i, a in enumerate(names):
+        for b in names[i+1:]:
+            if norm_key(a) == norm_key(b): continue
+            ratio = difflib.SequenceMatcher(None, a.casefold(), b.casefold()).ratio()
+            if ratio >= 0.72:
+                cand.append({"pair": [a, b], "counts": [makers[a], makers[b]],
+                             "similarity": round(ratio, 3),
+                             "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것"})
+    out["manufacturer_typo_candidates"] = sorted(cand, key=lambda x: -x["similarity"])
+    return out
+
+def validate(items, images_dir):
+    uids = [it["uid"] for it in items]
+    uid_counter = Counter(uids)
+    files = set()
+    if images_dir and Path(images_dir).is_dir():
+        files = {p.name for p in Path(images_dir).iterdir()
+                 if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")}
+    if not files:
+        # GitHub Actions처럼 원본 JPG 폴더가 없는 환경: 최적화 WebP 존재 여부로
+        # 없는 사진을 판정한다. 이게 없으면 없는 사진이 깨진 이미지로 게시된다.
+        thumb_dir = ROOT / "optimized_images" / "thumb"
+        if thumb_dir.is_dir():
+            files = {p.stem + ".jpg" for p in thumb_dir.glob("*.webp")}
+    referenced = [img for it in items for img in it["images"]]
+    ref_set = set(referenced)
+    dup_key = Counter((it["manufacturer"], it["series"], it["character"], it["scale"]) for it in items)
+    report = {
+        "total_items": len(items),
+        "uid_min": min([u for u in uids if u is not None], default=None),
+        "uid_max": max([u for u in uids if u is not None], default=None),
+        "uid_missing_values": [it["character"] for it in items if it["uid"] is None],
+        "uid_duplicates": sorted([u for u, c in uid_counter.items() if c > 1 and u is not None]),
+        "uid_gaps": sorted(set(range(min(uids), max(uids) + 1)) - set(uids)) if uids and None not in uids else [],
+        "items_without_image": [it["uid"] for it in items if not it["images"]],
+        "referenced_images": len(referenced),
+        "referenced_unique_images": len(ref_set),
+        "missing_image_files": sorted(ref_set - files) if files else [],
+        "orphan_image_files": sorted(files - ref_set) if files else [],
+        "image_files_on_disk": len(files),
+        "duplicate_rows": [{"key": list(k), "count": c} for k, c in sorted(dup_key.items()) if c > 1],
+        "duplicate_row_groups": sum(1 for c in dup_key.values() if c > 1),
+        "duplicate_row_excess": sum(c - 1 for c in dup_key.values() if c > 1),
+        "empty_fields": {f: sum(1 for it in items if not it.get(f))
+                         for f in ["manufacturer","series","character","category","release_date","real_name"]},
+        "mania_price_nonempty": sum(1 for it in items if it["_mania_price_raw"]),
+        "affiliate_link_mismatches": [
+            {"uid": it["uid"], "link": it["_affiliate_link"]}
+            for it in items
+            if it["_affiliate_link"] and not it["_affiliate_link"].endswith(f"/figures/{it['uid']}.html")
+        ],
+    }
+    report["affiliate_link_mismatch_count"] = len(report["affiliate_link_mismatches"])
+    return report
+
+def legacy_maps(items):
+    # 옛 items/N.html (원본 행 순서 0부터) -> uid (행 순서 기준 N+1번째 항목)
+    old_items = {str(i): it["uid"] for i, it in enumerate(items)}
+    # 옛 ?id=N (이미지 있는 행만 남긴 뒤 재번호) -> uid
+    old_query = {str(i): it["uid"] for i, it in enumerate([x for x in items if x["images"]])}
+    return {"old_items": old_items, "old_query_id": old_query}
+
+# --- 사진 출처 표기 (docs/photo_policy.md) ---
+# 게시 데이터의 출처는 data/photo_credits.json 사이드카가 담당한다.
+# 수집 후보(candidates.jsonl images[])·보강 스테이징(enrich_official.py images[])의
+# source_url/page_url/attribution/rights_status/source_type 를 승인 시 이 파일로 옮긴다.
+# 사이드카에 없는 기존 사진은 제조사 공식 제품 사진으로 표기한다.
+PHOTO_CREDIT_FIELDS = ("manufacturer", "source_url", "page_url", "attribution",
+                       "rights_status", "source_type")
+PUBLISHABLE_RIGHTS = {"official", "press", "licensed", "user_submitted"}
+
+def safe_url(u):
+    u = clean(u)
+    return u if re.match(r"^https?://", u) else ""
+
+def load_photo_credits(path=None):
+    p = Path(path) if path else ROOT / "data" / "photo_credits.json"
+    if not p.exists():
+        return {}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    credits = data.get("credits", data) if isinstance(data, dict) else {}
+    return {str(k): v for k, v in credits.items() if isinstance(v, dict)}
+
+def resolve_photo_credit(it, entry):
+    """항목 1건의 게시용 출처 dict. entry 없으면 기존 사진 기본값."""
+    entry = entry or {}
+    credit = {f: clean(entry.get(f)) for f in PHOTO_CREDIT_FIELDS}
+    credit["manufacturer"] = credit["manufacturer"] or it["manufacturer"]
+    credit["source_url"] = safe_url(credit["source_url"])
+    credit["page_url"] = safe_url(credit["page_url"])
+    if not entry:
+        credit["rights_status"] = "legacy_official"
+        credit["source_type"] = "official_page"
+    per_image = {}
+    for name, sub in (entry.get("images") or {}).items():
+        if isinstance(sub, dict):
+            per_image[name] = {f: clean(sub.get(f)) for f in PHOTO_CREDIT_FIELDS}
+            per_image[name]["source_url"] = safe_url(per_image[name]["source_url"])
+            per_image[name]["page_url"] = safe_url(per_image[name]["page_url"])
+    if per_image:
+        credit["images"] = per_image
+    return credit
+
+def apply_photo_credits(items, credits):
+    """출처를 항목에 붙이고, 삭제(removed) 지정 사진을 게시 목록에서 뺀다.
+    반환: (사이드카 적용 건수, 경고 목록)"""
+    applied, warnings = 0, []
+    for it in items:
+        entry = credits.get(str(it["uid"]))
+        credit = resolve_photo_credit(it, entry)
+        it["photo_credit"] = credit
+        if entry:
+            applied += 1
+            rights = credit["rights_status"]
+            if rights and rights not in PUBLISHABLE_RIGHTS | {"removed"}:
+                warnings.append(f"uid {it['uid']}: rights_status={rights!r} — 게시 조건 미충족, 검수 필요")
+            if rights in PUBLISHABLE_RIGHTS and not (credit["source_url"] or credit["page_url"]):
+                warnings.append(f"uid {it['uid']}: 출처 URL 없음 — 수집/보강 사진은 출처 URL 없이 게시 금지")
+        removed = set()
+        if credit["rights_status"] == "removed":
+            removed = set(it["available_images"])
+        for name, sub in (credit.get("images") or {}).items():
+            if sub.get("rights_status") == "removed":
+                removed.add(name)
+        if removed:
+            it["removed_images"] = sorted(removed)
+            it["available_images"] = [im for im in it["available_images"] if im not in removed]
+    unknown_uids = sorted(set(credits) - {str(it["uid"]) for it in items})
+    if unknown_uids:
+        warnings.append(f"photo_credits.json에 없는 uid: {unknown_uids}")
+    return applied, warnings
+
+def photo_credit_html(it, cfg):
+    """상세 갤러리 아래 출처 표기 영역."""
+    credit = it.get("photo_credit") or resolve_photo_credit(it, None)
+    maker = credit["manufacturer"] or "제조사"
+    form = cfg.get("report_form_url", "")
+    takedown = (f'<span class="takedown">사진·정보의 권리는 각 제조사와 원작 권리자에게 있습니다. '
+                f'삭제·수정 요청은 <a href="{esc(form)}" target="_blank" rel="noopener">제보 폼</a>으로 '
+                f'등록 번호(No.{it["uid"]})와 함께 보내 주세요. 확인 후 지체 없이 조치합니다.</span>'
+                if form else
+                '<span class="takedown">사진·정보의 권리는 각 제조사와 원작 권리자에게 있습니다.</span>')
+    if credit["rights_status"] == "removed":
+        body = "권리자 요청으로 사진을 내렸습니다."
+        return (f'<div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>'
+                f'{esc(body)}{takedown}</div>')
+    if credit["attribution"]:
+        body = esc(credit["attribution"])
+        if not body.startswith(("사진", "출처")):
+            body = "사진: " + body
+    else:
+        kind = {"press": "보도자료 사진", "shop": "판매처 제공 사진",
+                "user_submitted": "제보 사진"}.get(credit["source_type"], "공식 제품 사진")
+        body = f"사진: {esc(maker)} {kind}"
+    links = []
+    if credit["page_url"]:
+        links.append(f'<a href="{esc(credit["page_url"])}" target="_blank" rel="noopener">공식 제품 페이지</a>')
+    if credit["source_url"] and credit["source_url"] != credit["page_url"]:
+        links.append(f'<a href="{esc(credit["source_url"])}" target="_blank" rel="noopener">사진 출처</a>')
+    if links:
+        body += " · 출처: " + " / ".join(links)
+    return (f'<div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>'
+            f'{body}{takedown}</div>')
+
+def site_header(cfg, total, prefix="", inline_theme=True):
+    form = cfg.get("report_form_url", "")
+    form_link = (f'<a href="{esc(form)}" target="_blank" rel="noopener">제보하기</a>' if form else "")
+    onclick = (" onclick=\"var t=document.documentElement.dataset.theme==='dark'?'light':'dark';"
+               "localStorage.setItem('theme',t);document.documentElement.dataset.theme=t;"
+               "this.textContent=t==='dark'?'라이트 모드':'다크 모드'\"") if inline_theme else ""
+    theme_btn = f'<button class="theme-btn" id="darkBtn" type="button"{onclick}>다크 모드</button>'
+    return f"""<div class="topbar"><div class="wrap">
+<span>Figure Museum <span class="dot">●</span> Collection Archive</span>
+<span>소장품 {total:,}점 · 기록가 기준</span>
+</div></div>
+<header><div class="wrap masthead">
+<a class="logo" href="{prefix}index.html">피규어 박물관<small>Nendoroid · Figma · Scale Figures</small></a>
+<nav class="main">
+<a href="{prefix}index.html#collection">소장품</a>
+<a href="{prefix}index.html#index">전시실</a>
+<a href="{prefix}new.html">신제품</a>
+<a href="{prefix}board.html">커뮤니티</a>
+{form_link}
+</nav>
+<span class="auth-slot" data-auth-slot data-prefix="{prefix}"></span>
+{theme_btn}
+</div></header>"""
+
+def site_footer(cfg, total, prefix=""):
+    form = cfg.get("report_form_url", "")
+    form_link = (f'<a href="{esc(form)}" target="_blank" rel="noopener">제보 폼</a>' if form else "제보 창구")
+    return f"""<footer><div class="wrap">
+<span class="flogo">피규어 박물관</span>
+<span>넨도로이드·피그마·스케일 피규어 {total:,}점 아카이브<br>기록가는 발매/기록 가격이며 실시간 시세가 아닙니다.</span>
+<span class="spacer"></span>
+<span>사진은 각 제조사 공식 제품 사진이며 출처는 상세 페이지에 표기합니다.<br>
+이미지와 정보의 권리는 각 제조사와 원작 권리자에게 있습니다.<br>
+삭제·수정 요청은 {form_link}으로 등록 번호와 함께 보내 주세요.<br>
+<a href="{prefix}terms.html">이용약관</a> · <a href="{prefix}privacy.html">개인정보처리방침</a> · <a href="{prefix}mypage.html">마이페이지</a></span>
+</div></footer>"""
+
+# --- 광고 자리 (docs/community_ads_plan.md 5절, docs/seo_promo.md) ---
+# 배치 원칙: 목록 24개마다 1칸(app.js), 상세 스펙 아래 1개, 히어로·댓글 사이 금지,
+# 팝업 없음, "광고" 라벨 + 고정 높이 예약.
+# 지금은 자체 배너(신제품·커뮤니티 안내)로 채운다. 커스텀 도메인 + AdSense 승인 후
+# config/site_config.json에 "adsense_enabled": true와 "adsense_slots": {"detail": "슬롯ID",
+# "list": "슬롯ID"}를 넣으면 같은 자리가 AdSense 단위로 교체된다.
+HOUSE_BANNERS = [
+    ("신제품 발표 정보", "오늘 발표된 피규어를 한곳에서 확인하세요",
+     "매시간 수집되는 제조사 발표 정보를 검수 전 단계로 먼저 공개합니다.", "new.html", "신제품 보러 가기"),
+    ("커뮤니티 안내", "내 컬렉션을 기록하고 자랑하세요",
+     "회원가입 후 보유·위시리스트를 기록하고, 게시판에서 수집 이야기를 나눌 수 있습니다.", "board.html", "커뮤니티 가기"),
+]
+
+def ad_slot(cfg, slot="detail", prefix="", variant=0):
+    """광고 자리 1칸. AdSense 활성화 전에는 자체 배너 placeholder."""
+    client = cfg.get("adsense_client", "")
+    slot_id = (cfg.get("adsense_slots") or {}).get(slot, "")
+    if cfg.get("adsense_enabled") and client and slot_id:
+        return (f'<aside class="ad-slot" data-ad-slot="{esc(slot)}" aria-label="광고">'
+                f'<span class="ad-label">광고</span>'
+                f'<ins class="adsbygoogle" style="display:block" data-ad-client="{esc(client)}" '
+                f'data-ad-slot="{esc(slot_id)}" data-ad-format="auto" '
+                f'data-full-width-responsive="true"></ins></aside>'
+                f'<script async src="https://pagead2.googlesyndication.com/pagead/js/'
+                f'adsbygoogle.js?client={esc(client)}" crossorigin="anonymous"></script>'
+                f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}})</script>')
+    eyebrow, title, body, href, cta = HOUSE_BANNERS[variant % len(HOUSE_BANNERS)]
+    return (f'<aside class="ad-slot house" data-ad-slot="{esc(slot)}" aria-label="광고">'
+            f'<span class="ad-label">광고 · 자체 안내</span>'
+            f'<span class="eyebrow">{esc(eyebrow)}</span>'
+            f'<strong>{esc(title)}</strong><p>{esc(body)}</p>'
+            f'<a class="btn" href="{prefix}{esc(href)}">{esc(cta)} →</a></aside>')
+
+def seo_head(cfg, title, description, canonical, og_type="website", og_image="", og_image_alt=""):
+    """공통 메타·OG·트위터 카드. OG 이미지 규칙은 docs/seo_promo.md."""
+    img = (f'<meta property="og:image" content="{esc(og_image)}">\n'
+           f'<meta property="og:image:alt" content="{esc(og_image_alt or title)}">\n'
+           f'<meta name="twitter:card" content="summary_large_image">\n'
+           f'<meta name="twitter:image" content="{esc(og_image)}">\n') if og_image else \
+          '<meta name="twitter:card" content="summary">\n'
+    return (f'<meta name="description" content="{esc(description)}">\n'
+            f'<link rel="canonical" href="{esc(canonical)}">\n'
+            f'<meta property="og:site_name" content="피규어 박물관">\n'
+            f'<meta property="og:locale" content="ko_KR">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n'
+            f'<meta property="og:description" content="{esc(description)}">\n'
+            f'<meta property="og:type" content="{esc(og_type)}">\n'
+            f'<meta property="og:url" content="{esc(canonical)}">\n'
+            f'{img}'
+            f'<meta name="twitter:title" content="{esc(title)}">\n'
+            f'<meta name="twitter:description" content="{esc(description)}">')
+
+def json_ld(data):
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+            + "</script>")
+
+def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0):
+    base = cfg["canonical_base"].rstrip("/")
+    canonical = f"{base}/figures/{it['uid']}.html"
+    img_base = cfg["image_base_detail"]
+    title = it["character"]
+    avail = it.get("available_images", it["images"])
+    og_img = f"{base}/images/full/{Path(avail[0]).stem}.webp" if avail else ""
+    thumb_base = cfg.get("image_base_thumb_detail", "../images/thumb/")
+    pos = POS_LABEL.get(it["position"], it["position"])
+    if avail:
+        thumbs = "".join(
+            f'<button type="button" class="{"on" if n == 0 else ""}" '
+            f'data-full="{esc(img_base + Path(im).stem + ".webp")}" data-idx="{n + 1}" '
+            f'aria-label="사진 {n + 1} 보기">'
+            f'<img src="{esc(thumb_base + Path(im).stem + ".webp")}" alt="" loading="lazy"></button>'
+            for n, im in enumerate(avail))
+        gallery = (f'<div class="stage"><img class="main" id="mainImg" '
+                   f'src="{esc(img_base + Path(avail[0]).stem + ".webp")}" alt="{esc(title)}">'
+                   f'<figcaption><span>FIG. No.{it["uid"]} — {esc(pos)}</span>'
+                   f'<span id="figCount">사진 {len(avail)}장 중 1</span></figcaption></div>'
+                   f'<div class="thumbs">{thumbs}</div>')
+    else:
+        gallery = ('<div class="placeholder">이미지 준비 중입니다.<br>'
+                   '사진을 제보해 주시면 감사하겠습니다.</div>')
+    price = f"{it['original_price']:,}원" if it["original_price"] is not None else "미기록"
+    q_maker = urllib.request.quote(it["manufacturer"])
+    q_series = urllib.request.quote(it["series"])
+    rows = [("등록 번호", f"No.{it['uid']}"),
+            ("제조사", f'<a href="../index.html?maker={q_maker}">{esc(it["manufacturer"])}</a>' if it["manufacturer"] else ""),
+            ("시리즈", f'<a href="../index.html?series={q_series}">{esc(it["series"])}</a>' if it["series"] else ""),
+            ("카테고리", esc(CAT_LABEL.get(it["category"], it["category"]))),
+            ("종류", esc(pos)),
+            ("크기", esc(it["scale"])),
+            ("기록가", f'{esc(price)} <span class="note">(발매/기록 가격이며 실시간 시세가 아닙니다)</span>'),
+            ("발매일", esc(it["release_date"] or "미기록")),
+            ("영문명", esc(it["english_name"]))]
+    if it["limited"]:
+        rows.append(("한정판", "예"))
+    if it["donor"] and it["donor"] != "(익명)":
+        rows.append(("기증자", esc(it["donor"])))
+    info = "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in rows if v)
+    q = urllib.request.quote(it["search_keyword"] or title)
+    q_en = urllib.request.quote(it["english_name"] or title)
+    shops = "".join(f'<a class="shop" target="_blank" rel="sponsored noopener" '
+                    f'href="{esc(t.format(q=q, q_en=q_en))}">{esc(name)}에서 검색</a>'
+                    for name, t in SHOPS)
+    same = [x for x in items_by_series.get(it["series"], []) if x["uid"] != it["uid"]]
+    same.sort(key=lambda x: abs(x["uid"] - it["uid"]))
+    related = "".join(
+        f'<a class="card" href="{x["uid"]}.html"><span class="matte">'
+        f'<span class="pos">{esc(POS_LABEL.get(x["position"], x["position"]))}</span>'
+        + (f'<img loading="lazy" src="{esc(thumb_base + Path(x.get("available_images", x["images"])[0]).stem + ".webp")}" alt="{esc(x["character"])}">'
+           if x.get("available_images", x["images"]) else '<span class="noimg">이미지 준비 중</span>')
+        + f'</span><span class="body"><span class="meta-row"><span class="no">No.{x["uid"]}</span>'
+          f'<span>{esc(x["series"])}</span></span><h4>{esc(x["character"])}</h4>'
+          f'<span class="maker">{esc(x["manufacturer"])} · {esc(CAT_LABEL.get(x["category"], x["category"]))}</span>'
+          f'<span class="price-row"><span class="price">'
+          f'{f"{x["original_price"]:,}원" if x["original_price"] is not None else "미기록"}<small>기록가</small></span>'
+          f'<span class="year">{x["year"] or "연도 미기록"}</span></span></span></a>'
+        for x in same[:8])
+    nav = []
+    if prev_uid:
+        nav.append(f'<a class="btn" href="{prev_uid}.html">← 이전 No.{prev_uid}</a>')
+    nav.append('<span class="spacer"></span><a class="btn" href="../index.html#collection">목록으로</a>')
+    if next_uid:
+        nav.append(f'<a class="btn" href="{next_uid}.html">다음 No.{next_uid} →</a>')
+    form = cfg.get("report_form_url", "")
+    form_link = (f'<a class="btn" href="{esc(form)}" target="_blank" rel="noopener">정보 제보/수정 요청</a>'
+                 if form else "")
+    memo = (f'<div class="memo"><span class="eyebrow">큐레이터 메모</span>{esc(it["memo"])}</div>'
+            if it["memo"] else "")
+    desc_bits = [it["manufacturer"], it["series"], title, pos]
+    if it["scale"]: desc_bits.append(it["scale"])
+    description = " ".join(x for x in desc_bits if x) + " 정보"
+    if it["release_date"]: description += f" · 발매 {it['release_date']}"
+    if it["original_price"] is not None: description += f" · 기록가 {it['original_price']:,}원"
+    description += " — 피규어 박물관 소장품 기록"
+    product_ld = {"@context": "https://schema.org", "@type": "Product",
+                  "name": title, "sku": f"figure-{it['uid']}",
+                  "description": description, "url": canonical,
+                  "category": pos or it["category"]}
+    if it["manufacturer"]:
+        product_ld["brand"] = {"@type": "Brand", "name": it["manufacturer"]}
+    if og_img: product_ld["image"] = og_img
+    if it["english_name"]: product_ld["alternateName"] = it["english_name"]
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", it["release_date"] or ""):
+        product_ld["releaseDate"] = it["release_date"]
+    # 기록가는 판매가가 아니므로 offers(가격·재고)는 넣지 않는다.
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} - 피규어 박물관</title>
+{seo_head(cfg, title + " - 피규어 박물관", description, canonical, "article", og_img, title)}
+{json_ld(product_ld)}
+{FONT_LINKS}
+<link rel="stylesheet" href="../assets/style.css">
+{THEME_SCRIPT}
+</head><body>
+{site_header(cfg, total, prefix="../")}
+<main class="wrap">
+<section class="detail detail-page">
+<p class="crumb"><a href="../index.html">홈</a> / 소장품 / <a href="../index.html?series={q_series}">{esc(it['series'])}</a> / <b>No.{it['uid']}</b></p>
+<div class="detail-head"><h1>{esc(title)}</h1>
+{f'<span class="en">{esc(it["english_name"])}</span>' if it["english_name"] else ''}</div>
+<div class="detail-grid">
+<figure class="gallery">{gallery}
+{photo_credit_html(it, cfg)}
+</figure>
+<div class="record">
+<h3>소장품 기록 · Object Record</h3>
+<dl class="spec">{info}</dl>
+{memo}
+<div class="figure-actions" data-figure-actions="{it['uid']}"></div>
+<div class="record-actions">
+<button class="btn primary" type="button" onclick="navigator.share?navigator.share({{title:document.title,url:location.href}}):navigator.clipboard.writeText(location.href).then(()=>alert('주소가 복사됐습니다'))">이 기록 공유하기</button>
+{form_link}
+</div>
+<h2 class="shops-title">쇼핑몰에서 검색</h2>
+<div class="shops">{shops}</div>
+<p class="sample-note affiliate-note">위 쇼핑 검색 링크는 제휴 링크로, 링크를 통해 구매하시면 운영자에게 수수료가 지급될 수 있습니다. 검색 결과와 가격은 각 쇼핑몰에서 확인해 주세요. 이 페이지의 기록가는 실시간 시세가 아닙니다.</p>
+</div></div>
+{enrichment_section(it)}
+{ad_slot(cfg, "detail", prefix="../", variant=it["uid"])}
+{f'<div class="related"><h3>같은 시리즈의 소장품</h3><p>{esc(it["series"])} 시리즈로 묶인 다른 기록입니다.</p><div class="related-row">{related}</div></div>' if related else ''}
+<div class="figure-community" data-figure-community="{it['uid']}"></div>
+<div class="prevnext">{''.join(nav)}</div>
+</section>
+</main>
+{site_footer(cfg, total, prefix='../')}
+<script>
+document.querySelectorAll('.thumbs button').forEach(function(b){{b.addEventListener('click',function(){{
+document.getElementById('mainImg').src=b.dataset.full;
+document.querySelectorAll('.thumbs button').forEach(function(x){{x.classList.toggle('on',x===b)}});
+var c=document.getElementById('figCount');if(c)c.textContent='사진 {len(avail)}장 중 '+b.dataset.idx;}})}});
+if(document.documentElement.dataset.theme==='dark')document.getElementById('darkBtn').textContent='라이트 모드';
+try{{var r=JSON.parse(localStorage.getItem('recentUids')||'[]').filter(function(u){{return u!=={it['uid']}}});
+r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(0,20)))}}catch(e){{}}
+</script>
+{member_scripts('../', community=True)}
+</body></html>
+"""
+
+def index_page(cfg, items):
+    total = len(items)
+    pos_counts = Counter(it["position"] for it in items if it["position"])
+    index_rows = "".join(
+        f'<button type="button" class="index-row" data-pos="{esc(pos)}">'
+        f'<span class="index-name">{esc(POS_LABEL.get(pos, pos))}</span>'
+        f'<span class="index-en">{esc(pos)}</span>'
+        f'<span class="index-count">{count:,}점</span></button>'
+        for pos, count in pos_counts.most_common(6))
+    hero = next((it for it in items if it["uid"] == 2 and it.get("available_images")),
+                next((it for it in items if it.get("available_images")), items[0] if items else None))
+    hero_img = (f'images/full/{Path(hero["available_images"][0]).stem}.webp'
+                if hero and hero.get("available_images") else "")
+    hero_price = (f"{hero['original_price']:,}원"
+                  if hero and hero["original_price"] is not None else "미기록")
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피규어 박물관 - 넨도로이드·피그마·스케일 피규어 정보 아카이브</title>
+{seo_head(cfg, "피규어 박물관", f"넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·기록가를 모아 둔 아카이브. 오늘 발표된 신제품 정보도 함께 봅니다.", cfg["canonical_base"].rstrip("/") + "/", "website", (cfg["canonical_base"].rstrip("/") + "/" + hero_img) if hero_img else "", hero["character"] if hero else "피규어 박물관")}
+{json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": "피규어 박물관", "url": cfg["canonical_base"].rstrip("/") + "/", "inLanguage": "ko-KR"})}
+{FONT_LINKS}
+<link rel="stylesheet" href="assets/style.css">
+{THEME_SCRIPT}
+</head><body>
+{site_header(cfg, total, inline_theme=False)}
+<main class="wrap">
+<section class="hero">
+<div class="hero-copy">
+<span class="eyebrow">전시실 01 — 소장품 도감</span>
+<h1>선반 위에 있던 피규어들을<br>기록으로 남기는 박물관</h1>
+<p>넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·기록가를 한곳에 모았습니다. 이름이나 번호로 찾거나, 전시실별로 둘러보세요.</p>
+<div class="searchline">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="이름, 시리즈, 제조사, 등록 번호로 검색" aria-label="소장품 검색">
+</div>
+<p class="search-hint">자주 찾는 검색어 —
+<button type="button" data-q="하츠네미쿠">하츠네미쿠</button> ·
+<button type="button" data-q="NIKKE">NIKKE</button> ·
+<button type="button" data-q="넨도로이드돌">넨도로이드돌</button> ·
+<button type="button" data-q="프리바티">프리바티</button>
+</p>
+</div>
+<div class="hero-figure" id="heroFigure">
+<div class="frame"><img id="heroImg" src="{esc(hero_img)}" alt="{esc(hero['character'] if hero else '')}"></div>
+<div class="caption">
+<span class="eyebrow">오늘의 소장품</span>
+<h2 id="heroName">{esc(hero['character'] if hero else '')}</h2>
+<span class="no" id="heroNo">No.{hero['uid'] if hero else ''}</span> · <span id="heroSeries">{esc(hero['series'] if hero else '')}</span>
+<dl>
+<dt>제조사</dt><dd id="heroMaker">{esc(hero['manufacturer'] if hero else '')}</dd>
+<dt>종류</dt><dd id="heroPos">{esc(POS_LABEL.get(hero['position'], hero['position']) if hero else '')}</dd>
+<dt>기록가</dt><dd id="heroPrice">{esc(hero_price)}</dd>
+<dt>발매</dt><dd id="heroDate">{esc(hero['release_date'] or '미기록' if hero else '')}</dd>
+</dl>
+<p class="credit" id="heroCredit">사진: {esc(hero['manufacturer'] if hero and hero['manufacturer'] else '제조사')} 공식 제품 사진</p>
+<a class="more" id="heroMore" href="figures/{hero['uid'] if hero else ''}.html">소장품 기록 보기 →</a>
+</div></div>
+</section>
+
+<section class="index" id="index">
+<div class="index-head"><h2>전시실 안내</h2><span>종류별 소장품 수 — 누르면 아래 목록이 좁혀집니다</span></div>
+<div class="index-grid" id="indexGrid">{index_rows}</div>
+</section>
+
+<section class="collection" id="collection">
+<aside class="rail" aria-label="필터">
+<div>
+<h3>제조사</h3>
+<select id="fMaker" aria-label="제조사 필터"><option value="">제조사 전체</option></select>
+<h3>시리즈</h3>
+<select id="fSeries" aria-label="시리즈 필터"><option value="">시리즈 전체</option></select>
+<h3>발매 연도</h3>
+<select id="fYear" aria-label="연도 필터"><option value="">연도 전체</option></select>
+</div>
+<div>
+<h3>카테고리</h3>
+<div class="facet" id="fCategory"></div>
+<h3>종류</h3>
+<div class="facet" id="fPosition"></div>
+</div>
+<button class="reset" id="resetBtn" type="button">필터 초기화</button>
+<p class="rail-note">기록가는 발매·기록 가격이며 실시간 시세가 아닙니다. 사진은 각 제조사 공식 제품 사진으로, 출처는 상세 페이지에 표기합니다.</p>
+</aside>
+<div>
+<div class="toolbar">
+<span class="count"><b id="resultCount">0</b>점</span>
+<span class="sub" id="resultSub"></span>
+<span class="spacer"></span>
+<button class="shop" id="randomBtn" type="button">랜덤 보기</button>
+<label>정렬
+<select id="sort" aria-label="정렬">
+<option value="uid">등록순</option>
+<option value="uid-desc">최신 등록순</option>
+<option value="date-desc">발매일 최신순</option>
+<option value="date-asc">발매일 오래된순</option>
+<option value="price-desc">기록가 높은순</option>
+<option value="price-asc">기록가 낮은순</option>
+<option value="name">이름순</option>
+</select></label>
+<div class="viewtoggle" role="group" aria-label="보기 방식">
+<button type="button" id="viewGrid" class="on">그리드</button>
+<button type="button" id="viewList">목록</button>
+</div>
+</div>
+<div class="active-filters" id="activeFilters"></div>
+<p class="stats" id="stats" hidden>불러오는 중…</p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>
+<strong>조건에 맞는 소장품이 없습니다</strong>
+검색어를 줄이거나 필터를 초기화해 보세요.
+</div>
+<nav class="pager" id="pager" aria-label="페이지"></nav>
+</div>
+</section>
+{ad_slot(cfg, "list", variant=1)}
+</main>
+{site_footer(cfg, total)}
+<script>window.IMAGE_BASE={json.dumps(cfg['image_base_index'])}</script>
+<script src="assets/app.js"></script>
+{member_scripts()}
+</body></html>
+"""
+
+def simple_page(cfg, total, title, body_html, noindex=False, community=False, path="", description=""):
+    base = cfg["canonical_base"].rstrip("/")
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} - 피규어 박물관</title>
+{'<meta name="robots" content="noindex">' if noindex else ''}
+{seo_head(cfg, title + " - 피규어 박물관", description or (title + " — 피규어 박물관"), base + "/" + path)}
+{FONT_LINKS}
+<link rel="stylesheet" href="assets/style.css">
+{THEME_SCRIPT}
+</head><body>
+{site_header(cfg, total)}
+<main class="wrap">
+{body_html}
+</main>
+{site_footer(cfg, total)}
+{member_scripts(community=community)}
+</body></html>
+"""
+
+def board_page(cfg, total):
+    return simple_page(cfg, total, "커뮤니티",
+        '<div id="boardRoot" data-prefix=""><p class="cm-loading">게시판을 불러오는 중…</p></div>',
+        community=True, path="board.html",
+        description="피규어 수집 이야기, 질문, 인증샷을 나누는 피규어 박물관 커뮤니티 게시판")
+
+def post_page(cfg, total):
+    return simple_page(cfg, total, "게시글",
+        '<div id="postRoot" data-prefix=""><p class="cm-loading">글을 불러오는 중…</p></div>',
+        noindex=True, community=True, path="post.html")
+
+def mypage_page(cfg, total):
+    return simple_page(cfg, total, "마이페이지",
+        '<div id="myPage" data-prefix=""><p class="my-loading">불러오는 중…</p></div>',
+        noindex=True, path="mypage.html")
+
+LEGAL_DATE = "2026년 12월 15일"
+OPERATOR_BLANK = '<span class="blank">운영자 이름/상호 입력</span>'
+CONTACT_BLANK = '<span class="blank">문의 이메일 입력</span>'
+
+def privacy_page(cfg, total):
+    body = f"""<article class="legal">
+<span class="eyebrow">Privacy Policy</span>
+<h1>개인정보처리방침</h1>
+<p class="legal-date">시행일: {LEGAL_DATE} · 운영자: {OPERATOR_BLANK}</p>
+<p>피규어 박물관(이하 “사이트”)은 회원의 개인정보를 아래와 같이 처리합니다. 수집 항목을 최소로 유지하는 것을 원칙으로 합니다.</p>
+<h2>1. 수집하는 개인정보 항목</h2>
+<ul>
+<li>회원가입 시(필수): 이메일 주소, 비밀번호(암호화되어 저장되며 운영자도 원본을 볼 수 없습니다), 닉네임</li>
+<li>선택: 신제품·발매 알림 메일 수신 동의 여부, 프로필 소개·아바타</li>
+<li>서비스 이용 중 생성: 보유/위시리스트 표시 기록, 평점·댓글·게시글, 접속 로그(보안·장애 대응 목적)</li>
+</ul>
+<p>실명, 전화번호, 주소, 결제 정보는 수집하지 않습니다.</p>
+<h2>2. 수집·이용 목적</h2>
+<ul>
+<li>회원 식별과 로그인, 내 컬렉션·위시리스트 저장</li>
+<li>동의한 회원에게 신제품·발매 알림 발송(선택 동의 시에만)</li>
+<li>부정 이용 방지와 서비스 안정성 확보</li>
+</ul>
+<h2>3. 보유·이용 기간과 파기</h2>
+<p>회원 탈퇴 시 프로필, 컬렉션, 위시리스트 기록과 본인이 쓴 평점·댓글·게시글을 지체 없이 삭제합니다. 법령상 보존 의무가 있는 경우 해당 기간 동안만 분리 보관 후 파기합니다.</p>
+<h2>4. 제3자 제공</h2>
+<p>회원의 개인정보를 제3자에게 제공하거나 판매하지 않습니다. 법령에 근거한 요청이 있는 경우에만 예외로 합니다.</p>
+<h2>5. 처리 위탁과 국외 이전</h2>
+<p>회원 인증과 데이터 저장은 Supabase(Supabase Inc.)의 클라우드 서비스를 이용합니다. 이에 따라 이메일, 닉네임, 컬렉션 기록이 Supabase 서버가 위치한 국외(미국 등)로 이전·저장될 수 있습니다. 사이트 호스팅은 GitHub Pages를 이용합니다.</p>
+<h2>6. 회원의 권리</h2>
+<p>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있고, 탈퇴를 통해 삭제를 요청할 수 있습니다. 알림 수신 동의는 언제든지 철회할 수 있습니다. 요청은 {CONTACT_BLANK} 으로 보내 주세요.</p>
+<h2>7. 쿠키와 로컬 저장소</h2>
+<p>로그인 상태 유지와 화면 테마(다크 모드) 설정을 위해 브라우저 저장소를 사용합니다. 광고가 게재되는 경우 광고 사업자가 쿠키를 사용할 수 있으며, 이는 브라우저 설정에서 차단할 수 있습니다.</p>
+<h2>8. 개인정보 보호책임자</h2>
+<p>{OPERATOR_BLANK} · 문의: {CONTACT_BLANK}</p>
+<h2>9. 방침 변경</h2>
+<p>이 방침이 바뀌면 시행일과 변경 내용을 사이트에 공지합니다.</p>
+</article>"""
+    return simple_page(cfg, total, "개인정보처리방침", body, path="privacy.html")
+
+def terms_page(cfg, total):
+    body = f"""<article class="legal">
+<span class="eyebrow">Terms of Service</span>
+<h1>이용약관</h1>
+<p class="legal-date">시행일: {LEGAL_DATE} · 운영자: {OPERATOR_BLANK}</p>
+<h2>1. 목적</h2>
+<p>이 약관은 피규어 박물관(이하 “사이트”)이 제공하는 피규어 정보 아카이브와 회원 서비스(내 컬렉션, 위시리스트 등)의 이용 조건을 정합니다.</p>
+<h2>2. 서비스 내용</h2>
+<ul>
+<li>피규어 정보(제조사, 시리즈, 발매일, 기록가 등)와 사진의 열람</li>
+<li>회원가입 후 보유·위시리스트 기록 저장</li>
+<li>평점·댓글, 게시판(자유/질문/인증샷) 등 커뮤니티 기능. 거래 글은 받지 않습니다.</li>
+</ul>
+<h2>3. 정보의 정확성</h2>
+<p>사이트의 기록가는 발매·기록 가격이며 실시간 시세가 아닙니다. 정보와 사진의 권리는 각 제조사와 원작 권리자에게 있으며, 사진 출처는 상세 페이지에 표기합니다. 삭제·수정 요청은 제보 창구로 등록 번호와 함께 보내 주세요.</p>
+<h2>4. 회원가입과 계정</h2>
+<ul>
+<li>회원가입은 이메일과 닉네임으로 하며, 타인의 정보를 도용해서는 안 됩니다.</li>
+<li>계정과 비밀번호 관리 책임은 회원 본인에게 있습니다.</li>
+<li>회원은 언제든지 탈퇴할 수 있으며, 탈퇴 시 회원 데이터는 개인정보처리방침에 따라 삭제됩니다.</li>
+</ul>
+<h2>5. 금지 행위</h2>
+<ul>
+<li>타인의 개인정보 노출, 욕설·혐오 표현, 도배·스팸</li>
+<li>불법 복제물 거래 등 법령에 위반되는 행위</li>
+<li>사이트 운영을 방해하는 자동화 수집·공격 행위</li>
+</ul>
+<p>위반 시 게시물 숨김, 이용 제한, 회원 자격 정지가 있을 수 있습니다.</p>
+<h2>6. 광고와 제휴 링크</h2>
+<p>사이트에는 광고와 쇼핑몰 제휴 링크가 포함될 수 있습니다. 제휴 링크를 통한 구매 시 운영자에게 수수료가 지급될 수 있으며, 구매 계약은 회원과 해당 쇼핑몰 사이에 성립합니다.</p>
+<h2>7. 책임의 한계</h2>
+<p>사이트는 무료로 제공되며, 정보의 완전성·정확성을 보증하지 않습니다. 천재지변, 외부 서비스(Supabase, GitHub 등) 장애로 인한 중단에 대해 운영자는 고의·중과실이 없는 한 책임을 지지 않습니다.</p>
+<h2>8. 약관 변경</h2>
+<p>약관이 바뀌면 시행일과 변경 내용을 사이트에 공지합니다. 변경 후에도 서비스를 계속 이용하면 변경된 약관에 동의한 것으로 봅니다.</p>
+<h2>9. 문의</h2>
+<p>{OPERATOR_BLANK} · {CONTACT_BLANK}</p>
+</article>"""
+    return simple_page(cfg, total, "이용약관", body, path="terms.html")
+
+
+# --- 신제품 발표 페이지 (홍보 콘텐츠) ---
+# 수집 후보 큐(data/candidates.jsonl)에서 자동 생성한다. 검수 전 후보이므로
+# "발표 정보(검수 전)"로 표시하고 확정 정보와 구분한다(docs/community_ads_plan.md 6절).
+def load_candidates(path=None):
+    p = Path(path) if path else ROOT / "data" / "candidates.jsonl"
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            c = json.loads(line)
+        except ValueError:
+            continue
+        if c.get("status") in ("pending_review", "approved"):
+            out.append(c)
+    out.sort(key=lambda c: (c.get("source") or {}).get("fetched_at", ""), reverse=True)
+    return out
+
+def new_page(cfg, total, candidates):
+    base = cfg["canonical_base"].rstrip("/")
+    cards = []
+    for c in candidates:
+        f, ex, src = c.get("fields") or {}, c.get("extracted") or {}, c.get("source") or {}
+        imgs = [i for i in (c.get("images") or []) if safe_url(i.get("source_url"))]
+        title = f.get("character") or ex.get("title") or "이름 미정"
+        maker = ex.get("manufacturer_official") or f.get("manufacturer") or ""
+        series = ex.get("series_official") or f.get("series") or ""
+        price = ""
+        if isinstance(ex.get("price"), (int, float)):
+            price = f"{ex['price']:,.0f} {ex.get('price_currency') or ''}".strip()
+        release = ex.get("release_month") or f.get("release_date") or "발매월 미정"
+        fetched = (src.get("fetched_at") or "")[:10]
+        img_html = (f'<span class="matte"><span class="pos">발표 정보</span>'
+                    f'<img loading="lazy" src="{esc(imgs[0]["source_url"])}" alt="{esc(title)}"></span>'
+                    if imgs else '<span class="matte"><span class="noimg">사진 준비 중</span></span>')
+        attribution = next((i.get("attribution") for i in imgs if i.get("attribution")), "")
+        official = safe_url(src.get("url"))
+        link = (f'<a class="shop" href="{esc(official)}" target="_blank" rel="noopener">공식 페이지에서 확인</a>'
+                if official else "")
+        cards.append(
+            f'<article class="card new-card">{img_html}<span class="body">'
+            f'<span class="meta-row"><span class="no">{esc(fetched)}</span><span>{esc(series)}</span></span>'
+            f'<h4>{esc(title)}</h4>'
+            f'<span class="maker">{esc(maker)} · {esc(POS_LABEL.get(f.get("position"), f.get("position") or ""))}</span>'
+            f'<span class="price-row"><span class="price">{esc(price or "가격 미정")}<small>공식 발표가</small></span>'
+            f'<span class="year">{esc(release)}</span></span>'
+            f'<span class="new-credit">{esc(attribution)}</span>{link}</span></article>')
+    body = f"""<section class="new-arrivals">
+<span class="eyebrow">New Announcements</span>
+<h1>오늘 발표된 피규어</h1>
+<p class="new-lead">제조사 공식 페이지에서 매시간 수집한 신제품 발표 정보입니다. 검수 전 단계라 가격·발매월이 바뀔 수 있으며, 확정된 정보는 소장품 도감에 등록됩니다. 현재 {len(candidates)}건이 검수 대기 중입니다.</p>
+<div class="grid new-grid">{''.join(cards) if cards else '<p>아직 수집된 발표 정보가 없습니다.</p>'}</div>
+{ad_slot(cfg, "list", variant=1)}
+</section>"""
+    first_img = ""
+    for c in candidates:
+        imgs = [i for i in (c.get("images") or []) if safe_url(i.get("source_url"))]
+        if imgs:
+            first_img = imgs[0]["source_url"]
+            break
+    return simple_page(cfg, total, "오늘 발표된 피규어", body, path="new.html",
+                       description=f"제조사 공식 발표 기준 신제품 피규어 {len(candidates)}건 — 넨도로이드·피그마·스케일 신작 발표 정보를 매시간 수집해 공개합니다.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--snapshot", default=str(ROOT / "data" / "sheet_snapshot_raw.json"))
+    ap.add_argument("--csv", default="")
+    ap.add_argument("--csv-url", action="store_true")
+    ap.add_argument("--images-dir", default=str(ORIG_IMAGES))
+    ap.add_argument("--out", default=str(ROOT / "dist"))
+    ap.add_argument("--data-dir", default=str(ROOT / "data"))
+    args = ap.parse_args()
+
+    cfg = json.loads((ROOT / "config" / "site_config.json").read_text(encoding="utf-8"))
+    header, items = load_rows(args)
+    items.sort(key=lambda x: (x["uid"] is None, x["uid"]))
+    report = validate(items, args.images_dir)
+    sugg = normalization_suggestions(items)
+    legacy = legacy_maps(items)
+
+    missing_set = set(report["missing_image_files"])
+    for it in items:
+        it["missing_images"] = [im for im in it["images"] if im in missing_set]
+        it["available_images"] = [im for im in it["images"] if im not in missing_set]
+    photo_applied, photo_warnings = apply_photo_credits(items, load_photo_credits())
+    report["photo_credit_sidecar_entries"] = photo_applied
+    report["photo_credit_warnings"] = photo_warnings
+    data_dir, out = Path(args.data_dir), Path(args.out)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    public = [{k: v for k, v in it.items() if not k.startswith("_")} for it in items]
+    (data_dir / "items.json").write_text(json.dumps(public, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    (data_dir / "validation_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    (data_dir / "normalization_suggestions.json").write_text(json.dumps(sugg, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    (data_dir / "legacy_id_map.json").write_text(json.dumps(legacy, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    md = [
+        "# 데이터 검증 보고서", "",
+        f"- 전체 항목: {report['total_items']:,}개 (uid {report['uid_min']}~{report['uid_max']})",
+        f"- uid 중복: {len(report['uid_duplicates'])}개 / uid 누락 구간: {len(report['uid_gaps'])}개",
+        f"- 이미지 없는 항목: {len(report['items_without_image'])}개 {report['items_without_image']}",
+        f"- 시트가 참조하는 이미지: {report['referenced_images']:,}개 (고유 {report['referenced_unique_images']:,}개)",
+        f"- 시트에 있는데 파일 없는 이미지: {len(report['missing_image_files'])}개",
+        f"- 파일은 있는데 시트에 없는 이미지: {len(report['orphan_image_files'])}개 (디스크 파일 {report['image_files_on_disk']:,}개)",
+        f"- 중복 행 그룹: {report['duplicate_row_groups']}개 (초과 {report['duplicate_row_excess']}행)",
+        f"- 빈 필드: {report['empty_fields']}",
+        f"- 매니아 시세 수집값 있는 행: {report['mania_price_nonempty']}개",
+        f"- 제휴링크가 새 상세 주소(/figures/<uid>.html)와 다른 행: {report['affiliate_link_mismatch_count']:,}개",
+        "", "자세한 목록은 validation_report.json, 표기 정규화 제안은 normalization_suggestions.json 참고.",
+        "정규화는 자동 적용하지 않는다. 승인한 매핑만 시트나 매핑 파일에 반영할 것.", ""]
+    (data_dir / "validation_report.md").write_text("\n".join(md), encoding="utf-8")
+
+    if out.exists(): shutil.rmtree(out)
+    (out / "figures").mkdir(parents=True)
+    (out / "items").mkdir(parents=True)
+    (out / "data").mkdir(parents=True)
+    (out / "assets").mkdir(parents=True)
+    for name in ["style.css", "app.js", "member.js", "community.js"]:
+        shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
+    if SUPABASE:
+        (out / "assets" / "member-config.js").write_text(
+            "window.FM_SUPABASE=" + json.dumps(SUPABASE) + ";\n", encoding="utf-8")
+    shutil.copyfile(data_dir / "items.json", out / "data" / "items.json")
+    shutil.copyfile(data_dir / "legacy_id_map.json", out / "data" / "legacy_id_map.json")
+    (out / "index.html").write_text(index_page(cfg, items), encoding="utf-8")
+    candidates = load_candidates()
+    (out / "new.html").write_text(new_page(cfg, len(items), candidates), encoding="utf-8")
+    (out / "board.html").write_text(board_page(cfg, len(items)), encoding="utf-8")
+    (out / "post.html").write_text(post_page(cfg, len(items)), encoding="utf-8")
+    (out / "mypage.html").write_text(mypage_page(cfg, len(items)), encoding="utf-8")
+    (out / "privacy.html").write_text(privacy_page(cfg, len(items)), encoding="utf-8")
+    (out / "terms.html").write_text(terms_page(cfg, len(items)), encoding="utf-8")
+
+    by_series = defaultdict(list)
+    for it in items: by_series[it["series"]].append(it)
+    uids_sorted = [it["uid"] for it in items]
+    for idx, it in enumerate(items):
+        prev_uid = uids_sorted[idx-1] if idx > 0 else None
+        next_uid = uids_sorted[idx+1] if idx + 1 < len(items) else None
+        (out / "figures" / f"{it['uid']}.html").write_text(
+            detail_page(it, by_series, cfg, prev_uid, next_uid, total=len(items)), encoding="utf-8")
+
+    # 옛 items/N.html (0~2749) -> uid N+1의 /figures/ 주소로 리다이렉트.
+    # 도메인이 만료돼 살아 있는 유입은 없지만, 과거 공유 링크를 위해 유지한다.
+    for old, uid in legacy["old_items"].items():
+        target = f"../figures/{uid}.html"
+        (out / "items" / f"{old}.html").write_text(
+            f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
+            f'<title>이동 중</title><link rel="canonical" href="{cfg["canonical_base"].rstrip("/")}/figures/{uid}.html">'
+            f'<meta http-equiv="refresh" content="0; url={target}"></head>'
+            f'<body><p><a href="{target}">새 주소로 이동</a></p>'
+            f'<script>location.replace("{target}")</script></body></html>',
+            encoding="utf-8")
+    (out / "redirects.json").write_text(json.dumps({
+        "old_items_to_uid": legacy["old_items"],
+        "old_items_to_url": {k: f"/figures/{v}.html" for k, v in legacy["old_items"].items()},
+        "old_query_id_to_uid": legacy["old_query_id"],
+        "note": "old items/N.html redirects to /figures/<N+1>.html; old ?id=N is converted in index app.js via legacy_id_map.json.",
+    }, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+
+    # 최적화 이미지(썸네일+상세 WebP)를 게시본에 포함한다. 원본 JPG는 넣지 않는다.
+    opt = ROOT / "optimized_images"
+    copied = {"thumb": 0, "full": 0}
+    # 삭제(removed) 지정 사진은 파일도 게시본에서 뺀다. 다른 항목이 같은 파일을 쓰면 유지.
+    keep_stems = {Path(im).stem for it in items for im in it["available_images"]}
+    removed_stems = {Path(im).stem for it in items for im in it.get("removed_images", [])} - keep_stems
+    if opt.is_dir():
+        for kind in ("thumb", "full"):
+            src_dir = opt / kind
+            if not src_dir.is_dir():
+                continue
+            dst_dir = out / "images" / kind
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for src in src_dir.glob("*.webp"):
+                if src.stem in removed_stems:
+                    continue
+                dst = dst_dir / src.name
+                try:
+                    os.link(src, dst)
+                except OSError:
+                    shutil.copyfile(src, dst)
+                copied[kind] += 1
+    mascot = Path(args.images_dir) / "mascot.png"
+    if not mascot.exists():
+        mascot = ROOT / "assets" / "mascot.png"  # 원본 폴더 없는 Actions용
+    if mascot.exists():
+        (out / "images").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(mascot, out / "images" / "mascot.png")
+
+    base = cfg["canonical_base"].rstrip("/")
+    urls = [f"{base}/", f"{base}/new.html", f"{base}/board.html"] + [f"{base}/figures/{it['uid']}.html" for it in items]
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sitemap += [f"<url><loc>{esc(u)}</loc></url>" for u in urls]
+    sitemap.append("</urlset>")
+    (out / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
+    # 주의: github.io 하위 주소에서는 이 robots.txt가 도메인 루트가 아니라
+    # 크롤러가 읽지 못할 수 있다. 커스텀 도메인 연결 시 루트에서 효력이 생긴다.
+    (out / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nDisallow: /mypage.html\nDisallow: /post.html\n"
+        f"Sitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    # ads.txt, 구글 검증 파일 등 루트 정적 파일 보존 (CNAME은 넣지 않는다)
+    static_dir = ROOT / "static"
+    if static_dir.is_dir():
+        for f in static_dir.iterdir():
+            if f.is_file() and f.name != "CNAME":
+                shutil.copyfile(f, out / f.name)
+
+    print(json.dumps({
+        "items": len(items), "detail_pages": len(list((out/'figures').glob('*.html'))),
+        "legacy_pages": len(list((out/'items').glob('*.html'))),
+        "sitemap_urls": len(urls), "new_candidates": len(candidates),
+        "without_image": len(report["items_without_image"]),
+        "missing_image_files": len(report["missing_image_files"]),
+        "orphan_image_files": len(report["orphan_image_files"]),
+        "uid_duplicates": report["uid_duplicates"], "uid_gaps": report["uid_gaps"],
+        "optimized_images_in_dist": copied,
+        "photo_credit_sidecar_entries": photo_applied,
+        "photo_credit_warnings": photo_warnings,
+    }, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+# 텍스트 파일 줄바꿈 정규화 (Windows/macOS 혼용 대비)
+* text=auto
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+
+# 이미지는 바이너리 (줄바꿈 변환 금지)
+*.webp binary
+*.png binary
+*.jpg binary

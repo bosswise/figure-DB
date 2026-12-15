@@ -1,0 +1,274 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "자동 등록 후보 1건. candidates.jsonl 에 한 줄씩 쌓인다. 게시 전 검수 대기열 레코드.",
+ "properties": {
+  "candidate_id": {
+   "description": "후보 고유 ID (출처 URL 해시 등). uid와 별개",
+   "type": "string"
+  },
+  "created_at": {
+   "format": "date-time",
+   "type": "string"
+  },
+  "dedupe": {
+   "properties": {
+    "matched_uids": {
+     "items": {
+      "type": "integer"
+     },
+     "type": "array"
+    },
+    "similar": {
+     "items": {
+      "properties": {
+       "character": {
+        "type": "string"
+       },
+       "similarity": {
+        "type": "number"
+       },
+       "uid": {
+        "type": "integer"
+       }
+      },
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "verdict": {
+     "enum": [
+      "new",
+      "duplicate",
+      "possible_duplicate"
+     ]
+    }
+   },
+   "required": [
+    "verdict"
+   ],
+   "type": "object"
+  },
+  "extraction_warnings": {
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "fields": {
+   "description": "시트 DB 열과 같은 의미. 빈 값은 null, 지어내지 않는다",
+   "properties": {
+    "category": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "character": {
+     "description": "제품명",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "english_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "limited": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "manufacturer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "memo": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "original_price": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "position": {
+     "description": "종류 (넨도로이드/피그마/스케일 등)",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "real_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "release_date": {
+     "description": "YYYY-MM-DD",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "scale": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "search_keyword": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "series": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "type": "object"
+  },
+  "images": {
+   "items": {
+    "properties": {
+     "proposed_filename": {
+      "description": "자동 생성 파일명 (확장자 제외)",
+      "type": "string"
+     },
+     "rights_status": {
+      "enum": [
+       "unknown",
+       "press",
+       "official",
+       "licensed",
+       "user_submitted"
+      ]
+     },
+     "source_type": {
+      "enum": [
+       "press",
+       "official_page",
+       "shop",
+       "user_submitted",
+       "unknown"
+      ]
+     },
+     "source_url": {
+      "type": "string"
+     },
+     "page_url": {
+      "type": "string",
+      "description": "사진이 실린 공식 제품 페이지 URL"
+     },
+     "attribution": {
+      "type": "string",
+      "description": "출처 표기 문구 (예: 출처: Good Smile Company 공식 제품 페이지 / © ...)"
+     }
+    },
+    "required": [
+     "source_url",
+     "rights_status"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "proposed_uid": {
+   "description": "승인 시 부여될 uid 예상값. 반려 시 소비 안 함",
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "review": {
+   "properties": {
+    "decision": {
+     "enum": [
+      "approved",
+      "rejected",
+      "duplicate",
+      null
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reviewed_at": {
+     "format": "date-time",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "type": "object"
+  },
+  "source": {
+   "properties": {
+    "adapter": {
+     "description": "어댑터 이름 (예: official-goodsmile, generic-jsonld, manual)",
+     "type": "string"
+    },
+    "fetched_at": {
+     "format": "date-time",
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "product_link",
+      "manufacturer_watch",
+      "manual",
+      "official_product_page"
+     ]
+    },
+    "url": {
+     "description": "제품/소식 원본 URL",
+     "type": "string"
+    }
+   },
+   "required": [
+    "type"
+   ],
+   "type": "object"
+  },
+  "status": {
+   "enum": [
+    "pending_review",
+    "approved",
+    "published",
+    "rejected",
+    "duplicate"
+   ]
+  },
+  "extracted": {
+   "type": "object",
+   "description": "공식 페이지 원문 제원(가격+통화, 발매월, 스케일 비율, 소재, 원형사, 저작권 표기 등). fields로 정규화하기 전 값이며 검수 참고용"
+  }
+ },
+ "required": [
+  "candidate_id",
+  "status",
+  "source",
+  "fields",
+  "dedupe",
+  "created_at"
+ ],
+ "title": "Figure candidate (staging)",
+ "type": "object"
+}

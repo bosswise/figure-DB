@@ -1,0 +1,102 @@
+# 피규어 박물관 GitHub Pages 배포 (Phase 2 확정안, 아직 실제 저장소에 적용 안 함)
+# 전제:
+# - 이 rebuild/ 폴더가 저장소 루트다.
+# - 최적화 이미지(optimized_images/thumb, full WebP)는 저장소에 들어 있고,
+#   원본 JPG(1.23GB)는 저장소에 넣지 않는다. 원본은 Drive 아카이브에 보관한다.
+# - 시트 DB 탭 게시 CSV 주소는 저장소 시크릿 SHEET_CSV_URL 에 넣는다.
+#   시크릿이 없으면 data/sheet_snapshot_raw.json 스냅샷으로 빌드한다.
+# - 도메인 figure-museum.co.kr 은 만료 상태다. 재등록 전까지 canonical 기본값은
+#   config/site_config.json 의 canonical_base 한 곳에서만 바꾼다.
+name: Build and deploy figure museum to GitHub Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 * * *" # 매일 03:00 KST (UTC 18:00)
+  push:
+    branches: [main]
+    paths:
+      - "build.py"
+      - "assets/**"
+      - "config/**"
+      - "data/sheet_snapshot_raw.json"
+      - "data/photo_credits.json"
+      - "static/**"
+      - "optimized_images/**"
+      - ".github/workflows/deploy.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 시트 읽기 -> 검증 -> 정적 사이트 생성 (build.py는 표준 라이브러리만 사용)
+      - name: Build site from sheet
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+        run: |
+          if [ -n "$SHEET_CSV_URL" ]; then
+            python3 build.py --csv-url
+          else
+            echo "SHEET_CSV_URL 시크릿이 없어 스냅샷으로 빌드합니다."
+            python3 build.py
+          fi
+
+      # 치명적 검증 오류(uid 중복/누락)면 배포 중단
+      - name: Validation gate
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          r = json.load(open("data/validation_report.json"))
+          fatal = []
+          if r["uid_duplicates"]:
+              fatal.append(f"uid 중복 {r['uid_duplicates']}")
+          if r["uid_missing_values"]:
+              fatal.append("uid 없는 행 존재")
+          if fatal:
+              print("배포 중단:", "; ".join(fatal))
+              sys.exit(1)
+          print("검증 통과. 경고: 이미지 없음", len(r["items_without_image"]),
+                "/ 파일 없는 이미지", len(r["missing_image_files"]),
+                "/ 중복 행 그룹", r["duplicate_row_groups"])
+          PY
+
+      # GitHub Pages 게시 사이트 1GB 제한 확인
+      - name: Check published size under 1GB
+        run: |
+          SIZE=$(du -sb dist | cut -f1)
+          echo "dist bytes: $SIZE"
+          if [ "$SIZE" -ge 1000000000 ]; then
+            echo "게시본이 1GB 이상이라 배포를 중단합니다."
+            exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

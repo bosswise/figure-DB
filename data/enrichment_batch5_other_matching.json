@@ -1,0 +1,5880 @@
+{
+ "batch": "enrich_batch5_other_2026-12-15",
+ "ran_at": "2026-12-15T14:59:55.140533+00:00",
+ "scope": "batch1~4 미스테이징 + 제조사 GOODSMILE 제외 전수",
+ "targets": 302,
+ "verdicts": {
+  "no_official_product_page": 49,
+  "review": 63,
+  "staged": 97,
+  "no_candidate": 73,
+  "js_list_no_static_detail": 4,
+  "js_list": 4,
+  "official_store_no_archive": 2,
+  "blocked_403": 10
+ },
+ "by_manufacturer": {
+  "AEPX": {
+   "no_candidate": 3,
+   "review": 2,
+   "staged": 1
+  },
+  "ALPAMAX": {
+   "staged": 3
+  },
+  "AMAKUNI": {
+   "staged": 4
+  },
+  "APEX": {
+   "no_candidate": 12,
+   "review": 1,
+   "staged": 2
+  },
+  "APEX (APEX)": {
+   "no_candidate": 1
+  },
+  "Alter": {
+   "js_list": 4
+  },
+  "AniGift": {
+   "review": 2
+  },
+  "Aqua Marine": {
+   "review": 1
+  },
+  "BANPRESTO": {
+   "no_official_product_page": 1
+  },
+  "BROCCOLI": {
+   "no_official_product_page": 1
+  },
+  "DMM Factory": {
+   "staged": 2
+  },
+  "Design COCO": {
+   "staged": 7,
+   "no_candidate": 1
+  },
+  "ENSOUTOYS": {
+   "review": 1
+  },
+  "FNEX": {
+   "no_official_product_page": 1
+  },
+  "FREEing": {
+   "review": 1,
+   "staged": 4
+  },
+  "Fine Clover": {
+   "no_official_product_page": 2,
+   "review": 1
+  },
+  "Flare": {
+   "review": 8
+  },
+  "FuRyu": {
+   "review": 9,
+   "staged": 18,
+   "no_candidate": 11
+  },
+  "GNFTOYZ": {
+   "review": 3
+  },
+  "GOODSMILE아츠상하이": {
+   "staged": 2
+  },
+  "Genesis": {
+   "no_official_product_page": 3
+  },
+  "HATSU WEKLIN": {
+   "no_official_product_page": 1
+  },
+  "HEARTSUM": {
+   "no_official_product_page": 1
+  },
+  "Hanabee": {
+   "no_official_product_page": 1
+  },
+  "HoYoverse": {
+   "no_official_product_page": 11
+  },
+  "Hobby Stock": {
+   "no_official_product_page": 4
+  },
+  "Hobby-sakura": {
+   "staged": 13,
+   "review": 8,
+   "no_candidate": 1
+  },
+  "KADOKAWA": {
+   "staged": 1
+  },
+  "KAIYODO": {
+   "no_official_product_page": 1
+  },
+  "Kotobukiya": {
+   "blocked_403": 10
+  },
+  "Luminous Box": {
+   "staged": 1
+  },
+  "MEGA HOUSE": {
+   "review": 2,
+   "no_candidate": 2
+  },
+  "Max Factory": {
+   "staged": 8,
+   "no_candidate": 5,
+   "review": 2
+  },
+  "Medicos": {
+   "staged": 2
+  },
+  "Mihoyo": {
+   "review": 6,
+   "no_official_product_page": 6
+  },
+  "Myethos": {
+   "no_candidate": 3
+  },
+  "Orange Rouge": {
+   "no_candidate": 8,
+   "staged": 10
+  },
+  "Otaku Toys": {
+   "no_official_product_page": 1
+  },
+  "Phat!": {
+   "no_candidate": 2
+  },
+  "Play Future": {
+   "staged": 1
+  },
+  "RIBOSE": {
+   "no_official_product_page": 1
+  },
+  "Reverse Studio": {
+   "review": 1
+  },
+  "SEGA": {
+   "js_list_no_static_detail": 4,
+   "staged": 1
+  },
+  "SOSKILL": {
+   "no_official_product_page": 2,
+   "review": 1
+  },
+  "Snail Shell Studio": {
+   "review": 1
+  },
+  "Stargazer": {
+   "review": 2
+  },
+  "T.toystudio": {
+   "no_official_product_page": 1
+  },
+  "TAITO": {
+   "staged": 10,
+   "no_candidate": 17,
+   "review": 5
+  },
+  "Tokyo Otaku Mode": {
+   "no_official_product_page": 1
+  },
+  "Trieagles studio": {
+   "review": 5,
+   "no_official_product_page": 1
+  },
+  "Union Creative": {
+   "review": 1
+  },
+  "WING": {
+   "staged": 1
+  },
+  "Wonderful Works": {
+   "no_official_product_page": 1,
+   "staged": 1
+  },
+  "Wonderful works": {
+   "staged": 1
+  },
+  "X-PLUS": {
+   "no_official_product_page": 1
+  },
+  "blokees": {
+   "no_official_product_page": 3
+  },
+  "eStream": {
+   "staged": 2,
+   "no_candidate": 2
+  },
+  "spiritale": {
+   "official_store_no_archive": 2
+  },
+  "toy tec(Toytec)(Toytec)": {
+   "staged": 1
+  },
+  "미토스": {
+   "no_candidate": 5,
+   "staged": 1
+  },
+  "인피니티스튜디오": {
+   "no_official_product_page": 1
+  },
+  "하비맥스": {
+   "no_official_product_page": 3
+  }
+ },
+ "sources": {
+  "goodsmile_store": {
+   "targets": 289,
+   "staged": 27,
+   "review": 80,
+   "requests": 101,
+   "cache_hits": 120
+  },
+  "furyu": {
+   "targets": 24,
+   "staged": 5,
+   "review": 9,
+   "list_entries": 925,
+   "requests": 8,
+   "cache_hits": 20
+  },
+  "hobby_sakura": {
+   "targets": 20,
+   "staged": 11,
+   "review": 8,
+   "list_entries": 100,
+   "requests": 17,
+   "cache_hits": 8
+  },
+  "design_coco": {
+   "targets": 8,
+   "staged": 7,
+   "review": 0,
+   "list_entries": 271,
+   "requests": 10,
+   "cache_hits": 1
+  },
+  "apex": {
+   "targets": 22,
+   "staged": 3,
+   "review": 3,
+   "list_entries": 332,
+   "requests": 13,
+   "cache_hits": 33
+  },
+  "alter": {
+   "targets": 4,
+   "staged": 0,
+   "review": 0,
+   "list_entries": 5,
+   "requests": 13,
+   "cache_hits": 5
+  },
+  "medicos": {
+   "targets": 1,
+   "staged": 1,
+   "review": 0,
+   "list_entries": 450,
+   "requests": 2,
+   "cache_hits": 30
+  },
+  "myethos_jp": {
+   "targets": 8,
+   "staged": 0,
+   "review": 0,
+   "list_entries": 0,
+   "requests": 1,
+   "cache_hits": 1
+  },
+  "amakuni": {
+   "targets": 0,
+   "staged": 0,
+   "review": 0
+  },
+  "megahouse": {
+   "targets": 4,
+   "staged": 0,
+   "review": 2,
+   "list_entries": 243,
+   "requests": 2,
+   "cache_hits": 22
+  },
+  "kdcolle": {
+   "targets": 0,
+   "staged": 0,
+   "review": 0
+  },
+  "estream": {
+   "targets": 4,
+   "staged": 2,
+   "review": 0,
+   "list_entries": 47,
+   "requests": 3,
+   "cache_hits": 25
+  },
+  "alphamax": {
+   "targets": 0,
+   "staged": 0,
+   "review": 0
+  },
+  "taito": {
+   "targets": 25,
+   "staged": 3,
+   "review": 5,
+   "candidate_urls": 47,
+   "requests": 14,
+   "cache_hits": 9
+  }
+ },
+ "decisions": [
+  {
+   "uid": 1,
+   "manufacturer": "X-PLUS",
+   "position": "plastic model",
+   "series": "NIKKE",
+   "english_name": "X-PLUS Nikke Alice",
+   "character": "앨리스",
+   "db_height_mm": "240",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 2,
+   "manufacturer": "AniGift",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "AniGift Nikke Mihara",
+   "character": "미하라 본딩 체인",
+   "db_height_mm": "290",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Mihara: Bonding Chain",
+     "url": "https://www.goodsmile.com/en/product/1143678/Mihara+Bonding+Chain",
+     "official_title": "Mihara: Bonding Chain",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 455,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 4,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Dorothy",
+   "character": "도로시",
+   "db_height_mm": "190",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%89%e3%83%ad%e3%82%b7%e3%83%bc-2/",
+   "official_title": "ドロシー – HobbySakura",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "manufacturer_conflict",
+    "multiple_candidates_height_resolved",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 5,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Red Hood",
+   "character": "라피 레드후드 레드플레이버",
+   "db_height_mm": "280",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "공식 후보 복수(버전/스케일 구분 불가)",
+   "candidates": [
+    {
+     "title": "2027年02月未定 レッドフード",
+     "url": "https://hobby-sakura.com/products/%e3%83%ac%e3%83%83%e3%83%89%e3%83%95%e3%83%bc%e3%83%89%ef%bc%9a%e3%83%ac%e3%83%88%e3%83%ad%e3%83%87%e3%82%a4%e3%82%ba/",
+     "official_title": "レッドフード – HobbySakura",
+     "height_mm": 280
+    },
+    {
+     "title": "2026年01月 レッドフード",
+     "url": "https://hobby-sakura.com/products/%e3%83%ac%e3%83%83%e3%83%89%e3%83%95%e3%83%bc%e3%83%89-%e3%83%8a%e3%83%b3%e3%82%bb%e3%83%b3%e3%82%b9%e3%83%ac%e3%83%83%e3%83%89/",
+     "official_title": "レッドフード – HobbySakura",
+     "height_mm": 280
+    }
+   ]
+  },
+  {
+   "uid": 6,
+   "manufacturer": "Stargazer",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Stargazer Nikke Blanc",
+   "character": "블랑 백묘",
+   "db_height_mm": "413",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Blanc Neige",
+     "url": "https://www.goodsmile.com/en/product/53/Blanc+Neige",
+     "official_title": "Blanc Neige",
+     "manufacturer_official": "Max Factory",
+     "series_official": "Shining Tears",
+     "height_mm": null,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Blanc: White Rabbit",
+     "url": "https://www.goodsmile.com/en/product/61802/Blanc+White+Rabbit",
+     "official_title": "Blanc: White Rabbit",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 240,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Blanc - Fortune Express",
+     "url": "https://www.goodsmile.com/en/product/1144476/Blanc+-+Fortune+Express",
+     "official_title": "Blanc - Fortune Express",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 257,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "PARDOLL: Babydoll Blanc",
+     "url": "https://www.goodsmile.info/en/product/10836/PARDOLL+Babydoll+Blanc.html",
+     "official_title": "PARDOLL: Babydoll Blanc",
+     "manufacturer_official": "Phat!",
+     "series_official": "PARDOLL",
+     "height_mm": 140,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 7,
+   "manufacturer": "Stargazer",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Stargazer Nikke Noir",
+   "character": "누아루 흑묘",
+   "db_height_mm": "479",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "ex:ride SPride.08 - Cuirassier Noir",
+     "url": "https://www.goodsmile.com/en/product/5477/ex+ride+SPride.08+-+Cuirassier+Noir",
+     "official_title": "ex:ride SPride.08 - Cuirassier Noir",
+     "manufacturer_official": "Max Factory",
+     "series_official": "Fate/Grand Order",
+     "height_mm": 220,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "POP UP PARADE Noir",
+     "url": "https://www.goodsmile.com/en/product/56334/POP+UP+PARADE+Noir",
+     "official_title": "POP UP PARADE Noir",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Persona5 Royal",
+     "height_mm": 180,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Noir: Black Rabbit",
+     "url": "https://www.goodsmile.com/en/product/61803/Noir+Black+Rabbit",
+     "official_title": "Noir: Black Rabbit",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 250,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Saber/Altria Pendragon (Alter) & Cuirassier Noir",
+     "url": "https://www.goodsmile.info/en/product/7447/Saber+Altria+Pendragon+Alter+Cuirassier+Noir.html",
+     "official_title": "Saber/Altria Pendragon (Alter) & Cuirassier Noir",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Fate/Grand Order",
+     "height_mm": 270,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "PARDOLL: Babydoll Noir",
+     "url": "https://www.goodsmile.info/en/product/10837/PARDOLL+Babydoll+Noir.html",
+     "official_title": "PARDOLL: Babydoll Noir",
+     "manufacturer_official": "Phat!",
+     "series_official": "PARDOLL",
+     "height_mm": 140,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 8,
+   "manufacturer": "FuRyu",
+   "position": "Noodle Stopper",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke D Killer Wife",
+   "character": "D 킬러와이프",
+   "db_height_mm": "120",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "D：キラーワイフ - シークレットポリス 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-ijix7fvh",
+     "missing": [
+      "Noodle Stopper"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 9,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Mihara Pain Eater",
+   "character": "미하라 페인이터",
+   "db_height_mm": "210",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-4ldchaho",
+   "official_title": "ミハラ - ペインイーター 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 11,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Cinderella",
+   "character": "신데렐라",
+   "db_height_mm": "220",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%82%b7%e3%83%b3%e3%83%87%e3%83%ac%e3%83%a9/",
+   "official_title": "シンデレラ – HobbySakura",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "manufacturer_conflict",
+    "multiple_candidates_height_resolved"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 12,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Rapi",
+   "character": "라피 레드후드",
+   "db_height_mm": "470",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "공식 후보 복수(버전/스케일 구분 불가)",
+   "candidates": [
+    {
+     "title": "2026年05月 ラピ",
+     "url": "https://hobby-sakura.com/products/%e3%83%a9%e3%83%94%ef%bc%9a%e3%83%ac%e3%83%83%e3%83%89%e3%83%95%e3%83%bc%e3%83%89-%e3%83%ac%e3%83%83%e3%83%89%e3%83%95%e3%83%ac%e3%83%bc%e3%83%90%e3%83%bc/",
+     "official_title": "ラピ – HobbySakura",
+     "height_mm": 280
+    },
+    {
+     "title": "2026年09月未定 ラピ",
+     "url": "https://hobby-sakura.com/products/%e3%83%a9%e3%83%94%ef%bc%9a%e3%83%ac%e3%83%83%e3%83%89%e3%83%95%e3%83%bc%e3%83%89/",
+     "official_title": "ラピ – HobbySakura",
+     "height_mm": null
+    }
+   ]
+  },
+  {
+   "uid": 13,
+   "manufacturer": "Medicos",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Medicos Nikke Mast",
+   "character": "마스트",
+   "db_height_mm": "185",
+   "verdict": "staged",
+   "source": "medicos",
+   "source_url": "https://www.medicos-e.net/gallery/%e3%80%8e%e5%8b%9d%e5%88%a9%e3%81%ae%e5%a5%b3%e7%a5%9e%ef%bc%9anikke%e3%80%8f%e3%80%8c%e3%83%9e%e3%82%b9%e3%83%88%e3%80%8d/",
+   "official_title": "『勝利の女神：NIKKE』「マスト」",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 14,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Scarlet Racer's High",
+   "character": "홍련 레이서즈하이",
+   "db_height_mm": "220",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "2026年11月未定 紅蓮",
+     "url": "https://hobby-sakura.com/products/%e7%b4%85%e8%93%ae%ef%bc%9a%e3%83%96%e3%83%a9%e3%83%83%e3%82%af%e3%82%b7%e3%83%a3%e3%83%89%e3%82%a6/",
+     "missing": [
+      "Racer's High"
+     ]
+    },
+    {
+     "title": "2026年08月未定 紅蓮",
+     "url": "https://hobby-sakura.com/products/%e7%b4%85%e8%93%ae%ef%bc%9a%e3%83%ac%e3%83%bc%e3%82%b5%e3%83%bc%e3%82%ba%e3%83%8f%e3%82%a4/",
+     "missing": [
+      "Racer's High"
+     ]
+    },
+    {
+     "title": "2026年07月未定 紅蓮",
+     "url": "https://hobby-sakura.com/products/%e3%83%96%e3%83%a9%e3%83%83%e3%82%af%e3%82%b7%e3%83%a3%e3%83%89%e3%82%a6-%e3%83%ad%e3%83%b3%e3%82%ae%e3%83%b3%e3%82%b0%e3%83%95%e3%83%a9%e3%83%af%e3%83%bc/",
+     "missing": [
+      "Racer's High"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 15,
+   "manufacturer": "Max Factory",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Max Factory Nikke Helm",
+   "character": "헬름 샹들리에 라이트",
+   "db_height_mm": "265",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/1138984/Helm+-+Chandelier",
+   "official_title": "Helm - Chandelier",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 17,
+   "manufacturer": "AMAKUNI",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "AMAKUNI Nikke Folkwang",
+   "character": "폴크방",
+   "db_height_mm": "265",
+   "verdict": "staged",
+   "source": "amakuni",
+   "source_url": "https://amakuni.info/product/index03220000.html",
+   "official_title": "フォルクヴァン：モイストラビット",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "height_conflict",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 18,
+   "manufacturer": "Union Creative",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Uni Maiden",
+   "character": "메이든 언더더썬",
+   "db_height_mm": "255",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Maiden",
+     "url": "https://www.goodsmile.com/en/product/61955/Maiden",
+     "official_title": "Maiden",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 240,
+     "cont_db": 0.5,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 19,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FLARE Nikke Mary",
+   "character": "메어리 메디컬래빗",
+   "db_height_mm": "255",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "X-BOMBER Acrylic Stand Set A (Big Dai X/X-BOMBER/Ginga Shiro/Bongo Hercules/Big Man Lee) Set B (Bloody Mary/Keeli/Lamia/Kirara & PPA/Lamia (Awakening))",
+     "url": "https://www.goodsmile.com/en/product/10911/X-BOMBER+Acrylic+Stand+Set+A+Big+Dai+X+X-BOMBER+Ginga+Shiro+Bongo+Hercules+Big+Man+Lee+Set+B+Bloody+Mary+Keeli+Lamia+Kirara+PPA+Lamia+Awakening+",
+     "official_title": "X-BOMBER Acrylic Stand Set A (Big Dai X/X-BOMBER/Ginga Shiro/Bongo Hercules/Big Man Lee) Set B (Bloody Mary/Keeli/Lamia/Kirara & PPA/Lamia (Awakening))",
+     "manufacturer_official": "Max Factory",
+     "series_official": "X-BOMBER",
+     "height_mm": null,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "POP UP PARADE Mary Saotome",
+     "url": "https://www.goodsmile.com/en/product/33693/POP+UP+PARADE+Mary+Saotome",
+     "official_title": "POP UP PARADE Mary Saotome",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Kakegurui ××",
+     "height_mm": 165,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Mary Saotome: Bunny Ver.",
+     "url": "https://www.goodsmile.com/en/product/60737/Mary+Saotome+Bunny+Ver.",
+     "official_title": "Mary Saotome: Bunny Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Kakegurui ××",
+     "height_mm": 460,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Medicchu Granblue Fantasy: Mary & Vira Idol Ver. Set",
+     "url": "https://www.goodsmile.info/en/product/6115/Medicchu+Granblue+Fantasy+Mary+Vira+Idol+Ver+Set.html",
+     "official_title": "Medicchu Granblue Fantasy: Mary & Vira Idol Ver. Set",
+     "manufacturer_official": "Phat!",
+     "series_official": "Granblue Fantasy",
+     "height_mm": 70,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Mary Saotome",
+     "url": "https://www.goodsmile.info/en/product/11166/Mary+Saotome.html",
+     "official_title": "Mary Saotome",
+     "manufacturer_official": "Myethos",
+     "series_official": "KAKEGURUI xx",
+     "height_mm": 145,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 20,
+   "manufacturer": "FREEing",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FREEing Nikke D Killer Wife",
+   "character": "D 킬러와이프 시크릿 파티 클리너",
+   "db_height_mm": "415",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "D: Killer Wife - Secret Party Cleaner",
+     "url": "https://www.goodsmile.com/en/product/1138209/D+Killer+Wife+-+Secret+Party+Cleaner",
+     "official_title": "D: Killer Wife - Secret Party Cleaner",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 210,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 21,
+   "manufacturer": "Hanabee",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Trina Nikke Hanabi",
+   "character": "트리나",
+   "db_height_mm": "320",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 22,
+   "manufacturer": "APEX",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Rosanna Chic Ocean",
+   "character": "로산나 시크오션",
+   "db_height_mm": "290",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 25,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Grave",
+   "character": "그레이브 뷰티풀유",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%82%b0%e3%83%ac%e3%82%a4%e3%83%96%ef%bc%9a%e3%83%93%e3%83%a5%e3%83%bc%e3%83%86%e3%82%a3%e3%83%95%e3%83%ab%e3%83%bb%e3%83%a6%e3%83%bc/",
+   "official_title": "グレイブ – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 26,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FLARE Nikke Red Hood",
+   "character": "라피 레드후드 플레어",
+   "db_height_mm": "250",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Red Hood - Nonsense Red",
+     "url": "https://www.goodsmile.com/en/product/1138208/Red+Hood+-+Nonsense+Red",
+     "official_title": "Red Hood - Nonsense Red",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 250,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Rapi: Red Hood (Cherished Red)",
+     "url": "https://www.goodsmile.com/en/product/1144473/Rapi+Red+Hood+Cherished+Red+",
+     "official_title": "Rapi: Red Hood (Cherished Red)",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 261,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "PARDOLL: Little Red Riding Hood",
+     "url": "https://www.goodsmile.info/en/product/8933/PARDOLL+Little+Red+Riding+Hood.html",
+     "official_title": "PARDOLL: Little Red Riding Hood",
+     "manufacturer_official": "Phat!",
+     "series_official": "PARDOLL",
+     "height_mm": 140,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 27,
+   "manufacturer": "SEGA",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Yumemirise Nikke Alice",
+   "character": "유메미라이즈 앨리스",
+   "db_height_mm": "100",
+   "verdict": "js_list_no_static_detail",
+   "reason": "SEGA Plaza(segaplaza.jp)는 Nuxt JS 렌더링이고 sitemap에 제품 URL이 없어 정적 수집 불가. 내부 API 역추적은 하지 않음",
+   "candidate_url_memo": "https://segaplaza.jp/prize/"
+  },
+  {
+   "uid": 28,
+   "manufacturer": "FuRyu",
+   "position": "Noodle Stopper",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Cinderella",
+   "character": "신데렐라",
+   "db_height_mm": "90",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 29,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Privaty Unkind Maid",
+   "character": "프리바티 언카인드메이드",
+   "db_height_mm": "190",
+   "verdict": "no_candidate",
+   "reason": "공식 제품 목록에 캐릭터+버전이 맞는 제품 없음(스케일/디럭스 구분 필요)",
+   "candidate_url_memo": "https://hobby-sakura.com/products/"
+  },
+  {
+   "uid": 30,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Alice Bunny",
+   "character": "앨리스 원더랜드바니",
+   "db_height_mm": "190",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%82%a2%e3%83%aa%e3%82%b9%ef%bc%9a%e3%83%af%e3%83%b3%e3%83%80%e3%83%bc%e3%83%a9%e3%83%b3%e3%83%89%e3%83%90%e3%83%8b%e3%83%bc/",
+   "official_title": "アリス – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 31,
+   "manufacturer": "Alter",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Alter Nikke Soda",
+   "character": "소다 트윙클링 바니",
+   "db_height_mm": "240",
+   "verdict": "js_list",
+   "reason": "공식 목록이 JS 렌더링이라 정적 수집으로 제품 URL을 충분히 확보하지 못함",
+   "candidate_url_memo": "https://alter-web.jp/products/"
+  },
+  {
+   "uid": 33,
+   "manufacturer": "Max Factory",
+   "position": "figma",
+   "series": "NIKKE",
+   "english_name": "figma Nikke Modernia",
+   "character": "피그마 665 모더니아 세컨드어펙션",
+   "db_height_mm": "163",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음"
+  },
+  {
+   "uid": 34,
+   "manufacturer": "HATSU WEKLIN",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Noise Classic Diva",
+   "character": "노이즈 클래식디바",
+   "db_height_mm": "280",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 35,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Emma",
+   "character": "엠마 오피스테라피",
+   "db_height_mm": "250",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "공식 후보 복수(버전/스케일 구분 불가)",
+   "candidates": [
+    {
+     "title": "エマ・ブライトネス　1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-3yvqsvj8",
+     "official_title": "エマ・ブライトネス　1/7スケールフィギュア",
+     "height_mm": null
+    },
+    {
+     "title": "ぬーどるストッパーフィギュア -制服晩餐会 -庭師 エマ・ウッズ-",
+     "url": "https://furyu-hm.com/products/shp-fawtjmbj",
+     "official_title": "ぬーどるストッパーフィギュア -制服晩餐会 -庭師 エマ・ウッズ-",
+     "height_mm": 120
+    },
+    {
+     "title": "エマ 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-a4xlbfal",
+     "official_title": "エマ 1/7スケールフィギュア",
+     "height_mm": 245
+    },
+    {
+     "title": "エマ - オフィスセラピー 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-jyxyc6hm",
+     "official_title": "エマ - オフィスセラピー 1/7スケールフィギュア",
+     "height_mm": 250
+    }
+   ]
+  },
+  {
+   "uid": 36,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Little Mermaid",
+   "character": "리틀머메이드 어비스플라워",
+   "db_height_mm": "240",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%aa%e3%83%88%e3%83%ab%e3%83%9e%e3%83%bc%e3%83%a1%e3%82%a4%e3%83%89/",
+   "official_title": "リトルマーメイド – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 37,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Blanc",
+   "character": "블랑",
+   "db_height_mm": "200",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%96%e3%83%a9%e3%83%b3/",
+   "official_title": "ブラン – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 38,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Noir",
+   "character": "누아르",
+   "db_height_mm": "200",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%8e%e3%83%af%e3%83%bc%e3%83%ab/",
+   "official_title": "ノワール – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 39,
+   "manufacturer": "AMAKUNI",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "AMAKUNI Nikke Mast",
+   "character": "마스트 파이레츠하트",
+   "db_height_mm": "255",
+   "verdict": "staged",
+   "source": "amakuni",
+   "source_url": "https://amakuni.info/product/index03160000.html",
+   "official_title": "マスト：パイレーツハート",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 42,
+   "manufacturer": "FREEing",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FREEing Nikke Alice",
+   "character": "앨리스원더랜드 바니",
+   "db_height_mm": "560",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/1140322/Alice+Wonderland+Bunny",
+   "official_title": "Alice: Wonderland Bunny",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 45,
+   "manufacturer": "GNFTOYZ",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Scarlet Black Shadow",
+   "character": "홍련 흑영 GNF",
+   "db_height_mm": "450",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Scarlet: Black Shadow",
+     "url": "https://www.goodsmile.com/en/product/1136998/Scarlet+Black+Shadow",
+     "official_title": "Scarlet: Black Shadow",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 250,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 48,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Marciana",
+   "character": "마르차나 스쿨데이즈",
+   "db_height_mm": "200",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%9e%e3%83%ab%e3%83%81%e3%83%a3%e3%83%bc%e3%83%8a%ef%bc%9a%e3%82%b9%e3%82%af%e3%83%bc%e3%83%ab%e3%83%87%e3%82%a4%e3%82%ba/",
+   "official_title": "マルチャーナ – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 49,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FLARE Nikke Alice",
+   "character": "앨리스 원더랜드바니",
+   "db_height_mm": "265",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "POP UP PARADE BEACH QUEENS Alice",
+     "url": "https://www.goodsmile.com/en/product/56705/POP+UP+PARADE+BEACH+QUEENS+Alice",
+     "official_title": "POP UP PARADE BEACH QUEENS Alice",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Sword Art Online Progressive: Scherzo of Deep Night",
+     "height_mm": 170,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice: Wonderland Bunny",
+     "url": "https://www.goodsmile.com/en/product/1140322/Alice+Wonderland+Bunny",
+     "official_title": "Alice: Wonderland Bunny",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 560,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "ALICE-chan",
+     "url": "https://www.goodsmile.com/en/product/1140598/ALICE-chan",
+     "official_title": "ALICE-chan",
+     "manufacturer_official": "Max Factory",
+     "series_official": null,
+     "height_mm": 290,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice Nakiri: Bikini Bunny Ver.",
+     "url": "https://www.goodsmile.com/en/product/1143749/Alice+Nakiri+Bikini+Bunny+Ver.",
+     "official_title": "Alice Nakiri: Bikini Bunny Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Food Wars! Shokugeki no Soma",
+     "height_mm": 480,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice Nakiri: Bare Leg Bunny Ver.",
+     "url": "https://www.goodsmile.com/en/product/1143750/Alice+Nakiri+Bare+Leg+Bunny+Ver.",
+     "official_title": "Alice Nakiri: Bare Leg Bunny Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Food Wars! Shokugeki no Soma",
+     "height_mm": 445,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 51,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FLARE Nikke Clay",
+   "character": "클레이",
+   "db_height_mm": "250",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Clay",
+     "url": "https://www.goodsmile.com/en/product/1138680/Clay",
+     "official_title": "Clay",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 460,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 53,
+   "manufacturer": "Reverse Studio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Mary Bay Goddess",
+   "character": "메어리 베이갓데스",
+   "db_height_mm": "170",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Bay",
+     "url": "https://www.goodsmile.com/en/product/1138517/Bay",
+     "official_title": "Bay",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 495,
+     "cont_db": 0.5,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 54,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FLARE Nikke Bay",
+   "character": "베이",
+   "db_height_mm": "250",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Bay",
+     "url": "https://www.goodsmile.com/en/product/1138517/Bay",
+     "official_title": "Bay",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 495,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Bay - Radiant Rabbit",
+     "url": "https://www.goodsmile.com/en/product/1145197/Bay+-%C2%A0Radiant+Rabbit",
+     "official_title": "Bay - Radiant Rabbit",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 480,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 55,
+   "manufacturer": "ENSOUTOYS",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke D Killer Wife",
+   "character": "D 킬러와이프 엔소토이즈",
+   "db_height_mm": "260",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "D: Killer Wife - Secret Party Cleaner",
+     "url": "https://www.goodsmile.com/en/product/1138209/D+Killer+Wife+-+Secret+Party+Cleaner",
+     "official_title": "D: Killer Wife - Secret Party Cleaner",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 210,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 57,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Isabel Honeymoon",
+   "character": "이사벨 허니문 파티",
+   "db_height_mm": "250",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "2026年02月 イサベル",
+     "url": "https://hobby-sakura.com/products/%e3%82%a4%e3%82%b5%e3%83%99%e3%83%ab%ef%bc%9a%e3%83%8f%e3%83%8d%e3%83%a0%e3%83%bc%e3%83%b3%e3%83%91%e3%83%bc%e3%83%86%e3%82%a3%e3%83%bc/",
+     "missing": [
+      "Honeymoon"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 59,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Alice",
+   "character": "앨리스",
+   "db_height_mm": "230",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "POP UP PARADE BEACH QUEENS Alice",
+     "url": "https://www.goodsmile.com/en/product/56705/POP+UP+PARADE+BEACH+QUEENS+Alice",
+     "official_title": "POP UP PARADE BEACH QUEENS Alice",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Sword Art Online Progressive: Scherzo of Deep Night",
+     "height_mm": 170,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice: Wonderland Bunny",
+     "url": "https://www.goodsmile.com/en/product/1140322/Alice+Wonderland+Bunny",
+     "official_title": "Alice: Wonderland Bunny",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 560,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "ALICE-chan",
+     "url": "https://www.goodsmile.com/en/product/1140598/ALICE-chan",
+     "official_title": "ALICE-chan",
+     "manufacturer_official": "Max Factory",
+     "series_official": null,
+     "height_mm": 290,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice Nakiri: Bikini Bunny Ver.",
+     "url": "https://www.goodsmile.com/en/product/1143749/Alice+Nakiri+Bikini+Bunny+Ver.",
+     "official_title": "Alice Nakiri: Bikini Bunny Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Food Wars! Shokugeki no Soma",
+     "height_mm": 480,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice Nakiri: Bare Leg Bunny Ver.",
+     "url": "https://www.goodsmile.com/en/product/1143750/Alice+Nakiri+Bare+Leg+Bunny+Ver.",
+     "official_title": "Alice Nakiri: Bare Leg Bunny Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Food Wars! Shokugeki no Soma",
+     "height_mm": 445,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 61,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FLARE Nikke Nero",
+   "character": "네로",
+   "db_height_mm": "235",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Fate/Grand Order Saber/Nero Claudius Venus's silk ver.",
+     "url": "https://www.goodsmile.com/en/product/55681/Fate+Grand+Order+Saber+Nero+Claudius+Venus+s+silk+ver.",
+     "official_title": "Fate/Grand Order Saber/Nero Claudius Venus's silk ver.",
+     "manufacturer_official": "KADOKAWA",
+     "series_official": "Fate/Grand Order",
+     "height_mm": 235,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Nero Claudius: Kimono Ver.",
+     "url": "https://www.goodsmile.info/en/product/6558/Nero+Claudius+Kimono+Ver.html",
+     "official_title": "Nero Claudius: Kimono Ver.",
+     "manufacturer_official": "Phat!",
+     "series_official": "Fate/EXTELLA: The Umbral Star",
+     "height_mm": 190,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Parfom Nero Claudius",
+     "url": "https://www.goodsmile.info/en/product/6745/Parfom+Nero+Claudius.html",
+     "official_title": "Parfom Nero Claudius",
+     "manufacturer_official": "Phat!",
+     "series_official": "Fate/EXTELLA",
+     "height_mm": 140,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Saber/Nero Claudius: Yukata Ver.",
+     "url": "https://www.goodsmile.info/en/product/6981/Saber+Nero+Claudius+Yukata+Ver.html",
+     "official_title": "Saber/Nero Claudius: Yukata Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Fate/Grand Order",
+     "height_mm": 220,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Idol Emperor/Nero",
+     "url": "https://www.goodsmile.info/en/product/7072/Idol+Emperor+Nero.html",
+     "official_title": "Idol Emperor/Nero",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Fate/EXTRA",
+     "height_mm": 190,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 63,
+   "manufacturer": "AniGift",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Crown Naked King",
+   "character": "크라운 네이키드 킹",
+   "db_height_mm": "300",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "POP UP PARADE King",
+     "url": "https://www.goodsmile.com/en/product/12549/POP+UP+PARADE+King",
+     "official_title": "POP UP PARADE King",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "The Seven Deadly Sins: Dragon's Judgement",
+     "height_mm": 165,
+     "cont_db": 0.3333,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 65,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Cinderella",
+   "character": "신데렐라 쿼터스케일",
+   "db_height_mm": "430",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%82%b7%e3%83%b3%e3%83%87%e3%83%ac%e3%83%a9-2/",
+   "official_title": "シンデレラ – HobbySakura",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "manufacturer_conflict",
+    "multiple_candidates_height_resolved"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 67,
+   "manufacturer": "Luminous Box",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Rapunzel",
+   "character": "라푼젤 루미너스박스",
+   "db_height_mm": "260",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/1137606/Rapunzel",
+   "official_title": "Rapunzel",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 68,
+   "manufacturer": "Otaku Toys",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Isabel Honeymoon",
+   "character": "이사벨",
+   "db_height_mm": "249",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 69,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Red Hood Nonsense Red",
+   "character": "레드후드 넌센스레드 ver. 쿼터스케일",
+   "db_height_mm": "280",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "2027年02月未定 レッドフード",
+     "url": "https://hobby-sakura.com/products/%e3%83%ac%e3%83%83%e3%83%89%e3%83%95%e3%83%bc%e3%83%89%ef%bc%9a%e3%83%ac%e3%83%88%e3%83%ad%e3%83%87%e3%82%a4%e3%82%ba/",
+     "missing": [
+      "Nonsense Red"
+     ]
+    },
+    {
+     "title": "2026年01月 レッドフード",
+     "url": "https://hobby-sakura.com/products/%e3%83%ac%e3%83%83%e3%83%89%e3%83%95%e3%83%bc%e3%83%89-%e3%83%8a%e3%83%b3%e3%82%bb%e3%83%b3%e3%82%b9%e3%83%ac%e3%83%83%e3%83%89/",
+     "missing": [
+      "Nonsense Red"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 70,
+   "manufacturer": "GNFTOYZ",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Quency",
+   "character": "퀀시",
+   "db_height_mm": "330",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Quency: Escape Queen",
+     "url": "https://www.goodsmile.com/en/product/1140394/Quency+Escape+Queen",
+     "official_title": "Quency: Escape Queen",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 274,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 71,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Cinderella",
+   "character": "디럭스판 신데렐라 쿼터스케일",
+   "db_height_mm": "570",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "공식 후보 복수(버전/스케일 구분 불가)",
+   "candidates": [
+    {
+     "title": "2026年08月未定 シンデレラ",
+     "url": "https://hobby-sakura.com/products/%e3%82%b7%e3%83%b3%e3%83%87%e3%83%ac%e3%83%a9/",
+     "official_title": "シンデレラ – HobbySakura",
+     "height_mm": 220
+    },
+    {
+     "title": "2025年12月 シンデレラ",
+     "url": "https://hobby-sakura.com/products/%e3%82%b7%e3%83%b3%e3%83%87%e3%83%ac%e3%83%a9-2/",
+     "official_title": "シンデレラ – HobbySakura",
+     "height_mm": 430
+    }
+   ]
+  },
+  {
+   "uid": 74,
+   "manufacturer": "Trieagles studio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "TriEagles Nikke Rapi",
+   "character": "라피",
+   "db_height_mm": "630",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Rapi: Classic Vacation",
+     "url": "https://www.goodsmile.com/en/product/36121/Rapi+Classic+Vacation",
+     "official_title": "Rapi - Classic Vacation",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 250,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Rapi: Red Hood (Cherished Red)",
+     "url": "https://www.goodsmile.com/en/product/1144473/Rapi+Red+Hood+Cherished+Red+",
+     "official_title": "Rapi: Red Hood (Cherished Red)",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 261,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 75,
+   "manufacturer": "Snail Shell Studio",
+   "position": "Action figure",
+   "series": "NIKKE",
+   "english_name": "Snail Shell Nikke Modernia",
+   "character": "모더니아 퍼스트어펙션",
+   "db_height_mm": "156",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Modernia",
+     "url": "https://www.goodsmile.com/en/product/36120/Modernia",
+     "official_title": "Modernia",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 230,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 76,
+   "manufacturer": "Trieagles studio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "TriEagles Nikke Privaty",
+   "character": "프리바티 트라이이글스",
+   "db_height_mm": "550",
+   "verdict": "no_official_product_page",
+   "reason": "스튜디오 제품으로 공식 정적 제품 페이지를 확인하지 못함. 굿스마일 후보는 GSAS 제품이라 제외"
+  },
+  {
+   "uid": 78,
+   "manufacturer": "FREEing",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FREEing Nikke Rupee",
+   "character": "루피 럭셔리 래빗",
+   "db_height_mm": "450",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/1136617/Rupee+Rabbit+Deluxe",
+   "official_title": "Rupee: Rabbit Deluxe",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 79,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Dorothy",
+   "character": "디럭스판 도로시",
+   "db_height_mm": "310",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%89%e3%83%ad%e3%82%b7%e3%83%bc/",
+   "official_title": "ドロシー – HobbySakura",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "manufacturer_conflict",
+    "multiple_candidates_height_resolved",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 80,
+   "manufacturer": "FREEing",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FREEing Nikke Helm",
+   "character": "헬름 아쿠아마린",
+   "db_height_mm": "425",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/61913/Helm+Aquamarine",
+   "official_title": "Helm: Aquamarine",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 81,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Rupee",
+   "character": "디럭스판 루피",
+   "db_height_mm": "300",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%ab%e3%83%94%e3%83%bc/",
+   "official_title": "ルピー – HobbySakura",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "manufacturer_conflict",
+    "multiple_candidates_height_resolved"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 83,
+   "manufacturer": "FuRyu",
+   "position": "Noodle Stopper",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Privaty",
+   "character": "프리바티 언카인드메이드",
+   "db_height_mm": "150",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 84,
+   "manufacturer": "Trieagles studio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Cinderella Glass Princess",
+   "character": "신데렐라 유리공주 데칼안구 ver.",
+   "db_height_mm": "540",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Cinderella - Glass Princess",
+     "url": "https://www.goodsmile.com/en/product/1138804/Cinderella+-+Glass+Princess",
+     "official_title": "Cinderella - Glass Princess",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 240,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 85,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Scarlet Black Shadow",
+   "character": "홍련 흑영 연화 ver",
+   "db_height_mm": "450",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "2026年11月未定 紅蓮",
+     "url": "https://hobby-sakura.com/products/%e7%b4%85%e8%93%ae%ef%bc%9a%e3%83%96%e3%83%a9%e3%83%83%e3%82%af%e3%82%b7%e3%83%a3%e3%83%89%e3%82%a6/",
+     "missing": [
+      "Black Shadow"
+     ]
+    },
+    {
+     "title": "2026年08月未定 紅蓮",
+     "url": "https://hobby-sakura.com/products/%e7%b4%85%e8%93%ae%ef%bc%9a%e3%83%ac%e3%83%bc%e3%82%b5%e3%83%bc%e3%82%ba%e3%83%8f%e3%82%a4/",
+     "missing": [
+      "Black Shadow"
+     ]
+    },
+    {
+     "title": "2026年07月未定 紅蓮",
+     "url": "https://hobby-sakura.com/products/%e3%83%96%e3%83%a9%e3%83%83%e3%82%af%e3%82%b7%e3%83%a3%e3%83%89%e3%82%a6-%e3%83%ad%e3%83%b3%e3%82%ae%e3%83%b3%e3%82%b0%e3%83%95%e3%83%a9%e3%83%af%e3%83%bc/",
+     "missing": [
+      "Black Shadow"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 86,
+   "manufacturer": "Flare",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FLARE Nikke Red Hood",
+   "character": "레드후드",
+   "db_height_mm": "265",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Red Hood - Nonsense Red",
+     "url": "https://www.goodsmile.com/en/product/1138208/Red+Hood+-+Nonsense+Red",
+     "official_title": "Red Hood - Nonsense Red",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 250,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Rapi: Red Hood (Cherished Red)",
+     "url": "https://www.goodsmile.com/en/product/1144473/Rapi+Red+Hood+Cherished+Red+",
+     "official_title": "Rapi: Red Hood (Cherished Red)",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 261,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "PARDOLL: Little Red Riding Hood",
+     "url": "https://www.goodsmile.info/en/product/8933/PARDOLL+Little+Red+Riding+Hood.html",
+     "official_title": "PARDOLL: Little Red Riding Hood",
+     "manufacturer_official": "Phat!",
+     "series_official": "PARDOLL",
+     "height_mm": 140,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 87,
+   "manufacturer": "Trieagles studio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "TriEagles Nikke Modernia",
+   "character": "모더니아 세컨드어펙션",
+   "db_height_mm": "570",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Modernia",
+     "url": "https://www.goodsmile.com/en/product/36120/Modernia",
+     "official_title": "Modernia",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 230,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 88,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Red Hood",
+   "character": "레드후드 넌센스레드",
+   "db_height_mm": "120",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 89,
+   "manufacturer": "Trieagles studio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "TriEagles Nikke Helm",
+   "character": "헬름 샹들리에 라이트",
+   "db_height_mm": "570",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Helm: Aquamarine",
+     "url": "https://www.goodsmile.com/en/product/61913/Helm+Aquamarine",
+     "official_title": "Helm: Aquamarine",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 425,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Helm - Chandelier",
+     "url": "https://www.goodsmile.com/en/product/1138984/Helm+-+Chandelier",
+     "official_title": "Helm - Chandelier",
+     "manufacturer_official": "Max Factory",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 265,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 90,
+   "manufacturer": "FuRyu",
+   "position": "Noodle Stopper",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Uni",
+   "character": "유니",
+   "db_height_mm": "140",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 91,
+   "manufacturer": "FuRyu",
+   "position": "Noodle Stopper",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Dorothy",
+   "character": "도로시 노스텔지어 ver",
+   "db_height_mm": "150",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 92,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Modernia",
+   "character": "모더니아 퍼스트 어펙션 ver",
+   "db_height_mm": "90",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 93,
+   "manufacturer": "AMAKUNI",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "AMAKUNI Nikke Alice",
+   "character": "앨리스 스위트홈",
+   "db_height_mm": "245",
+   "verdict": "staged",
+   "source": "amakuni",
+   "source_url": "https://amakuni.info/product/index02970000.html",
+   "official_title": "アリス スイートホーム",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "height_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 94,
+   "manufacturer": "SEGA",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Yumemirise Nikke Nero",
+   "character": "유메미라이즈 네로",
+   "db_height_mm": "130",
+   "verdict": "js_list_no_static_detail",
+   "reason": "SEGA Plaza(segaplaza.jp)는 Nuxt JS 렌더링이고 sitemap에 제품 URL이 없어 정적 수집 불가. 내부 API 역추적은 하지 않음",
+   "candidate_url_memo": "https://segaplaza.jp/prize/"
+  },
+  {
+   "uid": 95,
+   "manufacturer": "SEGA",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Yumemirise Nikke Viper",
+   "character": "유메미라이즈 바이퍼",
+   "db_height_mm": "130",
+   "verdict": "js_list_no_static_detail",
+   "reason": "SEGA Plaza(segaplaza.jp)는 Nuxt JS 렌더링이고 sitemap에 제품 URL이 없어 정적 수집 불가. 내부 API 역추적은 하지 않음",
+   "candidate_url_memo": "https://segaplaza.jp/prize/"
+  },
+  {
+   "uid": 96,
+   "manufacturer": "T.toystudio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Crown T-TOY",
+   "character": "크라운",
+   "db_height_mm": "330",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 97,
+   "manufacturer": "Alter",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Alter Nikke Viper",
+   "character": "바이퍼 톡신 래빗",
+   "db_height_mm": "270",
+   "verdict": "js_list",
+   "reason": "공식 목록이 JS 렌더링이라 정적 수집으로 제품 URL을 충분히 확보하지 못함",
+   "candidate_url_memo": "https://alter-web.jp/products/"
+  },
+  {
+   "uid": 99,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Sakura Midnight Stealth",
+   "character": "디럭스판 사쿠라 흑야암행 ver",
+   "db_height_mm": "250",
+   "verdict": "review",
+   "source": "hobby_sakura",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "2025年02月 サクラ",
+     "url": "https://hobby-sakura.com/products/%e3%82%b5%e3%82%af%e3%83%a9-%e9%bb%92%e5%a4%9c%e5%af%86%e8%a1%8c-2/",
+     "missing": [
+      "Midnight Stealth"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 100,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "TENITOL Nikke Alice",
+   "character": "테니톨 앨리스",
+   "db_height_mm": "200",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/tnl-aklrguon",
+   "official_title": "TENITOL アリス",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 102,
+   "manufacturer": "HEARTSUM",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Nikke Shifty",
+   "character": "시프티",
+   "db_height_mm": "240",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 104,
+   "manufacturer": "FREEing",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FREEing Nikke Anis",
+   "character": "아니스",
+   "db_height_mm": "400",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/35856/Anis",
+   "official_title": "Anis",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 105,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Guillotine",
+   "character": "길로틴",
+   "db_height_mm": "225",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-265ka36r",
+   "official_title": "ギロチン 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 106,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "FuRyu Nikke Emma",
+   "character": "엠마",
+   "db_height_mm": "245",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "공식 후보 복수(버전/스케일 구분 불가)",
+   "candidates": [
+    {
+     "title": "エマ・ブライトネス　1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-3yvqsvj8",
+     "official_title": "エマ・ブライトネス　1/7スケールフィギュア",
+     "height_mm": null
+    },
+    {
+     "title": "ぬーどるストッパーフィギュア -制服晩餐会 -庭師 エマ・ウッズ-",
+     "url": "https://furyu-hm.com/products/shp-fawtjmbj",
+     "official_title": "ぬーどるストッパーフィギュア -制服晩餐会 -庭師 エマ・ウッズ-",
+     "height_mm": 120
+    },
+    {
+     "title": "エマ 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-a4xlbfal",
+     "official_title": "エマ 1/7スケールフィギュア",
+     "height_mm": 245
+    },
+    {
+     "title": "エマ - オフィスセラピー 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-jyxyc6hm",
+     "official_title": "エマ - オフィスセラピー 1/7スケールフィギュア",
+     "height_mm": 250
+    }
+   ]
+  },
+  {
+   "uid": 107,
+   "manufacturer": "Trieagles studio",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "TriEagles Nikke Alice",
+   "character": "앨리스 쿼터스케일",
+   "db_height_mm": "530",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "POP UP PARADE BEACH QUEENS Alice",
+     "url": "https://www.goodsmile.com/en/product/56705/POP+UP+PARADE+BEACH+QUEENS+Alice",
+     "official_title": "POP UP PARADE BEACH QUEENS Alice",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Sword Art Online Progressive: Scherzo of Deep Night",
+     "height_mm": 170,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice: Wonderland Bunny",
+     "url": "https://www.goodsmile.com/en/product/1140322/Alice+Wonderland+Bunny",
+     "official_title": "Alice: Wonderland Bunny",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 560,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "ALICE-chan",
+     "url": "https://www.goodsmile.com/en/product/1140598/ALICE-chan",
+     "official_title": "ALICE-chan",
+     "manufacturer_official": "Max Factory",
+     "series_official": null,
+     "height_mm": 290,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice Nakiri: Bikini Bunny Ver.",
+     "url": "https://www.goodsmile.com/en/product/1143749/Alice+Nakiri+Bikini+Bunny+Ver.",
+     "official_title": "Alice Nakiri: Bikini Bunny Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Food Wars! Shokugeki no Soma",
+     "height_mm": 480,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Alice Nakiri: Bare Leg Bunny Ver.",
+     "url": "https://www.goodsmile.com/en/product/1143750/Alice+Nakiri+Bare+Leg+Bunny+Ver.",
+     "official_title": "Alice Nakiri: Bare Leg Bunny Ver.",
+     "manufacturer_official": "FREEing",
+     "series_official": "Food Wars! Shokugeki no Soma",
+     "height_mm": 445,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 108,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Mast",
+   "character": "마스트 로망틱메이드",
+   "db_height_mm": "420",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%9e%e3%82%b9%e3%83%88%ef%bc%9a%e3%83%ad%e3%83%9e%e3%83%b3%e3%83%81%e3%83%83%e3%82%af%e3%83%a1%e3%82%a4%e3%83%89/",
+   "official_title": "マスト – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 109,
+   "manufacturer": "Hobby-sakura",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Hobby Sakura Nikke Elegg",
+   "character": "일레그 붐앤쇼크",
+   "db_height_mm": "280",
+   "verdict": "staged",
+   "source": "hobby_sakura",
+   "source_url": "https://hobby-sakura.com/products/%e3%83%96%e3%83%bc%e3%83%a0%e3%83%bb%e3%82%a2%e3%83%b3%e3%83%89%e3%83%bb%e3%82%b7%e3%83%a7%e3%83%83%e3%82%af/",
+   "official_title": "エレグ – HobbySakura",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 110,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Design Coco Nikke Viper",
+   "character": "바이퍼",
+   "db_height_mm": "207",
+   "verdict": "staged",
+   "source": "design_coco",
+   "source_url": "https://coco-store.jp/products/67",
+   "official_title": "勝利の女神：NIKKE バイパー 1/4スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 111,
+   "manufacturer": "GNFTOYZ",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "GNF Nikke Guilty",
+   "character": "길티 디스빌리프 웨이브",
+   "db_height_mm": "420",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "GUILTY GEAR -STRIVE- Bridget",
+     "url": "https://www.goodsmile.com/en/product/1138793/GUILTY+GEAR+-STRIVE-+Bridget",
+     "official_title": "GUILTY GEAR -STRIVE- Bridget",
+     "manufacturer_official": "KLOCKWORX",
+     "series_official": "GUILTY GEAR -STRIVE-",
+     "height_mm": 192,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 112,
+   "manufacturer": "Max Factory",
+   "position": "Scale",
+   "series": "NIKKE",
+   "english_name": "Max Factory Nikke Rupee",
+   "character": "루피 윈터쇼퍼",
+   "db_height_mm": "300",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Rupee: Rabbit Deluxe",
+     "url": "https://www.goodsmile.com/en/product/1136617/Rupee+Rabbit+Deluxe",
+     "official_title": "Rupee: Rabbit Deluxe",
+     "manufacturer_official": "FREEing",
+     "series_official": "GODDESS OF VICTORY: NIKKE",
+     "height_mm": 450,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 113,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku MIKU WITH YOU 2025",
+   "character": "MIKU WITH YOU",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-i2dbrkwr",
+   "official_title": "初音ミク「MIKU WITH YOU 2025」Ver. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 114,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Fashion Outdoor ver",
+   "character": "패션 아웃도어 ver",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451972700",
+   "official_title": "初音ミク　Fashion フィギュア　Outdoor",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 115,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Sakura Miku Sakura Dress ver",
+   "character": "사쿠라미쿠 벚꽃드레스 ver",
+   "db_height_mm": "210",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0452000900",
+   "official_title": "桜ミク　AMP＋ フィギュア～桜ドレスver.～",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 116,
+   "manufacturer": "KAIYODO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku 17th Anniversary ver",
+   "character": "17주년 ver",
+   "db_height_mm": "280",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 119,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Sakura Miku Newly Written Cafe ver",
+   "character": "사쿠라미쿠 Newley Written 일본 카페 ver",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 120,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Rody",
+   "character": "하츠네미쿠 X 로디",
+   "db_height_mm": "180",
+   "verdict": "review",
+   "source": "taito",
+   "reason": "공식 상세 후보는 있으나 제목 검증 실패",
+   "candidates": [
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0452052800",
+     "reject": "fetch_fail RemoteDisconnected Remote end closed connection without response"
+    },
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0452033700",
+     "official_title": "初音ミク×RODY　描き下ろしぬいぐるみマスコット　セーラー服ver.～初音ミク＆鏡音リン＆鏡音レン～",
+     "reject": "title_verify_fail ['not_figure']"
+    },
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0451910900",
+     "official_title": "初音ミク×Rody　AMP＋ フィギュア～メルヘンver.～（タイクレ限定）",
+     "reject": "title_verify_fail ['taikure_limited']"
+    }
+   ]
+  },
+  {
+   "uid": 121,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Outing Dress Red ver",
+   "character": "외출 드레스 레드 ver",
+   "db_height_mm": "190",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "初音ミク「マジカルミライ 2018」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-hz3xo2bv",
+     "missing": [
+      "Outing Dress"
+     ]
+    },
+    {
+     "title": "初音ミク「MIKU WITH YOU 2018」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-sijbyswt",
+     "missing": [
+      "Outing Dress"
+     ]
+    },
+    {
+     "title": "初音ミク「マジカルミライ 2020 -Winter Festival-」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-yammzjov",
+     "missing": [
+      "Outing Dress"
+     ]
+    },
+    {
+     "title": "初音ミク「MIKU WITH YOU 2019」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-hgseptny",
+     "missing": [
+      "Outing Dress"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 122,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku 10th Anniversary",
+   "character": "미쿠 10th Anniversary",
+   "db_height_mm": "140",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "初音ミク「マジカルミライ 2018」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-hz3xo2bv",
+     "missing": [
+      "10th Anniversary"
+     ]
+    },
+    {
+     "title": "初音ミク「MIKU WITH YOU 2018」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-sijbyswt",
+     "missing": [
+      "10th Anniversary"
+     ]
+    },
+    {
+     "title": "初音ミク「マジカルミライ 2020 -Winter Festival-」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-yammzjov",
+     "missing": [
+      "10th Anniversary"
+     ]
+    },
+    {
+     "title": "初音ミク「MIKU WITH YOU 2019」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-hgseptny",
+     "missing": [
+      "10th Anniversary"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 123,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Sakura Miku 2025 Wink ver",
+   "character": "하츠네미쿠 사쿠라미쿠 2025 윙크 ver",
+   "db_height_mm": "140",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 124,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Red Riding Hood",
+   "character": "하츠네미쿠 빨간모자",
+   "db_height_mm": "150",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/tnl-5befbxl7",
+   "official_title": "デスクトップフェアリー 初音ミク 赤ずきんver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "height_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 126,
+   "manufacturer": "Hobby Stock",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Digital Stars 2024 ver",
+   "character": "하츠네미쿠 디지털스타즈 2024 ver",
+   "db_height_mm": "220",
+   "verdict": "no_official_product_page",
+   "reason": "공식 제품 페이지를 특정하지 못함(Digital Stars 한정 유통 추정)"
+  },
+  {
+   "uid": 128,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Cool Style Petit ver",
+   "character": "하츠네미쿠 쿨스타일 쁘띠 ver",
+   "db_height_mm": "190",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "初音ミク「マジカルミライ 2018」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-hz3xo2bv",
+     "missing": [
+      "Cool Style"
+     ]
+    },
+    {
+     "title": "初音ミク「MIKU WITH YOU 2018」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-sijbyswt",
+     "missing": [
+      "Cool Style"
+     ]
+    },
+    {
+     "title": "初音ミク「マジカルミライ 2020 -Winter Festival-」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-yammzjov",
+     "missing": [
+      "Cool Style"
+     ]
+    },
+    {
+     "title": "初音ミク「MIKU WITH YOU 2019」Ver. 1/7スケールフィギュア",
+     "url": "https://furyu-hm.com/products/fnx-hgseptny",
+     "missing": [
+      "Cool Style"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 130,
+   "manufacturer": "MEGA HOUSE",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Lucrea Hatsune Miku Gundam 00",
+   "character": "루크레아 보컬로이드 기동전사건담 45주년 X 하츠네미쿠 X 더블오건담",
+   "db_height_mm": "170",
+   "verdict": "review",
+   "source": "megahouse",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "るかっぷ 初音ミク【再販】 発売日： 2027年4月下旬 希望小売価格： 4,620円(税込)",
+     "url": "https://www.megahobby.jp/products/item/6000/",
+     "missing": [
+      "Lucrea"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 133,
+   "manufacturer": "FNEX",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Natsuki Amashiro",
+   "character": "하츠네미쿠 x 아마시로나츠키",
+   "db_height_mm": "250",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 134,
+   "manufacturer": "DMM Factory",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Rosuuri Ver",
+   "character": "하츠네미쿠 Rosuuri Ver",
+   "db_height_mm": "270",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/62052/Creators+Collection+Figure+Hatsune+Miku+Rosuuri+Ver.",
+   "official_title": "Creators Collection Figure Hatsune Miku: Rosuuri Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "has_rerelease",
+    "page_release_is_rerelease"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 135,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Fashion Fancy ver",
+   "character": "하츠네미쿠 패션 팬시 ver",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451950400",
+   "official_title": "初音ミク　Fashion フィギュア Fancy",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 136,
+   "manufacturer": "SOSKILL",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Sakura Miku",
+   "character": "하츠네미쿠 사쿠라미쿠 벚꽃색 미라이 음폭",
+   "db_height_mm": "160",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함(프라모델 브랜드)"
+  },
+  {
+   "uid": 137,
+   "manufacturer": "MEGA HOUSE",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Gundam Wing Zero",
+   "character": "보컬로이드 기동전사건담 45주년 X 하츠네미쿠 X 윙건담 제로",
+   "db_height_mm": "270",
+   "verdict": "review",
+   "source": "megahouse",
+   "reason": "공식 높이가 DB 크기와 크게 달라 버전 의심",
+   "candidates": [
+    {
+     "title": "るかっぷ 初音ミク【再販】 発売日： 2027年4月下旬 希望小売価格： 4,620円(税込)",
+     "url": "https://www.megahobby.jp/products/item/6000/",
+     "official_title": "るかっぷ 初音ミク【再販】",
+     "height_mm": 110,
+     "db_height_mm": "270"
+    }
+   ]
+  },
+  {
+   "uid": 138,
+   "manufacturer": "eStream",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Crystal Dress Ver",
+   "character": "하츠네미쿠 Crystal Dress Ver",
+   "db_height_mm": "225",
+   "verdict": "staged",
+   "source": "estream",
+   "source_url": "https://ec.shibuya-scramble-figure.com/shop/products/4580787174133",
+   "official_title": "受注期間 2025/9/30 23:59 まで 販売終了 初音ミク 初音ミク-Crystal Dress Ver.- ¥ 28,050（税込）",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 141,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Thumbelina",
+   "character": "하츠네미쿠 원더랜드 엄지공주",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451959900",
+   "official_title": "初音ミク　Wonderland フィギュア 親指姫",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 142,
+   "manufacturer": "SEGA",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Marshmallow Hot Cocoa",
+   "character": "하츠네미쿠 마쉬멜로 핫 코코아",
+   "db_height_mm": "220",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/1139598/Hatsune+Miku+Marshmallow+Hot+Cocoa+Figure",
+   "official_title": "Hatsune Miku Marshmallow Hot Cocoa Figure",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict",
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 143,
+   "manufacturer": "SOSKILL",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Snow Miku Freezing Point",
+   "character": "하츠네미쿠 스노우미쿠 프리징 포인트에코 프라모델 유키미쿠",
+   "db_height_mm": "160",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "SNOW MIKU",
+     "url": "https://www.goodsmile.info/en/product/5481/SNOW+MIKU.html",
+     "official_title": "SNOW MIKU",
+     "manufacturer_official": "FREEing",
+     "series_official": "Character Vocal Series 01: Hatsune Miku",
+     "height_mm": 420,
+     "cont_db": 0.3333,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 145,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Jiangshi ver",
+   "character": "하츠네미쿠 강시 ver",
+   "db_height_mm": "233",
+   "verdict": "staged",
+   "source": "design_coco",
+   "source_url": "https://coco-store.jp/products/54",
+   "official_title": "初音ミク キョンシーVer. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 146,
+   "manufacturer": "blokees",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Sakura Miku Blocy",
+   "character": "하츠네미쿠 사쿠라미쿠 블로키",
+   "db_height_mm": "150",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 148,
+   "manufacturer": "blokees",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Miracle Sound Star",
+   "character": "하츠네미쿠 미라클 사운드 스타",
+   "db_height_mm": "108",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 149,
+   "manufacturer": "Hobby Stock",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Digital Stars 2023 ver",
+   "character": "하츠네미쿠 Digital Stars 2023 ver",
+   "db_height_mm": "230",
+   "verdict": "no_official_product_page",
+   "reason": "공식 제품 페이지를 특정하지 못함(Digital Stars 한정 유통 추정)"
+  },
+  {
+   "uid": 150,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Yumekawa Princess Lavender ver",
+   "character": "하츠네미쿠 유메카와 프린세스 라벤더 ver",
+   "db_height_mm": "210",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/tnl-shfeyrtl",
+   "official_title": "TENITOL 初音ミク 夢かわプリンセス ラベンダーver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 151,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Cinderella",
+   "character": "하츠네미쿠 원더랜드 신데렐라",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 152,
+   "manufacturer": "eStream",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Project Sekai Hatsune Miku Championship 2022 Autumn",
+   "character": "프로젝트세카이 하츠네미쿠 챔피온쉽 2022 가을 ver",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "estream",
+   "source_url": "https://ec.shibuya-scramble-figure.com/shop/products/4582534347999",
+   "official_title": "受注期間 2025/3/31 23:59 まで 販売終了 『プロジェクトセカイ Championship 2022 Autumn』 初音ミク -プロジェクトセカイ Championship 2022 Autumn Ver.- ¥ 26,950（税込）",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 155,
+   "manufacturer": "RIBOSE",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Fantasia Watch",
+   "character": "하츠네미쿠 판타지아 워치",
+   "db_height_mm": "250",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 157,
+   "manufacturer": "Max Factory",
+   "position": "figma",
+   "series": "하츠네미쿠",
+   "english_name": "Snow Miku Feast ver",
+   "character": "하츠네미쿠 유키미쿠 진수성찬 ver",
+   "db_height_mm": "140",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음"
+  },
+  {
+   "uid": 158,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Red Riding Hood",
+   "character": "하츠네미쿠원더랜드 빨간모자",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451827900",
+   "official_title": "初音ミク　Wonderland フィギュア　赤ずきん",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 159,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Winter Live Ver",
+   "character": "하츠네미쿠 윈터라이브 Ver",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 161,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Winter Image ver",
+   "character": "하츠네미쿠 겨울 이미지 ver",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 162,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Puss in Boots",
+   "character": "하츠네미쿠원더랜드 장화신은 고양이",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451994300",
+   "official_title": "初音ミク　Wonderland フィギュア　長靴を履いた猫",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 163,
+   "manufacturer": "blokees",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku 17th Anniversary ver",
+   "character": "하츠네미쿠 17주년 ver",
+   "db_height_mm": "150",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 164,
+   "manufacturer": "FuRyu",
+   "position": "Noodle Stopper",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Vintage Doll Style",
+   "character": "하츠네미쿠 빈티지 돌 스타일",
+   "db_height_mm": "150",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "TENITOL BIGぬーどるストッパーフィギュア 初音ミク 恋するブレザーver.",
+     "url": "https://furyu-hm.com/products/tnl-e86hc3g3",
+     "missing": [
+      "Vintage Doll"
+     ]
+    },
+    {
+     "title": "TENITOL BIGぬーどるストッパーフィギュア 初音ミク 恋するブレザーver. アクリル台座付き",
+     "url": "https://furyu-hm.com/products/tnl-wd4u3f3k",
+     "missing": [
+      "Vintage Doll"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 165,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Birthday 2025 Party Ver",
+   "character": "AMP+ 보컬로이드 하츠네미쿠 MIKU Birthday 2025 (Party Ver.)",
+   "db_height_mm": "210",
+   "verdict": "review",
+   "source": "taito",
+   "reason": "공식 상세 후보는 있으나 제목 검증 실패",
+   "candidates": [
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0451920300",
+     "official_title": "初音ミク Birthday2025　AMP＋ フィギュア～Party ver.～（タイクレ限定）",
+     "reject": "title_verify_fail ['taikure_limited']"
+    }
+   ]
+  },
+  {
+   "uid": 167,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Sleeping Beauty",
+   "character": "하츠네미쿠원더랜드 잠자는 공주",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451922800",
+   "official_title": "初音ミク　Wonderland フィギュア 眠れる森の美女",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 168,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Fashion Preppy ver",
+   "character": "하츠네미쿠 패션 플레피 ver",
+   "db_height_mm": "180",
+   "verdict": "review",
+   "source": "taito",
+   "reason": "공식 상세 후보는 있으나 제목 검증 실패",
+   "candidates": [
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0451910800",
+     "official_title": "初音ミク　Fashion フィギュア Preppy（タイクレ限定）",
+     "reject": "title_verify_fail ['taikure_limited']"
+    }
+   ]
+  },
+  {
+   "uid": 170,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Rody Fairy Tale ver",
+   "character": "AMP+ 보컬로이드 하츠네미쿠 X 로디 (페어리테일 ver)",
+   "db_height_mm": "170",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 172,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "TENITOL Hatsune Miku GALAXY LIVE ver",
+   "character": "테니톨 보컬로이드 하츠네미쿠 GALAXY LIVE ver",
+   "db_height_mm": "215",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/tnl-ed47lmag",
+   "official_title": "TENITOL 初音ミク GALAXY LIVE ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 175,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "TENITOL Racing Miku 2024 Tropical Ver",
+   "character": "테니톨 보컬로이드 하츠네미쿠 레이싱미쿠 2024 트로피컬 Ver",
+   "db_height_mm": "210",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "공식 후보 복수(버전/스케일 구분 불가)",
+   "candidates": [
+    {
+     "title": "TENITOL レーシングミク 2024 Tropical Ver.",
+     "url": "https://furyu-hm.com/products/tnl-frykhkph",
+     "official_title": "TENITOL レーシングミク 2024 Tropical Ver.",
+     "height_mm": 210
+    },
+    {
+     "title": "TENITOL レーシングミク 2024 Tropical original Ver.",
+     "url": "https://furyu-hm.com/products/tnl-5jzbgyle",
+     "official_title": "TENITOL レーシングミク 2024 Tropical original Ver.",
+     "height_mm": 210
+    }
+   ]
+  },
+  {
+   "uid": 176,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Rapunzel",
+   "character": "하츠네미쿠원더랜드 라푼젤",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451876900",
+   "official_title": "初音ミク　Wonderland フィギュア ラプンツェル",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 178,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Sakura Miku Cherry Cushion ver",
+   "character": "데스크탑큐트 보컬로이드 하츠네미쿠 사쿠라미쿠 체리 쿠션 ver",
+   "db_height_mm": "130",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 179,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Fashion Country ver",
+   "character": "하츠네미쿠 패션 컨트리 ver",
+   "db_height_mm": "180",
+   "verdict": "review",
+   "source": "taito",
+   "reason": "공식 상세 후보는 있으나 제목 검증 실패",
+   "candidates": [
+    {
+     "url": "https://taito.co.jp/taito-prize/0451916700",
+     "official_title": "初音ミク　オリジナルぬいぐるみ　Fashion～Country～",
+     "reject": "title_verify_fail ['not_figure']"
+    }
+   ]
+  },
+  {
+   "uid": 180,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Snow Miku Sky Town 10th Anniversary Ver",
+   "character": "하츠네미쿠 유키미쿠 스카이타운10th Anniversary Ver",
+   "db_height_mm": "249",
+   "verdict": "staged",
+   "source": "design_coco",
+   "source_url": "https://coco-store.jp/products/42",
+   "official_title": "雪ミク スカイタウン 10th Anniversary Ver. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 182,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Rody",
+   "character": "타이토 AMP+ 보컬로이드 하츠네미쿠 X 로디",
+   "db_height_mm": "200",
+   "verdict": "review",
+   "source": "taito",
+   "reason": "공식 상세 후보는 있으나 제목 검증 실패",
+   "candidates": [
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0452052800",
+     "official_title": "初音ミク×RODY　描き下ろしぬいぐるみマスコット　セーラー服ver.～巡音ルカ＆MEIKO＆KAITO～",
+     "reject": "title_verify_fail ['not_figure']"
+    },
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0452033700",
+     "official_title": "初音ミク×RODY　描き下ろしぬいぐるみマスコット　セーラー服ver.～初音ミク＆鏡音リン＆鏡音レン～",
+     "reject": "title_verify_fail ['not_figure']"
+    },
+    {
+     "url": "https://www.taito.co.jp/taito-prize/0451910900",
+     "official_title": "初音ミク×Rody　AMP＋ フィギュア～メルヘンver.～（タイクレ限定）",
+     "reject": "title_verify_fail ['taikure_limited']"
+    }
+   ]
+  },
+  {
+   "uid": 183,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Snow White",
+   "character": "하츠네미쿠 원더랜드 백설공주",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 185,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Mid Autumn",
+   "character": "하츠네미쿠 중추의 밤 ver",
+   "db_height_mm": "270",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-kjfuauxd",
+   "official_title": "初音ミク 中秋の夜ver. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "multiple_candidates_height_resolved"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 186,
+   "manufacturer": "FuRyu",
+   "position": "Noodle Stopper",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Noodle Stopper Blazer",
+   "character": "테니톨빅 보컬로이드 하츠네미쿠 누들스토퍼 사랑하는 블레이저",
+   "db_height_mm": "320",
+   "verdict": "review",
+   "source": "furyu",
+   "reason": "공식 후보 복수(버전/스케일 구분 불가)",
+   "candidates": [
+    {
+     "title": "TENITOL BIGぬーどるストッパーフィギュア 初音ミク 恋するブレザーver.",
+     "url": "https://furyu-hm.com/products/tnl-e86hc3g3",
+     "official_title": "TENITOL BIGぬーどるストッパーフィギュア 初音ミク 恋するブレザーver.",
+     "height_mm": 320
+    },
+    {
+     "title": "TENITOL BIGぬーどるストッパーフィギュア 初音ミク 恋するブレザーver. アクリル台座付き",
+     "url": "https://furyu-hm.com/products/tnl-wd4u3f3k",
+     "official_title": "TENITOL BIGぬーどるストッパーフィギュア 初音ミク 恋するブレザーver. アクリル台座付き",
+     "height_mm": 320
+    }
+   ]
+  },
+  {
+   "uid": 187,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Fashion Punk ver",
+   "character": "하츠네미쿠 패션 펑크 ver",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 188,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Magical Mirai 2024 Ver",
+   "character": "하츠네미쿠 매지컬미라이 2024 Ver",
+   "db_height_mm": "248",
+   "verdict": "staged",
+   "source": "design_coco",
+   "source_url": "https://coco-store.jp/products/35",
+   "official_title": "初音ミク「マジカルミライ 2024」Ver. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 190,
+   "manufacturer": "DMM Factory",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Rosuuri Ver",
+   "character": "리에이터스컬렉션피규어 보컬로이드 하츠네미쿠 Rosuuri Ver",
+   "db_height_mm": "270",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/62052/Creators+Collection+Figure+Hatsune+Miku+Rosuuri+Ver.",
+   "official_title": "Creators Collection Figure Hatsune Miku: Rosuuri Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "has_rerelease",
+    "page_release_is_rerelease"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 191,
+   "manufacturer": "Hobby Stock",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku EXPO 2023 VR Ver",
+   "character": "하츠네미쿠 EXPO 2023 VR Ver",
+   "db_height_mm": "360",
+   "verdict": "no_official_product_page",
+   "reason": "공식 제품 페이지를 특정하지 못함(Digital Stars 한정 유통 추정)"
+  },
+  {
+   "uid": 193,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku MIKU WITH YOU 2024 Ver",
+   "character": "하츠네미쿠 MIKU WITH YOU 2024 Ver",
+   "db_height_mm": "295",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-54bqhvtn",
+   "official_title": "初音ミク「MIKU WITH YOU 2024」Ver. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 194,
+   "manufacturer": "SEGA",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Autumn Outing",
+   "character": "하츠네미쿠 어텀아우팅 세가",
+   "db_height_mm": "220",
+   "verdict": "js_list_no_static_detail",
+   "reason": "SEGA Plaza(segaplaza.jp)는 Nuxt JS 렌더링이고 sitemap에 제품 URL이 없어 정적 수집 불가. 내부 API 역추적은 하지 않음",
+   "candidate_url_memo": "https://segaplaza.jp/prize/"
+  },
+  {
+   "uid": 196,
+   "manufacturer": "Wonderful works",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku 2021 Vacation Style Ver",
+   "character": "하츠네미쿠 2021 Vacation Style Ver",
+   "db_height_mm": "240",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/61544/Racing+Miku+2021+Vacation+Style+Ver.",
+   "official_title": "Racing Miku 2021: Vacation Style Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict",
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 197,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Birthday 2024 Ver",
+   "character": "AMP+ 보컬로이드 하츠네미쿠 Birthday 2024 Ver",
+   "db_height_mm": "210",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 198,
+   "manufacturer": "SOSKILL",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Sing the Future",
+   "character": "박스데미지 보컬로이드 하츠네미쿠 싱더퓨처 프라모델",
+   "db_height_mm": "160",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함(프라모델 브랜드)"
+  },
+  {
+   "uid": 201,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Taito Desktop Cute Hatsune Miku Cat Ear T-shirt",
+   "character": "박스데미지 타이토 데스크탑 큐트 피규어 보컬로이드 하츠네미쿠 고양이 귀 티셔츠 Ver",
+   "db_height_mm": "130",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0452060600",
+   "official_title": "初音ミク　Desktop Cute フィギュア　～猫耳Tシャツver.～",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 203,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Taito Hatsune Miku Fashion Lolita",
+   "character": "타이토 보컬로이드 하츠네미쿠 패션 로리타 ver.",
+   "db_height_mm": "260",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 204,
+   "manufacturer": "Max Factory",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "PLAMATEA Hatsune Miku Happy 16th Birthday",
+   "character": "PLAMATEA 보컬로이드 하츠네미쿠 Happy 16th Birthday Ver.",
+   "db_height_mm": "160",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/57238/PLAMATEA+Hatsune+Miku+Happy+16th+Birthday+Ver.",
+   "official_title": "PLAMATEA Hatsune Miku: Happy 16th Birthday Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "has_rerelease",
+    "page_release_is_rerelease"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 207,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Design Coco Hatsune Miku Japan Tour 2023 Thunderbolt",
+   "character": "보컬로이드 하츠네미쿠 재팬투어 2023 썬더볼트 디자인코코",
+   "db_height_mm": "317",
+   "verdict": "no_candidate",
+   "reason": "COCO Store 공식 목록에 캐릭터+버전이 맞는 제품 없음(판매 종료 후 삭제 추정)",
+   "candidate_url_memo": "https://coco-store.jp/collections/all"
+  },
+  {
+   "uid": 209,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Design Coco Hatsune Miku Miku Expo 2023",
+   "character": "보컬로이드 하츠네미쿠 미쿠엑스포 2023 ver 디자인코코",
+   "db_height_mm": "244",
+   "verdict": "staged",
+   "source": "design_coco",
+   "source_url": "https://coco-store.jp/products/22",
+   "official_title": "初音ミク MIKU EXPO 2023 VR -Costume Contest Grand Prize Design- 1/7スケールフィギ",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 211,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Taito Kuji Hatsune Miku 39 Day Anniversary",
+   "character": "타이토쿠지 보컬로이드 하츠네미쿠 39데이 애니버서리 2nd 시즌",
+   "db_height_mm": "190",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 212,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku 16th Anniversary Bust",
+   "character": "보컬로이드 하츠네미쿠 16주년 흉상 피규어",
+   "db_height_mm": "250",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 213,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "5등분의 신부",
+   "english_name": "TENITOL Nakano Miku Fig a la mode",
+   "character": "TENITOL 5등분의신부 Fig a la mode 나카노미쿠",
+   "db_height_mm": "120",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 215,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Taito AMP+ Hatsune Miku Rody 39 Thank You",
+   "character": "박스데미지_타이토_amp+_보컬로이드 하츠네미쿠X로디 39 Thank You Ver",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 216,
+   "manufacturer": "spiritale",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "spiritale Hatsune Miku Birthday 2022 Polaris",
+   "character": "spiritale_하츠네미쿠_리뷰영상_보컬로이드_하츠네미쿠_birthday_2022_polaris_ver_스피릿테일",
+   "db_height_mm": "300",
+   "verdict": "official_store_no_archive",
+   "reason": "TAITO 직販 TAITO GEAR&GOODS(taito-goods.jp) 수주 기간 종료 후 아카이브 제품 페이지를 확인하지 못함",
+   "candidate_url_memo": "https://taito-goods.jp/"
+  },
+  {
+   "uid": 217,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Taito AMP Hatsune Miku Princess",
+   "character": "박스데미지 타이토 AMP 보컬로이드 하츠네미쿠 프린세스",
+   "db_height_mm": "210",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 219,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "TENITOL Hatsune Miku Yumekawa Princess",
+   "character": "TENITOL 보컬로이드 하츠네미쿠 유메카와프린세스",
+   "db_height_mm": "210",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/tnl-shfeyrtl",
+   "official_title": "TENITOL 初音ミク 夢かわプリンセス ラベンダーver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 221,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Magical Mirai 2023",
+   "character": "보컬로이드 하츠네미쿠 매지컬미라이 2023ver",
+   "db_height_mm": "200",
+   "verdict": "staged",
+   "source": "design_coco",
+   "source_url": "https://coco-store.jp/products/11",
+   "official_title": "初音ミク「マジカルミライ 2023」Ver. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 222,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Taito Hatsune Miku China Dress",
+   "character": "타이토 보컬로이드 하츠네미쿠 코스튬 차이나 드레스 ver",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 226,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Taito Hatsune Miku Fashion Subculture",
+   "character": "박스데미지 타이토 보컬로이드 하츠네미쿠 패션 서브컬쳐 ver",
+   "db_height_mm": "200",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 228,
+   "manufacturer": "eStream",
+   "position": "Scale",
+   "series": "5등분의 신부",
+   "english_name": "Shibuya Scramble Nakano Miku Floral Dress",
+   "character": "SSF-52 5등분의신부 나카노미쿠 Floral Dress Ver 시부야스크램블피규어",
+   "db_height_mm": "242",
+   "verdict": "no_candidate",
+   "reason": "渋谷スクランブル 공식 EC 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://ec.shibuya-scramble-figure.com/"
+  },
+  {
+   "uid": 234,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Cafe Maid",
+   "character": "보컬로이드 하츠네미쿠 카페 메이드 ver",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 236,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Wonderland Puss in Boots",
+   "character": "보컬로이드 하츠네미쿠 원더랜드 장화신은 고양이 ver",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "taito",
+   "source_url": "https://www.taito.co.jp/taito-prize/0451994300",
+   "official_title": "初音ミク　Wonderland フィギュア　長靴を履いた猫",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3",
+    "prize_no_price"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 237,
+   "manufacturer": "TAITO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Miku Day Bust",
+   "character": "보컬로이드 하츠네미쿠 미쿠데이 기념 흉상 ver by 후지쵸코",
+   "db_height_mm": "180",
+   "verdict": "no_candidate",
+   "reason": "공식 목록 JS 렌더링+sitemap 제품 URL 없음. 후보 인덱스에서 맞는 공식 상세 링크를 찾지 못함",
+   "candidate_url_memo": "https://www.taito.co.jp/taito-prize"
+  },
+  {
+   "uid": 238,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "FuRyu TENITOL Hatsune Miku China",
+   "character": "TENITOL 보컬로이드 하츠네미쿠 차이나 Ver 후류",
+   "db_height_mm": "135",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/tnl-2yxdmwgk",
+   "official_title": "TENITOL 初音ミク チャイナver.",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 242,
+   "manufacturer": "Design COCO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Magical Mirai 10th Anniversary",
+   "character": "보컬로이드 하츠네미쿠 매지컬 미라이 10th Anniversary Ver.",
+   "db_height_mm": "260",
+   "verdict": "staged",
+   "source": "design_coco",
+   "source_url": "https://coco-store.jp/products/1",
+   "official_title": "初音ミク「マジカルミライ」10th Anniversary Ver. 1/7スケールフィギュア",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "multiple_candidates_height_resolved"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 243,
+   "manufacturer": "eStream",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Shibuya Scramble Hatsune Miku RAGE Project Sekai 2020",
+   "character": "SSF 보컬로이드 프로젝트세카이컬러풀스테이지! feat. 하츠네미쿠 「하츠네미쿠 -RAGE 프로젝트 세카이 2020 Ver.-」",
+   "db_height_mm": "305",
+   "verdict": "no_candidate",
+   "reason": "渋谷スクランブル 공식 EC 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://ec.shibuya-scramble-figure.com/"
+  },
+  {
+   "uid": 249,
+   "manufacturer": "Kotobukiya",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Frame Music Girl Hatsune Miku TAMOTU",
+   "character": "FG145 보컬로이드 프레임뮤직걸 하츠네미쿠 마룻토이즈 ver with TAMOTU 미쿠 ver",
+   "db_height_mm": "150",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 251,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "TENITOL Hatsune Miku Light",
+   "character": "보컬로이드 TENITOL 하츠네미쿠 라이트",
+   "db_height_mm": "220",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 259,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Magical Mirai 2021",
+   "character": "보컬로이드 하츠네미쿠 매지컬미라이 2021 ver.",
+   "db_height_mm": "260",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-jaclqdvd",
+   "official_title": "初音ミク「マジカルミライ 2021」Ver. 1/7スケールフィギュア",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 260,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku My Little Pony Bishoujo",
+   "character": "SV321 보컬로이드 하츠네미쿠 feat 마이리틀포니 미소녀",
+   "db_height_mm": "215",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 263,
+   "manufacturer": "Tokyo Otaku Mode",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku LAM Rocker",
+   "character": "보컬로이드 하츠네미쿠 LAM 록커 ver.",
+   "db_height_mm": "280",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 264,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Chronicle",
+   "character": "보컬로이드 하츠네미쿠 크로니클",
+   "db_height_mm": "355",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-vu8szxtw",
+   "official_title": "初音ミク・クロニクル 1/7スケールフィギュア",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 267,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "BiCute Hatsune Miku White Rabbit Pearl Color",
+   "character": "BiCute 보컬로이드 하츠네미쿠 화이트 래빗 펄 컬러 ver Illustrated by anmi 안미 비큐트",
+   "db_height_mm": "300",
+   "verdict": "no_candidate",
+   "reason": "공식몰 sitemap+프라이즈 스케줄 목록에 캐릭터+버전이 맞는 제품 없음(프라이즈 과거분은 스케줄 아카이브 없음)",
+   "candidate_url_memo": "https://furyuprize.com/schedule"
+  },
+  {
+   "uid": 272,
+   "manufacturer": "KADOKAWA",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Maneki Miku",
+   "character": "보컬로이드 하츠네미쿠 마네키미쿠 ver",
+   "db_height_mm": "230",
+   "verdict": "staged",
+   "source": "archive",
+   "source_url": "https://www.goodsmile.info/en/product/14897/Hatsune+Miku+Maneki+Miku+ver+KADOKAWA+Special+Set.html",
+   "official_title": "Hatsune Miku: Maneki Miku ver. KADOKAWA Special Set",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 273,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Cat Ear Headphone",
+   "character": "보컬로이드 하츠네미쿠 고양이귀 헤드폰 ver",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-7qssdjtl",
+   "official_title": "【妖舞YOWU×F:NEX】初音ミク 猫耳ヘッドフォンVer. 1/7スケールフィギュア",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 274,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "FuRyu Hatsune Miku Magical Mirai 2020 Winter Festival",
+   "character": "보컬로이드 하츠네미쿠매지컬미라이2020 겨울축제Ver 후류",
+   "db_height_mm": "225",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-yammzjov",
+   "official_title": "初音ミク「マジカルミライ 2020 -Winter Festival-」Ver. 1/7スケールフィギュア",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 275,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Magical Mirai 2020 Summer Festival",
+   "character": "하츠네미쿠 하츠네미쿠매지컬미라이2020 여름축제Ver.",
+   "db_height_mm": "230",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-tyyr4kmr",
+   "official_title": "初音ミク「マジカルミライ 2020 -夏まつり-」Ver. 1/7スケールフィギュア",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 276,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "쿠드와후타",
+   "english_name": "Kud Wafter Noumi Kudryavka",
+   "character": "PP902 쿠드와후타 노우미쿠드랴프카",
+   "db_height_mm": "225",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 277,
+   "manufacturer": "Max Factory",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Kentaro Yabuki",
+   "character": "보컬로이드 하츠네미쿠 야부키켄타로 xosoba Ver",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/7849/Hatsune+Miku+Kentaro+Yabuki+x+osoba+Ver.",
+   "official_title": "Hatsune Miku: Kentaro Yabuki x osoba Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 278,
+   "manufacturer": "WING",
+   "position": "Scale",
+   "series": "5등분의 신부",
+   "english_name": "Nakano Ichika & Nakano Miku Wing",
+   "character": "5등분의신부 나카노이치카 & 나카노미쿠 윙",
+   "db_height_mm": "240",
+   "verdict": "staged",
+   "source": "archive",
+   "source_url": "https://www.goodsmile.info/en/product/10055/Ichika+Nakano+Miku+Nakano.html",
+   "official_title": "Ichika Nakano & Miku Nakano",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "height_conflict",
+    "name_match_medium"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 280,
+   "manufacturer": "BROCCOLI",
+   "position": "Scale",
+   "series": "쿠드와후타",
+   "english_name": "Kud Wafter Noumi Kudryavka",
+   "character": "쿠드와후타 노우미쿠드랴프카",
+   "db_height_mm": "225",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 283,
+   "manufacturer": "Kotobukiya",
+   "position": "plastic model",
+   "series": "하츠네미쿠",
+   "english_name": "Frame Music Girl Hand Scale Hatsune Miku",
+   "character": "FG081 프레임뮤직걸 핸드스케일 하츠네미쿠",
+   "db_height_mm": "75",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 286,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku BISHOUJO ReMIX Shunya Yamashita",
+   "character": "BISHOUJOReMIX시리즈 하츠네미쿠 illustration by 야마시타슌야",
+   "db_height_mm": "247",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 289,
+   "manufacturer": "ALPAMAX",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Miku Expo 2019 Taiwan & Hong Kong",
+   "character": "캐릭터보컬시리즈01 하츠네미쿠 미쿠엑스포2019 타이완 & 홍콩 Ver.",
+   "db_height_mm": "270",
+   "verdict": "staged",
+   "source": "alphamax",
+   "source_url": "https://alphamax.jp/ja-JP/Products/detail/ax0212miku",
+   "official_title": "初音ミク MIKU EXPO 2019 Taiwan ＆ Hong Kong Ver. キャラクター・ボーカル・シリーズ01 初音ミク",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 291,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Frame Music Girl Sakura Miku",
+   "character": "프레임뮤직걸 사쿠라미쿠",
+   "db_height_mm": "150",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 298,
+   "manufacturer": "Aqua Marine",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Racing Miku 2018 Challenging to the TOP",
+   "character": "레이싱미쿠 2018 Challenging to the TOP",
+   "db_height_mm": "230",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Racing Miku 2018: Challenging to the TOP",
+     "url": "https://www.goodsmile.info/en/product/8282/Racing+Miku+2018+Challenging+to+the+TOP.html",
+     "reject": "fetch_fail HTTPError HTTP Error 404: Not Found"
+    },
+    {
+     "title": "Racing Miku 2018 Ver.",
+     "url": "https://www.goodsmile.info/en/product/7613/Racing+Miku+2018+Ver.html",
+     "official_title": "Racing Miku 2018 Ver.",
+     "manufacturer_official": "GOODSMILE RACING",
+     "series_official": "Hatsune Miku GT Project",
+     "height_mm": 230,
+     "cont_db": 0.4,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 314,
+   "manufacturer": "AMAKUNI",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Racing Miku 2017",
+   "character": "레이싱미쿠 2017 ver.",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "amakuni",
+   "source_url": "https://amakuni.info/product/index01210000.html",
+   "official_title": "レーシングミク2017Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 315,
+   "manufacturer": "Max Factory",
+   "position": "figma",
+   "series": "하츠네미쿠",
+   "english_name": "figma Racing Miku 2016 TeamUKYO",
+   "character": "figma  레이싱미쿠 2016 TeamUKYO 응원 ver.",
+   "db_height_mm": "140",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/4405/figma+Racing+Miku+2016+TeamUKYO+Support+ver.",
+   "official_title": "figma Racing Miku 2016: TeamUKYO Support ver.",
+   "photos": 5,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 316,
+   "manufacturer": "BANPRESTO",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Racing Miku 2017 TeamUKYO",
+   "character": "하츠네미쿠 레이싱 미쿠 2017 팀 UKYO 응원 버전",
+   "db_height_mm": "130",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 324,
+   "manufacturer": "ALPAMAX",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku 2D Dream Fever",
+   "character": "보컬로이드 하츠네 미쿠 이차원 드림 피버 ver.",
+   "db_height_mm": "230",
+   "verdict": "staged",
+   "source": "alphamax",
+   "source_url": "https://alphamax.jp/ja-JP/Products/detail/ax-0128miku",
+   "official_title": "初音ミク -二次元ドリームフィーバーver.- VOCALOID",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 326,
+   "manufacturer": "Max Factory",
+   "position": "figma",
+   "series": "하츠네미쿠",
+   "english_name": "figma Racing Miku 2015 TeamUKYO",
+   "character": "figma  레이싱 미쿠 2015 TeamUKYO 응원 ver",
+   "db_height_mm": "140",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "figma Racing Miku 2015: TeamUKYO Support ver.",
+     "url": "https://www.goodsmile.com/en/product/3505/figma+Racing+Miku+2015+TeamUKYO+Support+ver.",
+     "official_title": "figma Racing Miku 2015: TeamUKYO Support ver.",
+     "manufacturer_official": "Max Factory",
+     "series_official": "Racing Miku 2015",
+     "height_mm": 140,
+     "cont_db": 1.0,
+     "reject": "series_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 331,
+   "manufacturer": "Alter",
+   "position": "Scale",
+   "series": "마에카와 미쿠",
+   "english_name": "The Idolmaster Cinderella Girls Miku Maekawa",
+   "character": "아이돌 마스터 신데렐라 걸즈 마에카와 미쿠",
+   "db_height_mm": "200",
+   "verdict": "js_list",
+   "reason": "공식 목록이 JS 렌더링이라 정적 수집으로 제품 URL을 충분히 확보하지 못함",
+   "candidate_url_memo": "https://alter-web.jp/products/"
+  },
+  {
+   "uid": 338,
+   "manufacturer": "Hobby Stock",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Digital Stars 2022",
+   "character": "하츠네미쿠 HATSUNE MIKU Digital Stars 2022 ver",
+   "db_height_mm": "470",
+   "verdict": "no_official_product_page",
+   "reason": "공식 제품 페이지를 특정하지 못함(Digital Stars 한정 유통 추정)"
+  },
+  {
+   "uid": 340,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Spring Festival 2023",
+   "character": "하츠네미쿠 2023 춘절 ver",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-ko6d4ssz",
+   "official_title": "【F:NEX × POPPRO】初音ミク 2023春節Ver. 1/7スケールフィギュア",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 342,
+   "manufacturer": "ALPAMAX",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku MIKU EXPO 2021",
+   "character": "보컬로이드 하츠네미쿠 MIKU EXPO 2021 Online ver",
+   "db_height_mm": "280",
+   "verdict": "staged",
+   "source": "alphamax",
+   "source_url": "https://alphamax.jp/ja-JP/Products/detail/ax0247miku_expo_2021",
+   "official_title": "初音ミク MIKU EXPO 2021 Online ver. キャラクター・ボーカル・シリーズ01 初音ミク",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 343,
+   "manufacturer": "FuRyu",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Midsummer Night's Fireworks",
+   "character": "하츠네미쿠 한여름밤 불꽃놀이 ver.",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "furyu",
+   "source_url": "https://furyu-hm.com/products/fnx-xtkkxmgc",
+   "official_title": "初音ミク 真夏花火Ver. 1/7スケールフィギュア",
+   "photos": 1,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month",
+    "photos_lt_3"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 349,
+   "manufacturer": "Max Factory",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Racing Miku 2010 Kentaro Yabuki",
+   "character": "레이싱미쿠 2010 ver Art 야부키켄타로",
+   "db_height_mm": "180",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/10645/Racing+Miku+2010+Ver.+Art+by+Kentaro+Yabuki",
+   "official_title": "Racing Miku 2010 Ver. Art by Kentaro Yabuki",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 350,
+   "manufacturer": "spiritale",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Birthday 2021 Pretty Rabbit",
+   "character": "하츠네미쿠 birthday 2021 pretty rabbit ver Illustrated by hakusai",
+   "db_height_mm": "215",
+   "verdict": "official_store_no_archive",
+   "reason": "TAITO 직販 TAITO GEAR&GOODS(taito-goods.jp) 수주 기간 종료 후 아카이브 제품 페이지를 확인하지 못함",
+   "candidate_url_memo": "https://taito-goods.jp/"
+  },
+  {
+   "uid": 351,
+   "manufacturer": "Max Factory",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Virtual Popstar",
+   "character": "하츠네미쿠 버추얼 팝스타 ver",
+   "db_height_mm": "300",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음"
+  },
+  {
+   "uid": 353,
+   "manufacturer": "Myethos",
+   "position": "Scale",
+   "series": "하츠네미쿠",
+   "english_name": "Hatsune Miku Shaohua",
+   "character": "보컬로이드 소광 하츠네미쿠",
+   "db_height_mm": "250",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 359,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "페이트/그랜드 오더",
+   "english_name": "Nendoroid 1158DX Edmond Dantes",
+   "character": "넨도로이드 1158DX 페이트그랜드오더 어벤저 암굴왕 에드먼단테스 영기재림 Ver.",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 632,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "도검난무",
+   "english_name": "Nendoroid Touken Ranbu Sengo Muramasa",
+   "character": "넨도로이드 도검난무 센고 무라마사",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/5699/Nendoroid+Sengomuramasa",
+   "official_title": "Nendoroid 1071 Sengomuramasa",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 672,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "페이트/그랜드 오더",
+   "english_name": "Nendoroid Doll Fate/Grand Order Pretender Oberon",
+   "character": "넨도로이드돌 페이트그랜드오더 프리텐더 오베론 불쾌한 섬머 오베론 Ver.",
+   "db_height_mm": "140",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 1278,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "하이큐!!",
+   "english_name": "Nendoroid Surprise Haikyu!!",
+   "character": "넨도로이드서프라이즈 하이큐 8개입 박스상품",
+   "db_height_mm": "70",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/11554/Nendoroid+Surprise+Haikyu+Nationals+Arc",
+   "official_title": "Nendoroid Surprise Haikyu!! Nationals Arc",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "has_rerelease",
+    "page_release_is_rerelease"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 1494,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "Fate 시리즈",
+   "english_name": "Nendoroid Doll Fate/Grand Order Saber Arthur Pendragon Prototype White Rose",
+   "character": "넨도로이드돌 FateGrandOrder 세이버아서팬드래곤 〔프로토타입〕 영의개방 -화이트 로즈- ver.",
+   "db_height_mm": "140",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/10134/Nendoroid+Doll+Saber+Arthur+Pendragon+Prototype+Costume+Dress+-White+Rose-+Ver.",
+   "official_title": "Nendoroid Doll Saber/Arthur Pendragon (Prototype): Costume Dress -White Rose- Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 1798,
+   "manufacturer": "Phat!",
+   "position": "Nendoroid",
+   "series": "넨도로이드 플레이세트",
+   "english_name": "Nendoroid Playset 09 Cafe B",
+   "character": "넨도로이드 플레이세트 09 찻집 B세트",
+   "db_height_mm": "160",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스에 Playset #09 Cafe 후보가 있으나 버전(A/B) 확정 필요"
+  },
+  {
+   "uid": 1799,
+   "manufacturer": "Phat!",
+   "position": "Nendoroid",
+   "series": "넨도로이드 플레이세트",
+   "english_name": "Nendoroid Playset 09 Cafe A",
+   "character": "넨도로이드 플레이세트 09 찻집 A세트",
+   "db_height_mm": "160",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스에 Playset #09 Cafe 후보가 있으나 버전(A/B) 확정 필요"
+  },
+  {
+   "uid": 1952,
+   "manufacturer": "GOODSMILE아츠상하이",
+   "position": "Nendoroid",
+   "series": "소녀전선",
+   "english_name": "Nendoroid Girls' Frontline G11",
+   "character": "넨도로이드 소녀전선 G11",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/7223/Nendoroid+Gr+G11",
+   "official_title": "Nendoroid 1338 Gr G11",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 1972,
+   "manufacturer": "GOODSMILE아츠상하이",
+   "position": "Nendoroid",
+   "series": "제5인격",
+   "english_name": "Nendoroid Identity V Gardener",
+   "character": "넨도로이드 제5인격 정원사",
+   "db_height_mm": "110",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/7132/Nendoroid+Gardener",
+   "official_title": "Nendoroid 1253 Gardener",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "name_match_medium",
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 1999,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "Fate 시리즈",
+   "english_name": "Nendoroid Fate/Grand Order Rider Ozymandias Ascension",
+   "character": "넨도로이드 FateGrandOrder 라이더 오지만디아스 영기재림 Ver.",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/7025/Nendoroid+Rider+Ozymandias+Ascension+Ver.",
+   "official_title": "Nendoroid Rider/Ozymandias: Ascension Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2015,
+   "manufacturer": "toy tec(Toytec)(Toytec)",
+   "position": "Nendoroid",
+   "series": "카구야 님은 고백받고 싶어",
+   "english_name": "Nendoroid Kaguya-sama: Love is War Shinomiya Kaguya",
+   "character": "넨도로이드 카구야님은고백받고싶어 시노미야카구야",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/6955/Nendoroid+Kaguya+Shinomiya",
+   "official_title": "Nendoroid 1288 Kaguya Shinomiya",
+   "photos": 5,
+   "confidence": "medium",
+   "flags": [
+    "has_rerelease",
+    "manufacturer_conflict",
+    "name_match_medium",
+    "page_release_is_rerelease",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2048,
+   "manufacturer": "Fine Clover",
+   "position": "Nendoroid",
+   "series": "레아님 (Original)",
+   "english_name": "Nendoroid Lea",
+   "character": "넨도로이드 레아님",
+   "db_height_mm": "100",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2105,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "문호 스트레이독스",
+   "english_name": "Nendoroid Bungo Stray Dogs Nakahara Chuuya",
+   "character": "넨도로이드 문호스트레이독스 나카하라츄야",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/3691/Nendoroid+Chuya+Nakahara",
+   "official_title": "Nendoroid 676 Chuya Nakahara",
+   "photos": 5,
+   "confidence": "high",
+   "flags": [
+    "has_rerelease",
+    "page_release_is_rerelease",
+    "release_month_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2125,
+   "manufacturer": "Max Factory",
+   "position": "Nendoroid",
+   "series": "꼬마마법사 레미",
+   "english_name": "Nendoroid Ojamajo Doremi Senoo Aiko",
+   "character": "넨도로이드 오자마녀도레미 세노오 아이코",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음"
+  },
+  {
+   "uid": 2131,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "Fate 시리즈",
+   "english_name": "Nendoroid Fate/Grand Order Assassin Okada Izo Shimatsuken",
+   "character": "넨도로이드 FateGrand Order 어쌔신 오카다 이조 시말검 Ver.",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/6233/Nendoroid+Assassin+Okada+Izo+Shimatsuken+Ver.",
+   "official_title": "Nendoroid Assassin/Okada Izo: Shimatsuken Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2144,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "Fate 시리즈",
+   "english_name": "Nendoroid Fate/Grand Order Avenger Edmond Dantes Ascension",
+   "character": "넨도로이드 FateGrandOrder 어벤저 암굴왕 에드몽 당테스 영기재림 Ver",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 2151,
+   "manufacturer": "Max Factory",
+   "position": "Nendoroid",
+   "series": "유루캠△",
+   "english_name": "Nendoroid Laid-Back Camp Kagamihara Nadeshiko",
+   "character": "넨도로이드 유루캠 카가미하라 나데시코",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/4857/Nendoroid+Nadeshiko+Kagamihara",
+   "official_title": "Nendoroid 903 Nadeshiko Kagamihara",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2208,
+   "manufacturer": "Medicos",
+   "position": "Nendoroid",
+   "series": "죠죠의 기묘한 모험",
+   "english_name": "Nendoroid JoJo's Bizarre Adventure Stardust Crusaders Dio",
+   "character": "넨도로이드 죠죠의 기묘한 모험 스타더스트 쿠루세이더즈 디오",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "archive",
+   "source_url": "https://www.goodsmile.info/en/product/8168/Nendoroid+DIO.html",
+   "official_title": "Nendoroid DIO",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "has_rerelease",
+    "name_match_medium",
+    "page_release_is_rerelease"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2247,
+   "manufacturer": "Fine Clover",
+   "position": "Nendoroid",
+   "series": "소녀 종말 여행",
+   "english_name": "Nendoroid Girls' Last Tour Yuuri",
+   "character": "넨도로이드 소녀종말여행 유리",
+   "db_height_mm": "100",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2257,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "사이코패스 (PSYCHO-PASS)",
+   "english_name": "Nendoroid Psycho-Pass Sinners of the System Kogami Shinya SS",
+   "character": "넨도로이드 사이코 패스 Sinners of the System 코우가미 신야 SS Ver.",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/5670/Nendoroid+Shinya+Kogami+SS+Ver.",
+   "official_title": "Nendoroid Shinya Kogami: SS Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2268,
+   "manufacturer": "Max Factory",
+   "position": "Nendoroid",
+   "series": "진 여신전생",
+   "english_name": "Nendoroid Shin Megami Tensei Jack-o'-Lantern",
+   "character": "넨도로이드 진 여신전생 잭 오 랜턴",
+   "db_height_mm": "125",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음"
+  },
+  {
+   "uid": 2337,
+   "manufacturer": "Fine Clover",
+   "position": "Nendoroid",
+   "series": "가브릴 드롭아웃",
+   "english_name": "Nendoroid Gabriel DropOut Satania",
+   "character": "넨도로이드 가브릴드롭아웃 사타냐",
+   "db_height_mm": "100",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Nendoroid Gabriel",
+     "url": "https://www.goodsmile.com/en/product/1138622/Nendoroid+Gabriel",
+     "official_title": "Nendoroid 3206 Gabriel",
+     "manufacturer_official": "Good Smile Arts Shanghai",
+     "series_official": "Expelled from Paradise: Resonance",
+     "height_mm": 100,
+     "cont_db": 0.5,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Nendoroid Satania",
+     "url": "https://www.goodsmile.info/en/product/7565/Nendoroid+Satania.html",
+     "official_title": "Nendoroid Satania",
+     "manufacturer_official": "FineΦClover",
+     "series_official": "Gabriel Dropout",
+     "height_mm": 100,
+     "cont_db": 0.5,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 2347,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "도검난무",
+   "english_name": "Nendoroid Touken Ranbu Online Yamanbagiri Kunihiro",
+   "character": "넨도로이드 도검난무 온라인 야만바기리 쿠니히로",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 2435,
+   "manufacturer": "Max Factory",
+   "position": "Nendoroid",
+   "series": "유루캠△",
+   "english_name": "Nendoroid Laid-Back Camp Kagamihara Nadeshiko",
+   "character": "넨도로이드 유루캠 카가미하라 나데시코",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/4857/Nendoroid+Nadeshiko+Kagamihara",
+   "official_title": "Nendoroid 903 Nadeshiko Kagamihara",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2471,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "유리!!! on ICE",
+   "english_name": "Nendoroid Yuri!!! on ICE Victor Nikiforov Coach",
+   "character": "넨도로이드 유리!!! on ICE 빅토르 니키포르프 코치 ver",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 2487,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "오소마츠 상",
+   "english_name": "Nendoroid Osomatsu-san Matsuno Karamatsu",
+   "character": "넨도로이드 오소마츠상 마츠노 카라마츠",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/3375/Nendoroid+Karamatsu+Matsuno",
+   "official_title": "Nendoroid 624 Karamatsu Matsuno",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2490,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "도검난무",
+   "english_name": "Nendoroid Touken Ranbu Online Kashuu Kiyomitsu",
+   "character": "넨도로이드 도검난무 온라인 키요미츠 카슈",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 2501,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "Fate 시리즈",
+   "english_name": "Nendoroid Fate/Grand Order Saber Arthur Pendragon",
+   "character": "넨도로이드 Fate Grand Order 세이버 아서 펜드래곤",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/4570/Nendoroid+Saber+Arthur+Pendragon+Prototype+",
+   "official_title": "Nendoroid 842 Saber/Arthur Pendragon (Prototype)",
+   "photos": 5,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2535,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "도검난무",
+   "english_name": "Nendoroid Touken Ranbu Online Ookanehira",
+   "character": "넨도로이드 도검난무 온라인 오오카네히라",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 2540,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "하이큐!!",
+   "english_name": "Nendoroid Haikyu!! Haiba Lev & Yaku Morisuke",
+   "character": "넨도로이드 하이큐!! 하이바 리에프 & 야쿠 모리스케",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "굿스마일 인덱스 재매칭에서 캐릭터+버전이 모두 맞는 후보 없음(구작/한정 추정)"
+  },
+  {
+   "uid": 2579,
+   "manufacturer": "Max Factory",
+   "position": "Nendoroid",
+   "series": "메카트로 위고",
+   "english_name": "Nendoroid More Mechatro WeGo",
+   "character": "넨도로이드 모어 메카트로위고",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/4151/Nendoroid+More+MechatroWeGo",
+   "official_title": "Nendoroid More: MechatroWeGo",
+   "photos": 5,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2593,
+   "manufacturer": "Play Future",
+   "position": "Nendoroid",
+   "series": "시끌별 녀석들",
+   "english_name": "Nendoroid Urusei Yatsura Lum",
+   "character": "넨도로이드 시끌별 녀석들 라무",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "archive",
+   "source_url": "https://www.goodsmile.info/en/product/6365/Nendoroid+Lum.html",
+   "official_title": "Nendoroid Lum",
+   "photos": 5,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2625,
+   "manufacturer": "Orange Rouge",
+   "position": "Nendoroid",
+   "series": "도검난무",
+   "english_name": "Nendoroid Co-de Touken Ranbu Online Kashuu Kiyomitsu Uchiban",
+   "character": "넨도로이드 코데 도검난무 온라인 키요미츠 카슈 우치반 코데",
+   "db_height_mm": "100",
+   "verdict": "staged",
+   "source": "new",
+   "source_url": "https://www.goodsmile.com/en/product/3977/Nendoroid+Co-de+Kashu+Kiyomitsu+-Hanamaru-+Uchiban+Co-de",
+   "official_title": "Nendoroid Co-de: Kashu Kiyomitsu -Hanamaru- Uchiban Co-de",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "no_official_release_month"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2655,
+   "manufacturer": "MEGA HOUSE",
+   "position": "Look-up",
+   "series": "원신",
+   "english_name": "Look Up Genshin Impact Kaedehara Kazuha",
+   "character": "룩업 원신 카에데하라카즈하 메가하우스",
+   "db_height_mm": "110",
+   "verdict": "no_candidate",
+   "reason": "메가하우스 공식 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://www.megahobby.jp/products/"
+  },
+  {
+   "uid": 2656,
+   "manufacturer": "MEGA HOUSE",
+   "position": "Look-up",
+   "series": "원신",
+   "english_name": "Look Up Genshin Impact Gorou",
+   "character": "룩업 원신 고로 메가하우스",
+   "db_height_mm": "110",
+   "verdict": "no_candidate",
+   "reason": "메가하우스 공식 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://www.megahobby.jp/products/"
+  },
+  {
+   "uid": 2659,
+   "manufacturer": "APEX",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Wanderer Night-Bound Phantom",
+   "character": "원신 치비캬라 피규어 방랑자 유야의환상 ver. 에이펙스",
+   "db_height_mm": "107",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2660,
+   "manufacturer": "Genesis",
+   "position": "Action",
+   "series": "원신",
+   "english_name": "PICODO Genshin Impact Wanderer",
+   "character": "피코도 원신 방랑자",
+   "db_height_mm": "150",
+   "verdict": "no_official_product_page",
+   "reason": "PICODO 공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2661,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Wondrous Travel Genshin Impact Mavuika",
+   "character": "원드러스 트래블 시리즈 원신 마비카 미호요",
+   "db_height_mm": "140",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "url": "https://www.goodsmile.com/en/product/1139822/Wondrous+Travels+Series+Venti+Zhongli+Raiden+Shogun+Nahida+Furina+Mavuika",
+     "official_title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "manufacturer_official": "Shanghai Houmei Technology Co., Ltd.",
+     "series_official": "Genshin Impact",
+     "height_mm": 120,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 2662,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Wondrous Travel Genshin Impact Furina",
+   "character": "원드러스 트래블 시리즈 원신 푸리나 미호요",
+   "db_height_mm": "137",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "url": "https://www.goodsmile.com/en/product/1139822/Wondrous+Travels+Series+Venti+Zhongli+Raiden+Shogun+Nahida+Furina+Mavuika",
+     "official_title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "manufacturer_official": "Shanghai Houmei Technology Co., Ltd.",
+     "series_official": "Genshin Impact",
+     "height_mm": 120,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 2663,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Wondrous Travel Genshin Impact Nahida",
+   "character": "원드러스 트래블 시리즈 원신 나히다 미호요",
+   "db_height_mm": "122",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Nendoroid Nahida",
+     "url": "https://www.goodsmile.com/en/product/1144089/Nendoroid+Nahida",
+     "official_title": "Nendoroid 3117 Nahida",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Genshin Impact",
+     "height_mm": 100,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "url": "https://www.goodsmile.com/en/product/1139822/Wondrous+Travels+Series+Venti+Zhongli+Raiden+Shogun+Nahida+Furina+Mavuika",
+     "official_title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "manufacturer_official": "Shanghai Houmei Technology Co., Ltd.",
+     "series_official": "Genshin Impact",
+     "height_mm": 120,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 2664,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Wondrous Travel Genshin Impact Raiden Shogun",
+   "character": "원드러스 트래블 시리즈 원신 라이덴쇼군 미호요",
+   "db_height_mm": "113",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Nendoroid Raiden Shogun",
+     "url": "https://www.goodsmile.com/en/product/21681/Nendoroid+Raiden+Shogun",
+     "official_title": "Nendoroid 2660 Raiden Shogun",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Genshin Impact",
+     "height_mm": 100,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "url": "https://www.goodsmile.com/en/product/1139822/Wondrous+Travels+Series+Venti+Zhongli+Raiden+Shogun+Nahida+Furina+Mavuika",
+     "official_title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "manufacturer_official": "Shanghai Houmei Technology Co., Ltd.",
+     "series_official": "Genshin Impact",
+     "height_mm": 120,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 2665,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Wondrous Travel Genshin Impact Zhongli",
+   "character": "원드러스 트래블 시리즈 원신 종려 미호요",
+   "db_height_mm": "117",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Nendoroid Zhongli",
+     "url": "https://www.goodsmile.com/en/product/21670/Nendoroid+Zhongli",
+     "official_title": "Nendoroid 2582 Zhongli",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Genshin Impact",
+     "height_mm": 100,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "url": "https://www.goodsmile.com/en/product/1139822/Wondrous+Travels+Series+Venti+Zhongli+Raiden+Shogun+Nahida+Furina+Mavuika",
+     "official_title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "manufacturer_official": "Shanghai Houmei Technology Co., Ltd.",
+     "series_official": "Genshin Impact",
+     "height_mm": 120,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 2666,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Wondrous Travel Genshin Impact Venti",
+   "character": "원드러스 트래블 시리즈 원신 벤티 미호요",
+   "db_height_mm": "120",
+   "verdict": "review",
+   "source": "goodsmile_store",
+   "reason": "후보가 있으나 제조사/시리즈/높이 검증에서 제외됨",
+   "candidates": [
+    {
+     "title": "Nendoroid Venti",
+     "url": "https://www.goodsmile.com/en/product/10075/Nendoroid+Venti",
+     "official_title": "Nendoroid 1795 Venti",
+     "manufacturer_official": "Good Smile Company",
+     "series_official": "Genshin Impact",
+     "height_mm": 100,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    },
+    {
+     "title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "url": "https://www.goodsmile.com/en/product/1139822/Wondrous+Travels+Series+Venti+Zhongli+Raiden+Shogun+Nahida+Furina+Mavuika",
+     "official_title": "Wondrous Travels Series Venti/Zhongli/Raiden Shogun/Nahida/Furina/Mavuika",
+     "manufacturer_official": "Shanghai Houmei Technology Co., Ltd.",
+     "series_official": "Genshin Impact",
+     "height_mm": 120,
+     "cont_db": 1.0,
+     "reject": "manufacturer_mismatch"
+    }
+   ]
+  },
+  {
+   "uid": 2669,
+   "manufacturer": "Genesis",
+   "position": "Action",
+   "series": "원신",
+   "english_name": "PICODO Genshin Impact Wriothesley",
+   "character": "피코도 원신 라이오슬리",
+   "db_height_mm": "160",
+   "verdict": "no_official_product_page",
+   "reason": "PICODO 공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2670,
+   "manufacturer": "APEX",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Shenhe Frostflower Reflection",
+   "character": "원신 신학 고진경회 ver. 에이펙스",
+   "db_height_mm": "300",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2671,
+   "manufacturer": "Myethos",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Gift+ Genshin Impact Keqing Opulent Splendor",
+   "character": "Gift+ 원신 각청 최야화연 Ver. 미토스",
+   "db_height_mm": "215",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 2673,
+   "manufacturer": "APEX",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Lime Pie Genshin Impact Sangonomiya Kokomi Dream of the Morning Breeze",
+   "character": "라임파이 원신 유메미즈키미즈키 새벽바람의 꿈 ver. 에이펙스",
+   "db_height_mm": "230",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2674,
+   "manufacturer": "APEX",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Little Ganyu",
+   "character": "원신 치비캬라 피규어 쪼그만 감우 에이펙스",
+   "db_height_mm": "110",
+   "verdict": "review",
+   "source": "apex",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "APEX-TOYS \"Plenilune Gaze\" Ganyu Genshin Impact",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mw7jh4kc",
+     "missing": [
+      "little"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 2675,
+   "manufacturer": "Genesis",
+   "position": "Action",
+   "series": "원신",
+   "english_name": "PICODO Genshin Impact Kaedehara Kazuha",
+   "character": "피코도 원신 카에데하라카즈하",
+   "db_height_mm": "150",
+   "verdict": "no_official_product_page",
+   "reason": "PICODO 공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2676,
+   "manufacturer": "APEX",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Yae Miko Guuji of the Grand Narukami Shrine",
+   "character": "원신 야에 미코 속세를 비웃는 백 가지 자태 ver 에이펙스",
+   "db_height_mm": "280",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2677,
+   "manufacturer": "Wonderful Works",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Eula Dance of the Shimmering Wave",
+   "character": "원신 유라 드높은 파도의 춤 Ver 원더풀웍스",
+   "db_height_mm": "290",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 굿스마일 후보는 제조사 표기 확인 필요"
+  },
+  {
+   "uid": 2679,
+   "manufacturer": "APEX",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Battlefield Heroes Inazuma",
+   "character": "원신 트레이딩피규어 전장영자 번개편 박스상품",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2680,
+   "manufacturer": "APEX (APEX)",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Ningguang Gold Leaf and Pearly Jade",
+   "character": "원신 응광 엄월천권 ver 에이펙스",
+   "db_height_mm": "270",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록에 캐릭터+버전이 맞는 제품 없음"
+  },
+  {
+   "uid": 2681,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Single Pot Guoba",
+   "character": "박스데미지 원신 1인용 냄비 누룽지 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2682,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Acrylic Frame",
+   "character": "원신 아크릴액자 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2683,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Acrylic Frame",
+   "character": "원신 아크릴액자 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2684,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Monitor Memo Board Fischl",
+   "character": "원신 모니터 메모보드 피슬 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2685,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Monitor Memo Board Klee",
+   "character": "원신 모니터 메모보드 클레 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2686,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Monitor Memo Board Xiangling",
+   "character": "원신 모니터 메모보드 향릉 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2687,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Desk Mat",
+   "character": "원신 장패드 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2688,
+   "manufacturer": "Mihoyo",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Desk Mat",
+   "character": "원신 장패드 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "miHoYo/HoYoverse 공식 상품 페이지는 중국 공식몰(타오바오 계열)·앱 내 상점 중심이라 정적 공식 제품 페이지를 확인하지 못함. Wondrous Travels는 굿스마일 스토어 후보가 있으나 제조사 표기(GSAS)와 DB(Mihoyo)가 달라 검수 분리",
+   "candidate_url_memo": "https://www.goodsmile.com/en"
+  },
+  {
+   "uid": 2689,
+   "manufacturer": "APEX",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Hu Tao Fragrance in Thaw",
+   "character": "박스데미지 원신 호두 눈 그친 뒤의 매화향 Ver. 에이펙스",
+   "db_height_mm": "270",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2690,
+   "manufacturer": "Alter",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Fischl",
+   "character": "원신 피슬 알터",
+   "db_height_mm": "220",
+   "verdict": "js_list",
+   "reason": "공식 목록이 JS 렌더링이라 정적 수집으로 제품 URL을 충분히 확보하지 못함",
+   "candidate_url_memo": "https://alter-web.jp/products/"
+  },
+  {
+   "uid": 2691,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Emergency Food Paimon",
+   "character": "총판 박스상품 원신 비상식량 페이몬 피규어",
+   "db_height_mm": "43",
+   "verdict": "no_official_product_page",
+   "reason": "miHoYo/HoYoverse 공식 상품 페이지는 중국 공식몰(타오바오 계열)·앱 내 상점 중심이라 정적 공식 제품 페이지를 확인하지 못함. Wondrous Travels는 굿스마일 스토어 후보가 있으나 제조사 표기(GSAS)와 DB(Mihoyo)가 달라 검수 분리",
+   "candidate_url_memo": "https://www.goodsmile.com/en"
+  },
+  {
+   "uid": 2692,
+   "manufacturer": "APEX",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Xiao Vigilant Yaksha",
+   "character": "원신 소 호법야차 Ver 에이펙스",
+   "db_height_mm": "270",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2694,
+   "manufacturer": "APEX",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Furina Ode to a Sweet Afternoon",
+   "character": "원신 Q버전 푸리나 달콤한오후의송가 에이펙스",
+   "db_height_mm": "130",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2695,
+   "manufacturer": "Myethos",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Citlali",
+   "character": "원신 시틀라리 백성흑요 Ver. 미토스",
+   "db_height_mm": "102",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 2697,
+   "manufacturer": "APEX",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Tartaglia Chibi Stand",
+   "character": "원신 타르탈리아 치비캬라 흔들흔들 스탠드 에이펙스",
+   "db_height_mm": "105",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2699,
+   "manufacturer": "Mihoyo",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Statue of Her Excellency, the Almighty Narukami Ogosho, God of Thunder",
+   "character": "원신 위대하신나루카미쇼군 미호요",
+   "db_height_mm": "110",
+   "verdict": "no_official_product_page",
+   "reason": "miHoYo/HoYoverse 공식 상품 페이지는 중국 공식몰(타오바오 계열)·앱 내 상점 중심이라 정적 공식 제품 페이지를 확인하지 못함. Wondrous Travels는 굿스마일 스토어 후보가 있으나 제조사 표기(GSAS)와 DB(Mihoyo)가 달라 검수 분리",
+   "candidate_url_memo": "https://www.goodsmile.com/en"
+  },
+  {
+   "uid": 2700,
+   "manufacturer": "Wonderful Works",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Mona Astral Reflection Wonderful Works",
+   "character": "원신 모나 별하늘의 물거울 ver 원더풀웍스",
+   "db_height_mm": "247",
+   "verdict": "staged",
+   "source": "archive",
+   "source_url": "https://www.goodsmile.info/en/product/11468/Genshin+Impact+Astral+Reflection+Mona+1+7+Scale+Figure.html",
+   "official_title": "Genshin Impact \"Astral Reflection\" Mona 1/7 Scale Figure",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2701,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Jumpy Dumpty Mug HoYoverse",
+   "character": "박스데미지 원신 통통폭탄 머그컵 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2702,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Desk Mat HoYoverse",
+   "character": "원신 장패드 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2703,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Yuegui Plush Big Size HoYoverse",
+   "character": "원신 향기 가득 봉제인형 월계 빅사이즈 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2704,
+   "manufacturer": "HoYoverse",
+   "position": "Goods",
+   "series": "원신",
+   "english_name": "Genshin Impact Exuvia Cushion HoYoverse",
+   "character": "원신 선조의 허물 쿠션 호요버스",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "굿즈(아크릴/장패드/머그/쿠션 등)로 공식 정적 제품 페이지를 확인하지 못함. 동일 상품명 중복 등록 의심 항목 포함"
+  },
+  {
+   "uid": 2705,
+   "manufacturer": "APEX",
+   "position": "Action",
+   "series": "원신",
+   "english_name": "ARCTECH Genshin Impact Hilichurl APEX-TOYS",
+   "character": "ARCTECH 원신 츄츄족 에이펙스",
+   "db_height_mm": "170",
+   "verdict": "staged",
+   "source": "apex",
+   "source_url": "https://apex-toys.com/product/arctech/arctech-mw82vsij",
+   "official_title": "ARCTECH Hilichurl",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2706,
+   "manufacturer": "APEX",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Shaking Series Hu Tao",
+   "character": "원신 흔들흔들 시리즈 호두",
+   "db_height_mm": "100",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2707,
+   "manufacturer": "APEX",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Kamisato Ayaka Frostflake Heron APEX-TOYS",
+   "character": "박스데미지 원신 카미사토아야카 눈꽃의 백로 Ver 에이펙스",
+   "db_height_mm": "290",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록(apex-toys/arctech/limepie 브랜드 전 페이지)에 캐릭터+버전이 맞는 제품 없음(중국 내수/타 브랜드 유통 추정)",
+   "candidate_url_memo": "https://apex-toys.com/products?brand=apex-toys"
+  },
+  {
+   "uid": 2708,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Battlefield Heroes Mondstadt Ver.",
+   "character": "총판 박스상품 원신 전장의 늠름한 모습 몬드편",
+   "db_height_mm": "수치확인불가",
+   "verdict": "no_official_product_page",
+   "reason": "miHoYo/HoYoverse 공식 상품 페이지는 중국 공식몰(타오바오 계열)·앱 내 상점 중심이라 정적 공식 제품 페이지를 확인하지 못함. Wondrous Travels는 굿스마일 스토어 후보가 있으나 제조사 표기(GSAS)와 DB(Mihoyo)가 달라 검수 분리",
+   "candidate_url_memo": "https://www.goodsmile.com/en"
+  },
+  {
+   "uid": 2709,
+   "manufacturer": "APEX",
+   "position": "Action",
+   "series": "원신",
+   "english_name": "ARCTECH Genshin Impact Qiqi",
+   "character": "박스데미지 ARCTECH 원신 치치",
+   "db_height_mm": "160",
+   "verdict": "staged",
+   "source": "apex",
+   "source_url": "https://apex-toys.com/product/arctech/arctech-mw7l3vmy",
+   "official_title": "ARCTECH \"Icy Resurrection\" Qiqi Ver.",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2710,
+   "manufacturer": "Mihoyo",
+   "position": "Mini",
+   "series": "원신",
+   "english_name": "Genshin Impact Battlefield Heroes Liyue Ver.",
+   "character": "박스데미지 원신 전장의 늠름한 모습 리월편",
+   "db_height_mm": "97",
+   "verdict": "no_official_product_page",
+   "reason": "miHoYo/HoYoverse 공식 상품 페이지는 중국 공식몰(타오바오 계열)·앱 내 상점 중심이라 정적 공식 제품 페이지를 확인하지 못함. Wondrous Travels는 굿스마일 스토어 후보가 있으나 제조사 표기(GSAS)와 DB(Mihoyo)가 달라 검수 분리",
+   "candidate_url_memo": "https://www.goodsmile.com/en"
+  },
+  {
+   "uid": 2711,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Kotobukiya PP987 Genshin Impact Lumine",
+   "character": "PP987 원신 여행자 루미네 호타루",
+   "db_height_mm": "255",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 2712,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Kotobukiya PP997 Genshin Impact Aether",
+   "character": "PP997 원신 여행자 아이테르 소라",
+   "db_height_mm": "270",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 2713,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Kotobukiya PP984 Genshin Impact Barbara",
+   "character": "PP984 원신 바바라",
+   "db_height_mm": "270",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 2715,
+   "manufacturer": "Kotobukiya",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Kotobukiya PP984 Genshin Impact Barbara",
+   "character": "PP984 원신 바바라",
+   "db_height_mm": "270",
+   "verdict": "blocked_403",
+   "reason": "공식 사이트 robots.txt 포함 403 차단 유지(2026-12-15 확인 기록). 우회하지 않음"
+  },
+  {
+   "uid": 2720,
+   "manufacturer": "Mihoyo",
+   "position": "Scale",
+   "series": "원신",
+   "english_name": "Genshin Impact Paimon APEX-TOYS",
+   "character": "원신 페이몬 에이펙스",
+   "db_height_mm": "140",
+   "verdict": "no_official_product_page",
+   "reason": "miHoYo/HoYoverse 공식 상품 페이지는 중국 공식몰(타오바오 계열)·앱 내 상점 중심이라 정적 공식 제품 페이지를 확인하지 못함. Wondrous Travels는 굿스마일 스토어 후보가 있으나 제조사 표기(GSAS)와 DB(Mihoyo)가 달라 검수 분리",
+   "candidate_url_memo": "https://www.goodsmile.com/en"
+  },
+  {
+   "uid": 2721,
+   "manufacturer": "미토스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Lux Crystal Rose Myethos",
+   "character": "리그오브레전드 럭스 수정장미 ver. 미토스",
+   "db_height_mm": "216",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 2723,
+   "manufacturer": "미토스",
+   "position": "Nendoroid",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Prestige Mini Crystal Rose Janna Myethos",
+   "character": "리그오브레전드 프레스티지 미니 수정장미 ver. 잔나 미토스",
+   "db_height_mm": "176",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 2725,
+   "manufacturer": "AEPX",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Kai'Sa K/DA ALL OUT APEX-TOYS",
+   "character": "리그오브레전드 KDA ALL OUT 카이사 에이펙스",
+   "db_height_mm": "280",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록에 캐릭터+버전이 맞는 제품 없음"
+  },
+  {
+   "uid": 2726,
+   "manufacturer": "AEPX",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Kai'Sa K/DA APEX-TOYS",
+   "character": "박스데미지 리그오브레전드 카이사 KDA Ver. 에이펙스",
+   "db_height_mm": "309",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록에 캐릭터+버전이 맞는 제품 없음"
+  },
+  {
+   "uid": 2727,
+   "manufacturer": "인피니티스튜디오",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Arcane Season 2 Vi Infinity Studio",
+   "character": "리그오브레전드 아케인2 바이 인피니티스튜디오",
+   "db_height_mm": "550",
+   "verdict": "no_official_product_page",
+   "reason": "공식 정적 제품 페이지를 확인하지 못함. 이번 배치에서는 리테일러 대체를 하지 않음"
+  },
+  {
+   "uid": 2730,
+   "manufacturer": "AEPX",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Evelynn K/DA APEX-TOYS",
+   "character": "리그오브레전드 이블린 KDA Ver. 에이펙스",
+   "db_height_mm": "274",
+   "verdict": "review",
+   "source": "apex",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "APEX-TOYS K/DA ALL OUT 阿狸 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhz83xk",
+     "missing": [
+      "evelynn"
+     ]
+    },
+    {
+     "title": "APEX-TOYS K/DA ALL OUT 卡莎 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhxlekt",
+     "missing": [
+      "evelynn"
+     ]
+    },
+    {
+     "title": "APEX-TOYS K/DA 卡莎 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhh3rtq",
+     "missing": [
+      "evelynn"
+     ]
+    },
+    {
+     "title": "APEX-TOYS K/DA 伊芙琳 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhgpuy1",
+     "missing": [
+      "evelynn"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 2731,
+   "manufacturer": "미토스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Spirit Blossom Ahri Myethos",
+   "character": "박스데미지 리그오브레전드 영혼의 꽃 아리 미토스",
+   "db_height_mm": "270",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 2732,
+   "manufacturer": "AEPX",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Akali K/DA APEX-TOYS",
+   "character": "리그오브레전드 아칼리 KDA Ver. 에이펙스",
+   "db_height_mm": "254",
+   "verdict": "review",
+   "source": "apex",
+   "reason": "캐릭터는 맞으나 라인/버전/연도 일부가 공식 제목에 없어 확정 불가",
+   "candidates": [
+    {
+     "title": "APEX-TOYS K/DA ALL OUT 阿狸 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhz83xk",
+     "missing": [
+      "akali"
+     ]
+    },
+    {
+     "title": "APEX-TOYS K/DA ALL OUT 卡莎 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhxlekt",
+     "missing": [
+      "akali"
+     ]
+    },
+    {
+     "title": "APEX-TOYS K/DA 卡莎 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhh3rtq",
+     "missing": [
+      "akali"
+     ]
+    },
+    {
+     "title": "APEX-TOYS K/DA 伊芙琳 英雄联盟",
+     "url": "https://apex-toys.com/product/apex-toys/apextoys-mwhgpuy1",
+     "missing": [
+      "akali"
+     ]
+    }
+   ]
+  },
+  {
+   "uid": 2733,
+   "manufacturer": "미토스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Immortal Journey Irelia Myethos",
+   "character": "박스데미지 리그오브레전드 불멸의 영웅 이렐리아 미토스",
+   "db_height_mm": "340",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 2734,
+   "manufacturer": "미토스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Sona Myethos",
+   "character": "리그오브레전드 롤 LOL 소나 미토스",
+   "db_height_mm": "315",
+   "verdict": "no_candidate",
+   "reason": "Myethos Japan 공식 스토어 목록에 캐릭터+버전이 맞는 제품 없음",
+   "candidate_url_memo": "https://myethos.jp/"
+  },
+  {
+   "uid": 2735,
+   "manufacturer": "AEPX",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Kai'Sa",
+   "character": "리그오브레전드 카이사",
+   "db_height_mm": "300",
+   "verdict": "no_candidate",
+   "reason": "APEX 공식 목록에 캐릭터+버전이 맞는 제품 없음"
+  },
+  {
+   "uid": 2739,
+   "manufacturer": "하비맥스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Xayah & Rakan",
+   "character": "리그오브레전드 자야 & 라칸",
+   "db_height_mm": "290",
+   "verdict": "no_official_product_page",
+   "reason": "HobbyMax 공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2740,
+   "manufacturer": "하비맥스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Rakan",
+   "character": "리그오브레전드 라칸",
+   "db_height_mm": "320",
+   "verdict": "no_official_product_page",
+   "reason": "HobbyMax 공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2741,
+   "manufacturer": "하비맥스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Xayah",
+   "character": "리그오브레전드 자야",
+   "db_height_mm": "290",
+   "verdict": "no_official_product_page",
+   "reason": "HobbyMax 공식 정적 제품 페이지를 확인하지 못함"
+  },
+  {
+   "uid": 2743,
+   "manufacturer": "미토스",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "League of Legends Jinx Myethos",
+   "character": "리그오브레전드 징크스 롤 LOL 미토스 굿스마일유통",
+   "db_height_mm": "345",
+   "verdict": "staged",
+   "source": "archive",
+   "source_url": "https://www.goodsmile.info/en/product/11812/Jinx.html",
+   "official_title": "Jinx",
+   "photos": 6,
+   "confidence": "medium",
+   "flags": [
+    "manufacturer_conflict",
+    "name_match_medium"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  },
+  {
+   "uid": 2745,
+   "manufacturer": "AEPX",
+   "position": "Scale",
+   "series": "리그오브레전드",
+   "english_name": "ARCTECH League of Legends Ashe",
+   "character": "ARCTECH 리그오브레전드 애쉬 롤 아크테크",
+   "db_height_mm": "250",
+   "verdict": "staged",
+   "source": "apex",
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mw7jbjc4",
+   "official_title": "PROJECT: Ashe",
+   "photos": 6,
+   "confidence": "high",
+   "flags": [
+    "manufacturer_conflict"
+   ],
+   "reason": "캐릭터+시리즈+라인/버전 일치, 공식 페이지 검증 통과"
+  }
+ ]
+}

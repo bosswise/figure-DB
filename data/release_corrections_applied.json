@@ -1,0 +1,14 @@
+{
+  "applied_at": "2026-12-15T15:47:15.834610+00:00",
+  "requested": 1738,
+  "verified_ok": 1738,
+  "verified_bad": 0,
+  "bad_list": [],
+  "skipped": 0,
+  "skipped_by_reason": {},
+  "other_cells_changed": 0,
+  "by_kind": {
+    "fill_blank": 407,
+    "placeholder_correction": 1331
+  }
+}

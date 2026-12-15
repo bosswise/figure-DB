@@ -1,0 +1,85 @@
+{
+ "batch": "enrich_batch2_2026-12-15",
+ "ran_at": "2026-12-15T11:36:08.218475+00:00",
+ "elapsed_sec": 564.5,
+ "db_numbered_items": 1385,
+ "archive_range_items": 911,
+ "outside_archive_items": 474,
+ "batch1_staged": 113,
+ "batch2_targets_this_run": 207,
+ "batch2_staged_new": 203,
+ "batch2_staged_total": 794,
+ "combined_staged": 907,
+ "combined_coverage_of_archive": "907/911",
+ "failures": [
+  {
+   "uid": 1658,
+   "line": "nendoroid",
+   "number": "1635",
+   "english_name": "Nendoroid 1635 Arknights Kal'tsit",
+   "reason": "fetch_fail",
+   "detail": "HTTPError HTTP Error 404: Not Found"
+  },
+  {
+   "uid": 482,
+   "line": "nendoroid",
+   "number": "1939",
+   "english_name": "Nendoroid 1939 Hatsune Miku 15th Anniv",
+   "reason": "fetch_fail",
+   "detail": "HTTPError HTTP Error 404: Not Found"
+  },
+  {
+   "uid": 1156,
+   "line": "nendoroid",
+   "number": "2199",
+   "english_name": "Nendoroid 2199 Therapy Game Mito Minato",
+   "reason": "fetch_fail",
+   "detail": "HTTPError HTTP Error 404: Not Found"
+  },
+  {
+   "uid": 1054,
+   "line": "nendoroid",
+   "number": "2322",
+   "english_name": "Nendoroid 2322 To LOVE-Ru Darkness Lala Satalin Deviluke",
+   "reason": "fetch_fail",
+   "detail": "HTTPError HTTP Error 404: Not Found"
+  }
+ ],
+ "failure_reasons": {
+  "fetch_fail": 4
+ },
+ "blocked": false,
+ "flag_counts_combined": {
+  "release_month_conflict": 860,
+  "page_release_is_rerelease": 163,
+  "has_rerelease": 170,
+  "height_conflict": 33,
+  "manufacturer_conflict": 133,
+  "page_number_mismatch": 1,
+  "photos_lt_3": 1
+ },
+ "photos_ge_3_combined": 906,
+ "photos_lt_3_combined": 1,
+ "confidence_combined": {
+  "high": 906,
+  "medium": 1
+ },
+ "release_correction_stats": {
+  "placeholder_correction": 860,
+  "already_match": 36,
+  "no_official_month": 1,
+  "fill_blank": 10
+ },
+ "release_corrections_file_count": 870,
+ "review_list_count": 294,
+ "review_flag_counts": {
+  "manufacturer_conflict": 133,
+  "has_rerelease": 170,
+  "height_conflict": 33,
+  "page_number_mismatch": 1,
+  "photos_lt_3": 1
+ },
+ "requests": 189,
+ "cache_hits": 19,
+ "published": 0
+}

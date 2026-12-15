@@ -1,0 +1,355 @@
+{
+ "batch": "enrich_batch5_other_2026-12-15",
+ "ran_at": "2026-12-15T14:59:55.147101+00:00",
+ "elapsed_sec": 0.3,
+ "targets_other_makers": 302,
+ "staged_new": 97,
+ "photos_ge_3": 79,
+ "photos_lt_3": 18,
+ "cumulative_staged": 2246,
+ "cumulative_total": 2750,
+ "verdicts": {
+  "no_official_product_page": 49,
+  "review": 63,
+  "staged": 97,
+  "no_candidate": 73,
+  "js_list_no_static_detail": 4,
+  "js_list": 4,
+  "official_store_no_archive": 2,
+  "blocked_403": 10
+ },
+ "by_manufacturer": {
+  "AEPX": {
+   "no_candidate": 3,
+   "review": 2,
+   "staged": 1
+  },
+  "ALPAMAX": {
+   "staged": 3
+  },
+  "AMAKUNI": {
+   "staged": 4
+  },
+  "APEX": {
+   "no_candidate": 12,
+   "review": 1,
+   "staged": 2
+  },
+  "APEX (APEX)": {
+   "no_candidate": 1
+  },
+  "Alter": {
+   "js_list": 4
+  },
+  "AniGift": {
+   "review": 2
+  },
+  "Aqua Marine": {
+   "review": 1
+  },
+  "BANPRESTO": {
+   "no_official_product_page": 1
+  },
+  "BROCCOLI": {
+   "no_official_product_page": 1
+  },
+  "DMM Factory": {
+   "staged": 2
+  },
+  "Design COCO": {
+   "staged": 7,
+   "no_candidate": 1
+  },
+  "ENSOUTOYS": {
+   "review": 1
+  },
+  "FNEX": {
+   "no_official_product_page": 1
+  },
+  "FREEing": {
+   "review": 1,
+   "staged": 4
+  },
+  "Fine Clover": {
+   "no_official_product_page": 2,
+   "review": 1
+  },
+  "Flare": {
+   "review": 8
+  },
+  "FuRyu": {
+   "review": 9,
+   "staged": 18,
+   "no_candidate": 11
+  },
+  "GNFTOYZ": {
+   "review": 3
+  },
+  "GOODSMILE아츠상하이": {
+   "staged": 2
+  },
+  "Genesis": {
+   "no_official_product_page": 3
+  },
+  "HATSU WEKLIN": {
+   "no_official_product_page": 1
+  },
+  "HEARTSUM": {
+   "no_official_product_page": 1
+  },
+  "Hanabee": {
+   "no_official_product_page": 1
+  },
+  "HoYoverse": {
+   "no_official_product_page": 11
+  },
+  "Hobby Stock": {
+   "no_official_product_page": 4
+  },
+  "Hobby-sakura": {
+   "staged": 13,
+   "review": 8,
+   "no_candidate": 1
+  },
+  "KADOKAWA": {
+   "staged": 1
+  },
+  "KAIYODO": {
+   "no_official_product_page": 1
+  },
+  "Kotobukiya": {
+   "blocked_403": 10
+  },
+  "Luminous Box": {
+   "staged": 1
+  },
+  "MEGA HOUSE": {
+   "review": 2,
+   "no_candidate": 2
+  },
+  "Max Factory": {
+   "staged": 8,
+   "no_candidate": 5,
+   "review": 2
+  },
+  "Medicos": {
+   "staged": 2
+  },
+  "Mihoyo": {
+   "review": 6,
+   "no_official_product_page": 6
+  },
+  "Myethos": {
+   "no_candidate": 3
+  },
+  "Orange Rouge": {
+   "no_candidate": 8,
+   "staged": 10
+  },
+  "Otaku Toys": {
+   "no_official_product_page": 1
+  },
+  "Phat!": {
+   "no_candidate": 2
+  },
+  "Play Future": {
+   "staged": 1
+  },
+  "RIBOSE": {
+   "no_official_product_page": 1
+  },
+  "Reverse Studio": {
+   "review": 1
+  },
+  "SEGA": {
+   "js_list_no_static_detail": 4,
+   "staged": 1
+  },
+  "SOSKILL": {
+   "no_official_product_page": 2,
+   "review": 1
+  },
+  "Snail Shell Studio": {
+   "review": 1
+  },
+  "Stargazer": {
+   "review": 2
+  },
+  "T.toystudio": {
+   "no_official_product_page": 1
+  },
+  "TAITO": {
+   "staged": 10,
+   "no_candidate": 17,
+   "review": 5
+  },
+  "Tokyo Otaku Mode": {
+   "no_official_product_page": 1
+  },
+  "Trieagles studio": {
+   "review": 5,
+   "no_official_product_page": 1
+  },
+  "Union Creative": {
+   "review": 1
+  },
+  "WING": {
+   "staged": 1
+  },
+  "Wonderful Works": {
+   "no_official_product_page": 1,
+   "staged": 1
+  },
+  "Wonderful works": {
+   "staged": 1
+  },
+  "X-PLUS": {
+   "no_official_product_page": 1
+  },
+  "blokees": {
+   "no_official_product_page": 3
+  },
+  "eStream": {
+   "staged": 2,
+   "no_candidate": 2
+  },
+  "spiritale": {
+   "official_store_no_archive": 2
+  },
+  "toy tec(Toytec)(Toytec)": {
+   "staged": 1
+  },
+  "미토스": {
+   "no_candidate": 5,
+   "staged": 1
+  },
+  "인피니티스튜디오": {
+   "no_official_product_page": 1
+  },
+  "하비맥스": {
+   "no_official_product_page": 3
+  }
+ },
+ "confidence": {
+  "high": 85,
+  "medium": 12
+ },
+ "flag_counts": {
+  "no_official_release_month": 41,
+  "has_rerelease": 7,
+  "page_release_is_rerelease": 7,
+  "name_match_medium": 5,
+  "manufacturer_conflict": 23,
+  "release_month_conflict": 19,
+  "height_conflict": 4,
+  "multiple_candidates_height_resolved": 7,
+  "photos_lt_3": 18,
+  "prize_no_price": 10
+ },
+ "sources": {
+  "goodsmile_store": {
+   "targets": 289,
+   "staged": 27,
+   "review": 80,
+   "requests": 101,
+   "cache_hits": 120
+  },
+  "furyu": {
+   "targets": 24,
+   "staged": 5,
+   "review": 9,
+   "list_entries": 925,
+   "requests": 8,
+   "cache_hits": 20
+  },
+  "hobby_sakura": {
+   "targets": 20,
+   "staged": 11,
+   "review": 8,
+   "list_entries": 100,
+   "requests": 17,
+   "cache_hits": 8
+  },
+  "design_coco": {
+   "targets": 8,
+   "staged": 7,
+   "review": 0,
+   "list_entries": 271,
+   "requests": 10,
+   "cache_hits": 1
+  },
+  "apex": {
+   "targets": 22,
+   "staged": 3,
+   "review": 3,
+   "list_entries": 332,
+   "requests": 13,
+   "cache_hits": 33
+  },
+  "alter": {
+   "targets": 4,
+   "staged": 0,
+   "review": 0,
+   "list_entries": 5,
+   "requests": 13,
+   "cache_hits": 5
+  },
+  "medicos": {
+   "targets": 1,
+   "staged": 1,
+   "review": 0,
+   "list_entries": 450,
+   "requests": 2,
+   "cache_hits": 30
+  },
+  "myethos_jp": {
+   "targets": 8,
+   "staged": 0,
+   "review": 0,
+   "list_entries": 0,
+   "requests": 1,
+   "cache_hits": 1
+  },
+  "amakuni": {
+   "targets": 0,
+   "staged": 0,
+   "review": 0
+  },
+  "megahouse": {
+   "targets": 4,
+   "staged": 0,
+   "review": 2,
+   "list_entries": 243,
+   "requests": 2,
+   "cache_hits": 22
+  },
+  "kdcolle": {
+   "targets": 0,
+   "staged": 0,
+   "review": 0
+  },
+  "estream": {
+   "targets": 4,
+   "staged": 2,
+   "review": 0,
+   "list_entries": 47,
+   "requests": 3,
+   "cache_hits": 25
+  },
+  "alphamax": {
+   "targets": 0,
+   "staged": 0,
+   "review": 0
+  },
+  "taito": {
+   "targets": 25,
+   "staged": 3,
+   "review": 5,
+   "candidate_urls": 47,
+   "requests": 14,
+   "cache_hits": 9
+  }
+ },
+ "published": 0,
+ "note": "로컬 스테이징만. 시트/저장소/공유 corrections·review_list/preview/교체 zip 수정 없음. 사진 URL+출처만."
+}

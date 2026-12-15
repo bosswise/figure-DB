@@ -1,0 +1,606 @@
+{
+ "batch": "enrich_batch4_2026-12-15",
+ "ran_at": "2026-12-15T14:30:32.165259+00:00",
+ "elapsed_sec": 22.9,
+ "pool_entries": 16287,
+ "unnumbered": 1365,
+ "verdicts": {
+  "not_gs": 247,
+  "accept": 775,
+  "no_candidate": 125,
+  "review": 218
+ },
+ "accept_confidence": {
+  "high": 638,
+  "medium": 137
+ },
+ "by_position": {
+  "Action|not_gs": 5,
+  "Action figure|not_gs": 1,
+  "Goods|not_gs": 12,
+  "Hyper Body|no_candidate": 5,
+  "Look-up|not_gs": 2,
+  "Mini|accept": 3,
+  "Mini|not_gs": 15,
+  "Mini|review": 1,
+  "Nendoroid|accept": 681,
+  "Nendoroid|no_candidate": 109,
+  "Nendoroid|review": 182,
+  "Noodle Stopper|not_gs": 7,
+  "Scale|accept": 79,
+  "Scale|no_candidate": 10,
+  "Scale|not_gs": 196,
+  "Scale|review": 30,
+  "figma|accept": 9,
+  "figma|no_candidate": 1,
+  "figma|review": 5,
+  "plastic model|accept": 3,
+  "plastic model|not_gs": 9
+ },
+ "by_manufacturer": {
+  "AEPX|not_gs": 9,
+  "ALPAMAX|not_gs": 3,
+  "AMAKUNI|not_gs": 4,
+  "APEX|not_gs": 17,
+  "APEX (APEX)|not_gs": 1,
+  "Alter|not_gs": 4,
+  "AniGift|not_gs": 2,
+  "Aqua Marine|not_gs": 1,
+  "BANPRESTO|not_gs": 1,
+  "BROCCOLI|not_gs": 1,
+  "Capcom|accept": 1,
+  "DMM Factory|review": 2,
+  "Design COCO|not_gs": 8,
+  "ENSOUTOYS|not_gs": 1,
+  "FNEX|not_gs": 1,
+  "FREEing|accept": 22,
+  "FREEing|no_candidate": 3,
+  "FREEing|review": 2,
+  "Fine Clover|accept": 2,
+  "Fine Clover|no_candidate": 2,
+  "Fine Clover|review": 1,
+  "Flare|not_gs": 8,
+  "FuRyu|not_gs": 38,
+  "GNFTOYZ|not_gs": 3,
+  "GOODSMILE|accept": 632,
+  "GOODSMILE|no_candidate": 104,
+  "GOODSMILE|review": 179,
+  "GOODSMILE아츠상하이|accept": 3,
+  "GOODSMILE아츠상하이|no_candidate": 1,
+  "GOODSMILE아츠상하이|review": 1,
+  "Genesis|not_gs": 3,
+  "HATSU WEKLIN|not_gs": 1,
+  "HEARTSUM|not_gs": 1,
+  "Hanabee|not_gs": 1,
+  "HoYoverse|not_gs": 11,
+  "Hobby Stock|accept": 1,
+  "Hobby Stock|review": 4,
+  "Hobby-sakura|not_gs": 22,
+  "KADOKAWA|accept": 2,
+  "KADOKAWA|not_gs": 1,
+  "KAIYODO|not_gs": 1,
+  "Kotobukiya|not_gs": 10,
+  "Luminous Box|not_gs": 1,
+  "MEGA HOUSE|not_gs": 4,
+  "Max Factory|accept": 32,
+  "Max Factory|no_candidate": 6,
+  "Max Factory|review": 9,
+  "Medicos|accept": 6,
+  "Medicos|no_candidate": 1,
+  "Medicos|review": 1,
+  "Mihoyo|not_gs": 12,
+  "Myethos|not_gs": 3,
+  "Orange Rouge|accept": 66,
+  "Orange Rouge|no_candidate": 6,
+  "Orange Rouge|review": 12,
+  "Otaku Toys|not_gs": 1,
+  "Phat!|accept": 2,
+  "Phat!|review": 2,
+  "Play Future|review": 1,
+  "RIBOSE|not_gs": 1,
+  "Reverse Studio|not_gs": 1,
+  "SEGA|not_gs": 5,
+  "SOSKILL|not_gs": 3,
+  "Snail Shell Studio|not_gs": 1,
+  "Stargazer|not_gs": 2,
+  "T.toystudio|not_gs": 1,
+  "TAITO|not_gs": 32,
+  "TOMYTEC|accept": 3,
+  "Tokyo Otaku Mode|not_gs": 1,
+  "Trieagles studio|not_gs": 6,
+  "Union Creative|not_gs": 1,
+  "WING|not_gs": 1,
+  "Wonderful Works|no_candidate": 1,
+  "Wonderful Works|review": 1,
+  "Wonderful works|not_gs": 1,
+  "X-PLUS|not_gs": 1,
+  "blokees|not_gs": 3,
+  "eStream|not_gs": 4,
+  "spiritale|review": 2,
+  "toy tec(Toytec)(Toytec)|review": 1,
+  "메디콤토이|accept": 1,
+  "미토스|no_candidate": 1,
+  "미토스|not_gs": 5,
+  "오렌지 루즈|accept": 1,
+  "인피니티스튜디오|not_gs": 1,
+  "파인 클로버|accept": 1,
+  "하비맥스|not_gs": 3
+ },
+ "fetch": {
+  "staged_new": 0,
+  "blocked": false
+ },
+ "fetch_failures": [],
+ "fetch_failure_reasons": {},
+ "other_makers": {
+  "apex": {
+   "targets": 26,
+   "product_urls": 270,
+   "attempted": 9,
+   "staged": 5,
+   "note": "목록 30페이지 앵커 제목 매칭. 오매칭 2건(Evelynn/Akali->K/DA Ahri)은 긴 토큰 검증으로 제거"
+  },
+  "alter": {
+   "targets": 4,
+   "product_urls": 3,
+   "attempted": 0,
+   "staged": 0,
+   "note": "공식 목록이 JS 렌더링이라 정적 수집으로 제품 URL 3개만 확보"
+  },
+  "medicos": {
+   "targets": 2,
+   "product_urls": 450,
+   "attempted": 0,
+   "staged": 0,
+   "note": "죠죠 넨도로이드는 GS 인덱스로 6건 스테이징, 잔여 2건은 일본어 제목 매칭 실패"
+  },
+  "furyu": {
+   "targets": 38,
+   "product_urls": 139,
+   "attempted": 0,
+   "staged": 0,
+   "note": "공식몰/프라이즈 제목이 일본어라 영문 DB명과 토큰 매칭 실패. 일본어명 사전 필요"
+  }
+ },
+ "other_failures": {
+  "apex": [
+   {
+    "uid": 22,
+    "reason": "no_list_match",
+    "english_name": "Nikke Rosanna Chic Ocean",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2659,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Wanderer Night-Bound Phantom",
+    "best_score": 0.25
+   },
+   {
+    "uid": 2670,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Shenhe Frostflower Reflection",
+    "best_score": 0.333
+   },
+   {
+    "uid": 2673,
+    "reason": "no_list_match",
+    "english_name": "Lime Pie Genshin Impact Sangonomiya Kokomi Dream of the Morning Breeze",
+    "best_score": 0.125
+   },
+   {
+    "uid": 2674,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Little Ganyu",
+    "best_score": 0.5
+   },
+   {
+    "uid": 2676,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Yae Miko Guuji of the Grand Narukami Shrine",
+    "best_score": 0.143
+   },
+   {
+    "uid": 2679,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Battlefield Heroes Inazuma",
+    "best_score": 0.333
+   },
+   {
+    "uid": 2689,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Hu Tao Fragrance in Thaw",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2692,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Xiao Vigilant Yaksha",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2694,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Furina Ode to a Sweet Afternoon",
+    "best_score": 0.167
+   },
+   {
+    "uid": 2697,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Tartaglia Chibi Stand",
+    "best_score": 0.333
+   },
+   {
+    "uid": 2705,
+    "reason": "no_list_match",
+    "english_name": "ARCTECH Genshin Impact Hilichurl APEX-TOYS",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2706,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Shaking Series Hu Tao",
+    "best_score": 0.25
+   },
+   {
+    "uid": 2707,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Kamisato Ayaka Frostflake Heron APEX-TOYS",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2709,
+    "reason": "no_list_match",
+    "english_name": "ARCTECH Genshin Impact Qiqi",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2725,
+    "reason": "no_list_match",
+    "english_name": "League of Legends Kai'Sa K/DA ALL OUT APEX-TOYS",
+    "best_score": 0.571
+   },
+   {
+    "uid": 2726,
+    "reason": "title_verify_fail",
+    "english_name": "League of Legends Kai'Sa K/DA APEX-TOYS",
+    "official_title": "K/DA Ahri",
+    "url": "https://apex-toys.com/product/apex-toys/apextoys-mw7iy5n3",
+    "verify": 0.4
+   },
+   {
+    "uid": 2730,
+    "reason": "title_verify_fail",
+    "english_name": "League of Legends Evelynn K/DA APEX-TOYS",
+    "official_title": "K/DA Ahri",
+    "url": "https://apex-toys.com/product/apex-toys/apextoys-mw7iy5n3",
+    "verify": 0
+   },
+   {
+    "uid": 2732,
+    "reason": "title_verify_fail",
+    "english_name": "League of Legends Akali K/DA APEX-TOYS",
+    "official_title": "K/DA Ahri",
+    "url": "https://apex-toys.com/product/apex-toys/apextoys-mw7iy5n3",
+    "verify": 0
+   },
+   {
+    "uid": 2735,
+    "reason": "no_list_match",
+    "english_name": "League of Legends Kai'Sa",
+    "best_score": 0.333
+   },
+   {
+    "uid": 2745,
+    "reason": "title_verify_fail",
+    "english_name": "ARCTECH League of Legends Ashe",
+    "official_title": "PROJECT: Ashe",
+    "url": "https://apex-toys.com/product/apex-toys/apextoys-mw7jbjc4",
+    "verify": 0
+   }
+  ],
+  "alter": [
+   {
+    "uid": 31,
+    "reason": "no_list_match",
+    "english_name": "Alter Nikke Soda",
+    "best_score": 0.0
+   },
+   {
+    "uid": 97,
+    "reason": "no_list_match",
+    "english_name": "Alter Nikke Viper",
+    "best_score": 0.0
+   },
+   {
+    "uid": 331,
+    "reason": "no_list_match",
+    "english_name": "The Idolmaster Cinderella Girls Miku Maekawa",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2690,
+    "reason": "no_list_match",
+    "english_name": "Genshin Impact Fischl",
+    "best_score": 0.0
+   }
+  ],
+  "medicos": [
+   {
+    "uid": 13,
+    "reason": "no_list_match",
+    "english_name": "Medicos Nikke Mast",
+    "best_score": 0.0
+   },
+   {
+    "uid": 2208,
+    "reason": "no_list_match",
+    "english_name": "Nendoroid JoJo's Bizarre Adventure Stardust Crusaders Dio",
+    "best_score": 0.143
+   }
+  ],
+  "furyu": [
+   {
+    "uid": 8,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke D Killer Wife",
+    "best_score": 0.333
+   },
+   {
+    "uid": 9,
+    "reason": "no_list_match",
+    "english_name": "Nikke Mihara Pain Eater",
+    "best_score": 0.0
+   },
+   {
+    "uid": 28,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Cinderella",
+    "best_score": 0.0
+   },
+   {
+    "uid": 35,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Emma",
+    "best_score": 0.0
+   },
+   {
+    "uid": 83,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Privaty",
+    "best_score": 0.0
+   },
+   {
+    "uid": 88,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Red Hood",
+    "best_score": 0.0
+   },
+   {
+    "uid": 90,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Uni",
+    "best_score": 0.0
+   },
+   {
+    "uid": 91,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Dorothy",
+    "best_score": 0.0
+   },
+   {
+    "uid": 92,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Modernia",
+    "best_score": 0.0
+   },
+   {
+    "uid": 100,
+    "reason": "no_list_match",
+    "english_name": "TENITOL Nikke Alice",
+    "best_score": 0.5
+   },
+   {
+    "uid": 105,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Guillotine",
+    "best_score": 0.0
+   },
+   {
+    "uid": 106,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Nikke Emma",
+    "best_score": 0.0
+   },
+   {
+    "uid": 113,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku MIKU WITH YOU 2025",
+    "best_score": 0.0
+   },
+   {
+    "uid": 121,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Outing Dress Red ver",
+    "best_score": 0.0
+   },
+   {
+    "uid": 122,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku 10th Anniversary",
+    "best_score": 0.0
+   },
+   {
+    "uid": 123,
+    "reason": "no_list_match",
+    "english_name": "Sakura Miku 2025 Wink ver",
+    "best_score": 0.0
+   },
+   {
+    "uid": 124,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Red Riding Hood",
+    "best_score": 0.0
+   },
+   {
+    "uid": 128,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Cool Style Petit ver",
+    "best_score": 0.333
+   },
+   {
+    "uid": 150,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Yumekawa Princess Lavender ver",
+    "best_score": 0.0
+   },
+   {
+    "uid": 164,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Vintage Doll Style",
+    "best_score": 0.0
+   },
+   {
+    "uid": 172,
+    "reason": "no_list_match",
+    "english_name": "TENITOL Hatsune Miku GALAXY LIVE ver",
+    "best_score": 0.333
+   },
+   {
+    "uid": 175,
+    "reason": "no_list_match",
+    "english_name": "TENITOL Racing Miku 2024 Tropical Ver",
+    "best_score": 0.25
+   },
+   {
+    "uid": 185,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Mid Autumn",
+    "best_score": 0.0
+   },
+   {
+    "uid": 186,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Noodle Stopper Blazer",
+    "best_score": 0.0
+   },
+   {
+    "uid": 193,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku MIKU WITH YOU 2024 Ver",
+    "best_score": 0.0
+   },
+   {
+    "uid": 212,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku 16th Anniversary Bust",
+    "best_score": 0.0
+   },
+   {
+    "uid": 213,
+    "reason": "no_list_match",
+    "english_name": "TENITOL Nakano Miku Fig a la mode",
+    "best_score": 0.167
+   },
+   {
+    "uid": 219,
+    "reason": "no_list_match",
+    "english_name": "TENITOL Hatsune Miku Yumekawa Princess",
+    "best_score": 0.333
+   },
+   {
+    "uid": 238,
+    "reason": "no_list_match",
+    "english_name": "FuRyu TENITOL Hatsune Miku China",
+    "best_score": 0.5
+   },
+   {
+    "uid": 251,
+    "reason": "no_list_match",
+    "english_name": "TENITOL Hatsune Miku Light",
+    "best_score": 0.5
+   },
+   {
+    "uid": 259,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Magical Mirai 2021",
+    "best_score": 0.0
+   },
+   {
+    "uid": 264,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Chronicle",
+    "best_score": 0.0
+   },
+   {
+    "uid": 267,
+    "reason": "no_list_match",
+    "english_name": "BiCute Hatsune Miku White Rabbit Pearl Color",
+    "best_score": 0.2
+   },
+   {
+    "uid": 273,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Cat Ear Headphone",
+    "best_score": 0.0
+   },
+   {
+    "uid": 274,
+    "reason": "no_list_match",
+    "english_name": "FuRyu Hatsune Miku Magical Mirai 2020 Winter Festival",
+    "best_score": 0.0
+   },
+   {
+    "uid": 275,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Magical Mirai 2020 Summer Festival",
+    "best_score": 0.0
+   },
+   {
+    "uid": 340,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Spring Festival 2023",
+    "best_score": 0.0
+   },
+   {
+    "uid": 343,
+    "reason": "no_list_match",
+    "english_name": "Hatsune Miku Midsummer Night's Fireworks",
+    "best_score": 0.0
+   }
+  ]
+ },
+ "staged_total_batch4": 780,
+ "purged_guard_violations": [],
+ "cumulative_staged": 2149,
+ "photos_ge_3": 771,
+ "photos_lt_3": 9,
+ "confidence": {
+  "high": 638,
+  "medium": 142
+ },
+ "flag_counts": {
+  "has_rerelease": 169,
+  "page_release_is_rerelease": 169,
+  "release_month_conflict": 141,
+  "no_official_release_month": 295,
+  "manufacturer_conflict": 121,
+  "height_conflict": 54,
+  "photos_lt_3": 9,
+  "name_match_medium": 142
+ },
+ "release_correction_stats_batch4": {
+  "placeholder_correction": 49,
+  "already_match": 48,
+  "no_official_month": 295,
+  "fill_blank": 296,
+  "conflict_correction": 92
+ },
+ "release_corrections_file_count": 1731,
+ "review_list_count": 1202,
+ "review_added_unstaged": 0,
+ "requests": 11,
+ "cache_hits": 71,
+ "published": 0,
+ "attempted_total": 845
+}

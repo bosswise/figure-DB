@@ -1,0 +1,70 @@
+# 제조사 공식 페이지 감시 -> 검수 대기열 후보 수집 (자동 게시 없음).
+# 후보는 data/candidates.jsonl 에 pending_review 로 쌓일 뿐이며,
+# 이 워크플로는 사이트를 빌드하거나 게시하지 않는다.
+# 승인된 후보만 사람이 시트에 반영한 뒤 deploy 워크플로가 게시한다.
+# 기존 goodsmile-candidates.yml(수동 URL 목록, 매일)은 이 워크플로로 대체 가능.
+name: Collect figure candidates for review
+
+on:
+  workflow_dispatch:
+    inputs:
+      adapter:
+        description: "all 또는 goodsmile,apex,alter,medicos,furyu"
+        default: "all"
+      limit:
+        description: "어댑터별 최대 신규 후보 수 (비우면 config 기본값)"
+        default: ""
+  schedule:
+    # 매시간 23분. 정각 혼잡을 피하고, 제조사 발표(주로 평일 낮 JST) 후
+    # 최대 약 1시간 안에 후보가 대기열에 들어오는 주기.
+    # GitHub schedule 최소 간격은 5분이지만 부하 시 지연/누락될 수 있다.
+    - cron: "23 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-candidates
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 수집 캐시(목록 30분/제품 7일)를 실행 간 재사용해 요청을 줄인다.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/collectors
+          key: collectors-${{ github.run_id }}
+          restore-keys: collectors-
+
+      - name: Collect candidates into review queue
+        env:
+          ADAPTER: ${{ inputs.adapter || 'all' }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          if [ -n "$LIMIT" ]; then
+            python3 scripts/collect_candidates.py --adapter "$ADAPTER" --limit "$LIMIT" > /tmp/candidates.out
+          else
+            python3 scripts/collect_candidates.py --adapter "$ADAPTER" > /tmp/candidates.out
+          fi
+          echo "새 후보 줄 수: $(wc -l < /tmp/candidates.out)"
+
+      - name: Commit review queue if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/candidates.jsonl data/collector_state.json
+          if git diff --cached --quiet; then
+            echo "새 후보 없음"
+          else
+            git commit -m "Add figure candidates to review queue"
+            git push
+          fi

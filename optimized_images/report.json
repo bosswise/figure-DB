@@ -1,0 +1,21 @@
+{
+ "mode": "all",
+ "source_files": 7909,
+ "source_total_bytes": 1231734367,
+ "converted": 7909,
+ "skipped_existing": 483,
+ "failed": [],
+ "sample_original_bytes": 1231734367,
+ "sample_thumb_bytes": 106806098,
+ "sample_full_bytes": 374140388,
+ "thumb_ratio": 0.0867,
+ "full_ratio": 0.3038,
+ "estimated_all_thumb_bytes": 106806098,
+ "estimated_all_full_bytes": 374140388,
+ "elapsed_seconds": 345.2,
+ "estimated_all_seconds": 345.2,
+ "settings": {
+  "thumb": "max 400px, WebP q80",
+  "full": "max 1200px, WebP q82"
+ }
+}

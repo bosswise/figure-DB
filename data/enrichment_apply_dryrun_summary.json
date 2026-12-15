@@ -1,0 +1,37 @@
+{
+  "mode": "dry_run_only_no_sheet_write",
+  "decisions_file": null,
+  "staging_total": 2388,
+  "review_total": 1353,
+  "review_not_staged": 176,
+  "classification": {
+    "auto_candidate_not_in_review": 1211,
+    "undecided_in_review": 1177
+  },
+  "approved_written": 0,
+  "simulated_auto_approved": 1211,
+  "problems": [],
+  "release_corrections": {
+    "candidates_total": 1846,
+    "by_kind": {
+      "conflict_correction": 108,
+      "fill_blank": 407,
+      "placeholder_correction": 1331
+    },
+    "bulk_rule_changes": 1738,
+    "bulk_by_kind": {
+      "fill_blank": 407,
+      "placeholder_correction": 1331
+    },
+    "bulk_by_basis": {
+      "official_release_month": 1427,
+      "official_original_month": 311
+    },
+    "skipped": 108,
+    "skipped_by_reason": {
+      "conflict_requires_individual_review": 108
+    },
+    "sheet_column": "N",
+    "new_value_format": "YYYY-MM (공식 발매월, 초판월 우선)"
+  }
+}

@@ -1,0 +1,847 @@
+{
+ "note": "FuRyu/TAITO 등 일본어 공식 제목 매칭용 일-영 대응 사전. 캐릭터/시리즈/라인/버전명을 영문 DB명과 대조한다. 2026-12-15 5차 배치(타 제조사)에서 작성.",
+ "series": {
+  "NIKKE": [
+   "勝利の女神：NIKKE",
+   "NIKKE"
+  ],
+  "Hatsune Miku": [
+   "初音ミク"
+  ],
+  "Genshin Impact": [
+   "原神"
+  ],
+  "League of Legends": [
+   "リーグ・オブ・レジェンド",
+   "League of Legends"
+  ],
+  "Fate/Grand Order": [
+   "Fate/Grand Order"
+  ],
+  "Touken Ranbu": [
+   "刀剣乱舞"
+  ],
+  "Haikyu!!": [
+   "ハイキュー!!"
+  ],
+  "Bungo Stray Dogs": [
+   "文豪ストレイドッグス"
+  ],
+  "Psycho-Pass": [
+   "PSYCHO-PASS"
+  ],
+  "Yuri!!! on ICE": [
+   "ユーリ!!! on ICE"
+  ],
+  "Osomatsu-san": [
+   "おそ松さん"
+  ],
+  "Laid-Back Camp": [
+   "ゆるキャン△"
+  ],
+  "JoJo's Bizarre Adventure": [
+   "ジョジョの奇妙な冒険"
+  ],
+  "The Idolmaster Cinderella Girls": [
+   "アイドルマスター シンデレラガールズ"
+  ],
+  "The Quintessential Quintuplets": [
+   "五等分の花嫁"
+  ]
+ },
+ "characters": {
+  "Alice": [
+   "アリス"
+  ],
+  "Anis": [
+   "アニス"
+  ],
+  "Bay": [
+   "ベイ"
+  ],
+  "Blanc": [
+   "ブラン"
+  ],
+  "Cinderella": [
+   "シンデレラ"
+  ],
+  "Clay": [
+   "クレイ"
+  ],
+  "Crown": [
+   "クラウン"
+  ],
+  "Dorothy": [
+   "ドロシー"
+  ],
+  "Elegg": [
+   "エレグ"
+  ],
+  "Emma": [
+   "エマ"
+  ],
+  "D": [
+   "D：",
+   "D:"
+  ],
+  "Folkwang": [
+   "フォルクヴァン"
+  ],
+  "Grave": [
+   "グレイブ"
+  ],
+  "Guillotine": [
+   "ギロチン"
+  ],
+  "Guilty": [
+   "ギルティ"
+  ],
+  "Helm": [
+   "ヘルム"
+  ],
+  "Isabel": [
+   "イサベル"
+  ],
+  "Little Mermaid": [
+   "リトルマーメイド"
+  ],
+  "Marciana": [
+   "マルチャーナ"
+  ],
+  "Mary": [
+   "メアリー"
+  ],
+  "Mast": [
+   "マスト"
+  ],
+  "Mihara": [
+   "ミハラ"
+  ],
+  "Modernia": [
+   "モダニア"
+  ],
+  "Nero": [
+   "ネロ"
+  ],
+  "Noir": [
+   "ノワール"
+  ],
+  "Noise": [
+   "ノイズ"
+  ],
+  "Privaty": [
+   "プリバティ"
+  ],
+  "Quency": [
+   "クエンシー"
+  ],
+  "Rapi": [
+   "ラピ"
+  ],
+  "Rapunzel": [
+   "ラプンツェル"
+  ],
+  "Red Hood": [
+   "レッドフード"
+  ],
+  "Rosanna": [
+   "ロザンナ"
+  ],
+  "Rupee": [
+   "ルピー"
+  ],
+  "Sakura": [
+   "サクラ"
+  ],
+  "Scarlet": [
+   "紅蓮"
+  ],
+  "Shifty": [
+   "シフティー"
+  ],
+  "Soda": [
+   "ソーダ"
+  ],
+  "Trina": [
+   "トリナ"
+  ],
+  "Uni": [
+   "ユニ"
+  ],
+  "Viper": [
+   "バイパー"
+  ],
+  "Hanabi": [
+   "ハナビ"
+  ],
+  "Hatsune Miku": [
+   "初音ミク"
+  ],
+  "Sakura Miku": [
+   "桜ミク"
+  ],
+  "Snow Miku": [
+   "雪ミク"
+  ],
+  "Racing Miku": [
+   "レーシングミク"
+  ],
+  "Nakano Miku": [
+   "中野三玖"
+  ],
+  "Nakano Ichika": [
+   "中野一花"
+  ],
+  "Ayaka": [
+   "神里綾華"
+  ],
+  "Kamisato Ayaka": [
+   "神里綾華"
+  ],
+  "Barbara": [
+   "バーバラ"
+  ],
+  "Citlali": [
+   "シトラリ"
+  ],
+  "Eula": [
+   "エウルア"
+  ],
+  "Fischl": [
+   "フィッシュル"
+  ],
+  "Furina": [
+   "フリーナ"
+  ],
+  "Ganyu": [
+   "甘雨"
+  ],
+  "Gorou": [
+   "ゴロー"
+  ],
+  "Hu Tao": [
+   "胡桃"
+  ],
+  "Kazuha": [
+   "楓原万葉"
+  ],
+  "Kaedehara Kazuha": [
+   "楓原万葉"
+  ],
+  "Keqing": [
+   "刻晴"
+  ],
+  "Klee": [
+   "クレー"
+  ],
+  "Kokomi": [
+   "珊瑚宮心海"
+  ],
+  "Sangonomiya Kokomi": [
+   "珊瑚宮心海"
+  ],
+  "Lumine": [
+   "蛍"
+  ],
+  "Aether": [
+   "空"
+  ],
+  "Mavuika": [
+   "マーヴィカ"
+  ],
+  "Mona": [
+   "モナ"
+  ],
+  "Nahida": [
+   "ナヒーダ"
+  ],
+  "Ningguang": [
+   "凝光"
+  ],
+  "Paimon": [
+   "パイモン"
+  ],
+  "Qiqi": [
+   "七七"
+  ],
+  "Raiden Shogun": [
+   "雷電将軍"
+  ],
+  "Shenhe": [
+   "申鶴"
+  ],
+  "Tartaglia": [
+   "タルタリヤ"
+  ],
+  "Venti": [
+   "ウェンティ"
+  ],
+  "Wanderer": [
+   "放浪者"
+  ],
+  "Wriothesley": [
+   "リオセスリ"
+  ],
+  "Xiangling": [
+   "香菱"
+  ],
+  "Xiao": [
+   "魈"
+  ],
+  "Yae Miko": [
+   "八重神子"
+  ],
+  "Zhongli": [
+   "鍾離"
+  ],
+  "Guoba": [
+   "グゥオパー"
+  ],
+  "Yuegui": [
+   "月桂"
+  ],
+  "Hilichurl": [
+   "ヒルチャール"
+  ],
+  "Ahri": [
+   "アーリ"
+  ],
+  "Akali": [
+   "アカリ"
+  ],
+  "Ashe": [
+   "アッシュ"
+  ],
+  "Evelynn": [
+   "イブリン"
+  ],
+  "Irelia": [
+   "イレリア"
+  ],
+  "Janna": [
+   "ジャンナ"
+  ],
+  "Jinx": [
+   "ジンクス"
+  ],
+  "Kai'Sa": [
+   "カイ＝サ"
+  ],
+  "Lux": [
+   "ラックス"
+  ],
+  "Rakan": [
+   "ラカン"
+  ],
+  "Sona": [
+   "ソナ"
+  ],
+  "Vi": [
+   "ヴァイ"
+  ],
+  "Xayah": [
+   "ザヤ"
+  ]
+ },
+ "lines": {
+  "TENITOL": [
+   "TENITOL"
+  ],
+  "BiCute": [
+   "BiCute"
+  ],
+  "Noodle Stopper": [
+   "ぬーどるストッパー",
+   "Noodle Stopper"
+  ],
+  "Wonderland": [
+   "Wonderland"
+  ],
+  "Fashion": [
+   "Fashion"
+  ],
+  "AMP+": [
+   "AMP＋",
+   "AMP+"
+  ],
+  "Desktop Cute": [
+   "Desktop Cute"
+  ],
+  "Yumemirize": [
+   "Yumemirize"
+  ],
+  "Luminasta": [
+   "Luminasta"
+  ],
+  "Nendoroid": [
+   "ねんどろいど",
+   "Nendoroid"
+  ],
+  "figma": [
+   "figma"
+  ],
+  "POP UP PARADE": [
+   "POP UP PARADE"
+  ],
+  "PLAMATEA": [
+   "PLAMATEA"
+  ],
+  "Frame Music Girl": [
+   "フレームミュージック・ガール",
+   "Frame Music Girl"
+  ],
+  "Bishoujo": [
+   "BISHOUJO",
+   "Bishoujo"
+  ],
+  "Look Up": [
+   "るかっぷ",
+   "Look Up"
+  ],
+  "Lucrea": [
+   "Lucrea"
+  ],
+  "Gift+": [
+   "Gift+"
+  ],
+  "ARCTECH": [
+   "ARCTECH"
+  ],
+  "PICODO": [
+   "PICODO"
+  ],
+  "Shibuya Scramble": [
+   "渋谷スクランブル",
+   "Shibuya Scramble"
+  ],
+  "Kuji": [
+   "くじ",
+   "Kuji"
+  ]
+ },
+ "versions": {
+  "Killer Wife": [
+   "キラーワイフ",
+   "Killer Wife"
+  ],
+  "Pain Eater": [
+   "ペインイーター",
+   "Pain Eater"
+  ],
+  "Wonderland Bunny": [
+   "ワンダーランドバニー",
+   "Wonderland Bunny"
+  ],
+  "Medical Rabbit": [
+   "メディカルラビット",
+   "Medical Rabbit"
+  ],
+  "Bay Goddess": [
+   "ベイゴッデス",
+   "Bay Goddess"
+  ],
+  "Black Shadow": [
+   "ブラックシャドウ",
+   "Black Shadow"
+  ],
+  "Nonsense Red": [
+   "ナンセンスレッド",
+   "Nonsense Red"
+  ],
+  "Glass Princess": [
+   "グラスプリンセス",
+   "Glass Princess"
+  ],
+  "Racer's High": [
+   "レーサーズハイ",
+   "Racer's High"
+  ],
+  "Unkind Maid": [
+   "アンコインドメイド",
+   "Unkind Maid"
+  ],
+  "Honeymoon": [
+   "ハネムーン",
+   "Honeymoon"
+  ],
+  "Midnight Stealth": [
+   "黒夜密行",
+   "Midnight Stealth"
+  ],
+  "Chic Ocean": [
+   "シックオーシャン",
+   "Chic Ocean"
+  ],
+  "Magical Mirai": [
+   "マジカルミライ",
+   "Magical Mirai"
+  ],
+  "MIKU WITH YOU": [
+   "MIKU WITH YOU"
+  ],
+  "10th Anniversary": [
+   "10th Anniversary",
+   "10周年"
+  ],
+  "16th Anniversary": [
+   "16th Anniversary",
+   "16周年"
+  ],
+  "17th Anniversary": [
+   "17th Anniversary",
+   "17周年"
+  ],
+  "Red Riding Hood": [
+   "赤ずきん",
+   "Red Riding Hood"
+  ],
+  "Outing Dress": [
+   "Outing Dress",
+   "おでかけ"
+  ],
+  "Wink": [
+   "ウインク",
+   "Wink"
+  ],
+  "Cool Style": [
+   "クールスタイル",
+   "Cool Style"
+  ],
+  "Yumekawa Princess": [
+   "ゆめかわプリンセス",
+   "夢かわプリンセス",
+   "Yumekawa Princess"
+  ],
+  "Vintage Doll": [
+   "ヴィンテージドール",
+   "Vintage Doll"
+  ],
+  "GALAXY LIVE": [
+   "GALAXY LIVE"
+  ],
+  "Tropical": [
+   "トロピカル",
+   "Tropical"
+  ],
+  "2D Dream Fever": [
+   "二次元ドリームフィーバー",
+   "2D Dream Fever"
+  ],
+  "Light": [
+   "Light"
+  ],
+  "Dark": [
+   "Dark"
+  ],
+  "Mid Autumn": [
+   "中秋",
+   "Mid Autumn"
+  ],
+  "Blazer": [
+   "ブレザー",
+   "Blazer"
+  ],
+  "Bust": [
+   "バスト",
+   "Bust"
+  ],
+  "Fig a la mode": [
+   "Fig à la mode",
+   "Fig a la mode"
+  ],
+  "China Dress": [
+   "チャイナドレス",
+   "China Dress"
+  ],
+  "China": [
+   "チャイナ",
+   "China"
+  ],
+  "Chronicle": [
+   "クロニクル",
+   "Chronicle"
+  ],
+  "White Rabbit": [
+   "白うさぎ",
+   "ホワイトラビット",
+   "White Rabbit"
+  ],
+  "Pearl Color": [
+   "パールカラー",
+   "Pearl Color"
+  ],
+  "Cat Ear Headphone": [
+   "猫耳ヘッドフォン",
+   "Cat Ear Headphone"
+  ],
+  "Winter Festival": [
+   "冬まつり",
+   "Winter Festival"
+  ],
+  "Summer Festival": [
+   "夏まつり",
+   "Summer Festival"
+  ],
+  "Spring Festival": [
+   "春まつり",
+   "春節",
+   "Spring Festival"
+  ],
+  "Fireworks": [
+   "花火",
+   "Fireworks"
+  ],
+  "Sakura Dress": [
+   "桜ドレス",
+   "Sakura Dress"
+  ],
+  "Rody": [
+   "ロディ",
+   "Rody"
+  ],
+  "Fancy": [
+   "ファンシー",
+   "Fancy"
+  ],
+  "Thumbelina": [
+   "親指姫",
+   "Thumbelina"
+  ],
+  "Winter Live": [
+   "ウィンターライブ",
+   "Winter Live"
+  ],
+  "Winter Image": [
+   "冬",
+   "Winter Image"
+  ],
+  "Puss in Boots": [
+   "長靴をはいた猫",
+   "長靴を履いた猫",
+   "Puss in Boots"
+  ],
+  "Birthday": [
+   "バースデー",
+   "Birthday"
+  ],
+  "Party": [
+   "パーティー",
+   "Party"
+  ],
+  "Sleeping Beauty": [
+   "眠れる森の美女",
+   "Sleeping Beauty"
+  ],
+  "Preppy": [
+   "プレッピー",
+   "Preppy"
+  ],
+  "Fairy Tale": [
+   "フェアリーテール",
+   "Fairy Tale"
+  ],
+  "Rapunzel": [
+   "ラプンツェル",
+   "Rapunzel"
+  ],
+  "Cherry Cushion": [
+   "チェリークッション",
+   "Cherry Cushion"
+  ],
+  "Country": [
+   "カントリー",
+   "Country"
+  ],
+  "Snow White": [
+   "白雪姫",
+   "Snow White"
+  ],
+  "Punk": [
+   "パンク",
+   "Punk"
+  ],
+  "Cat Ear T-shirt": [
+   "猫耳Tシャツ",
+   "Cat Ear T-shirt"
+  ],
+  "Lolita": [
+   "ロリータ",
+   "Lolita"
+  ],
+  "39 Day": [
+   "39の日",
+   "39 Day"
+  ],
+  "39 Thank You": [
+   "39",
+   "39 Thank You"
+  ],
+  "Princess": [
+   "プリンセス",
+   "Princess"
+  ],
+  "Subculture": [
+   "サブカルチャー",
+   "Subculture"
+  ],
+  "Maid": [
+   "メイド",
+   "Maid"
+  ],
+  "Miku Day": [
+   "ミクの日",
+   "Miku Day"
+  ],
+  "Jiangshi": [
+   "キョンシー",
+   "Jiangshi"
+  ],
+  "Sky Town": [
+   "スカイタウン",
+   "Sky Town"
+  ],
+  "Japan Tour": [
+   "ジャパンツアー",
+   "Japan Tour"
+  ],
+  "Thunderbolt": [
+   "サンダーボルト",
+   "Thunderbolt"
+  ],
+  "EXPO": [
+   "EXPO"
+  ],
+  "Digital Stars": [
+   "Digital Stars"
+  ],
+  "Marshmallow Hot Cocoa": [
+   "マシュマロホットココア",
+   "Marshmallow Hot Cocoa"
+  ],
+  "Autumn Outing": [
+   "秋",
+   "Autumn Outing"
+  ],
+  "Crystal Dress": [
+   "クリスタルドレス",
+   "Crystal Dress"
+  ],
+  "Newly Written": [
+   "描き下ろし",
+   "Newly Written"
+  ],
+  "Cinderella": [
+   "シンデレラ",
+   "Cinderella"
+  ],
+  "Cafe": [
+   "カフェ",
+   "Cafe"
+  ],
+  "Championship": [
+   "チャンピオンシップ",
+   "Championship"
+  ],
+  "Floral Dress": [
+   "フローラルドレス",
+   "Floral Dress"
+  ],
+  "RAGE": [
+   "RAGE"
+  ],
+  "Polaris": [
+   "Polaris"
+  ],
+  "Pretty Rabbit": [
+   "プリティーラビット",
+   "Pretty Rabbit"
+  ],
+  "Maneki": [
+   "招き",
+   "Maneki"
+  ],
+  "Fantasia": [
+   "ファンタジア",
+   "Fantasia"
+  ],
+  "Freezing Point": [
+   "フリージングポイント",
+   "Freezing Point"
+  ],
+  "Sing the Future": [
+   "Sing the Future"
+  ],
+  "Miracle Sound": [
+   "ミラクルサウンド",
+   "Miracle Sound"
+  ],
+  "Shaohua": [
+   "韶華",
+   "Shaohua"
+  ],
+  "Virtual Popstar": [
+   "バーチャルポップスター",
+   "Virtual Popstar"
+  ],
+  "Happy 16th Birthday": [
+   "Happy 16th Birthday"
+  ],
+  "TeamUKYO": [
+   "TeamUKYO"
+  ],
+  "Challenging to the TOP": [
+   "Challenging to the TOP"
+  ],
+  "Natsuki Amashiro": [
+   "天城なつき",
+   "Natsuki Amashiro"
+  ],
+  "LAM Rocker": [
+   "LAM",
+   "LAM Rocker"
+  ],
+  "Rosuuri": [
+   "Rosuuri",
+   "ろすうり"
+  ],
+  "Spirit Blossom": [
+   "スピリットブロッサム",
+   "Spirit Blossom"
+  ],
+  "Crystal Rose": [
+   "水晶の薔薇",
+   "Crystal Rose"
+  ],
+  "Immortal Journey": [
+   "Immortal Journey"
+  ],
+  "Arcane": [
+   "アーケイン",
+   "Arcane"
+  ],
+  "K/DA": [
+   "K/DA"
+  ],
+  "ALL OUT": [
+   "ALL OUT"
+  ],
+  "Astral Reflection": [
+   "Astral Reflection"
+  ],
+  "Dance of the Shimmering Wave": [
+   "Dance of the Shimmering Wave"
+  ],
+  "Opulent Splendor": [
+   "煌めく夜の宴",
+   "Opulent Splendor"
+  ],
+  "Wondrous Travel": [
+   "Wondrous Travels",
+   "Wondrous Travel"
+  ],
+  "Emergency Food": [
+   "非常食",
+   "Emergency Food"
+  ]
+ }
+}

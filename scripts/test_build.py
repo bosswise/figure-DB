@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Phase 2 검증 테스트. 실패하면 종료 코드 1."""
+import hashlib, http.server, json, re, subprocess, sys, threading, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+fails = []
+def check(name, cond, detail=""):
+    print(("PASS " if cond else "FAIL ") + name + (f" — {detail}" if detail else ""))
+    if not cond: fails.append(name)
+
+items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8"))
+report = json.loads((ROOT / "data" / "validation_report.json").read_text(encoding="utf-8"))
+legacy = json.loads((ROOT / "data" / "legacy_id_map.json").read_text(encoding="utf-8"))
+by_uid = {it["uid"]: it for it in items}
+
+check("uid 유일성", len(by_uid) == len(items) == 2750, f"{len(items)}개")
+check("uid 범위 1~2750, 누락 없음", sorted(by_uid) == list(range(1, 2751)))
+details = list((DIST / "figures").glob("*.html"))
+check("/figures/ 상세 페이지 2,750개", len(details) == 2750, f"{len(details)}개")
+redirects = list((DIST / "items").glob("*.html"))
+check("옛 items/ 리다이렉트 2,750개", len(redirects) == 2750, f"{len(redirects)}개")
+
+shiro = (DIST / "figures" / "1401.html").read_text(encoding="utf-8")
+check("uid 1401이 시로를 염", "시로" in by_uid[1401]["character"] and "시로" in shiro,
+      by_uid[1401]["character"])
+legacy1400 = (DIST / "items" / "1400.html").read_text(encoding="utf-8")
+check("옛 items/1400 -> /figures/1401", legacy["old_items"]["1400"] == 1401 and "../figures/1401.html" in legacy1400)
+check("옛 ?id=1400 변환표 존재", legacy["old_query_id"].get("1400") is not None,
+      f"?id=1400 -> uid {legacy['old_query_id'].get('1400')} ({by_uid[legacy['old_query_id']['1400']]['character']})")
+
+last = (DIST / "figures" / "2750.html").read_text(encoding="utf-8")
+check("마지막 uid 2750 열림", "럭스" in by_uid[2750]["character"] and "럭스" in last,
+      by_uid[2750]["character"])
+
+no_img = report["items_without_image"]
+check("이미지 없는 39개 페이지 존재",
+      len(no_img) == 39 and all((DIST / "figures" / f"{u}.html").exists() for u in no_img)
+      and all("이미지 준비 중" in (DIST / "figures" / f"{u}.html").read_text(encoding="utf-8") for u in no_img))
+
+sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+check("sitemap URL 2,753개 (홈+신제품+게시판+상세 2,750)", sitemap.count("<url>") == 2753, f"{sitemap.count('<url>')}개")
+check("canonical 도메인 통일", "https://bosswise.github.io/figure-DB/figures/1401.html" in shiro
+      and "figure-museum.co.kr" not in shiro)
+check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
+      and "삭제·수정 요청" in shiro)
+check("디자인 테마 반영", "소장품 기록" in shiro and "Noto+Serif+KR" in shiro)
+index = (DIST / "index.html").read_text(encoding="utf-8")
+check("목록 히어로/전시실 인덱스", "오늘의 소장품" in index and "전시실 안내" in index
+      and "2,350점" in index and 'id="fCategory"' in index and 'id="pager"' in index)
+css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
+check("테마 토큰/그라데이션 없음", "--paper:#F3EFE6" in css and "gradient" not in css)
+check("ads.txt 존재", (DIST / "ads.txt").exists() and "google.com" in (DIST / "ads.txt").read_text(encoding="utf-8"))
+check("구글 검증 파일 존재", (DIST / "google6642eb860c2098e8.html").exists())
+check("CNAME 없음", not (DIST / "CNAME").exists())
+
+dist_bytes = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
+check("게시본 1GB 이하 (GitHub Pages 제한)", dist_bytes < 1_000_000_000,
+      f"{dist_bytes/1e6:.1f} MB, 여유 {(1_000_000_000-dist_bytes)/1e6:.1f} MB")
+thumbs = list((DIST / "images" / "thumb").glob("*.webp")) if (DIST / "images" / "thumb").exists() else []
+fulls = list((DIST / "images" / "full").glob("*.webp")) if (DIST / "images" / "full").exists() else []
+check("최적화 이미지 게시본 포함", len(thumbs) > 7000 and len(fulls) > 7000,
+      f"thumb {len(thumbs)}개, full {len(fulls)}개")
+
+def tree_hash():
+    h = hashlib.sha256()
+    for p in sorted(DIST.rglob("*")):
+        if p.is_file():
+            h.update(str(p.relative_to(DIST)).encode()); h.update(p.read_bytes())
+    return h.hexdigest()
+
+h1 = tree_hash()
+subprocess.run([sys.executable, "build.py"], cwd=ROOT, check=True, capture_output=True)
+check("빌드 재실행 결과 동일", tree_hash() == h1)
+
+# 로컬 HTTP 서버로 실제 응답 확인 (상위 폴더 서빙: 원본 이미지 경로 포함)
+handler = lambda *a, **kw: http.server.SimpleHTTPRequestHandler(
+    *a, directory=str(ROOT.parent), **kw)
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+port = server.server_address[1]
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    for path, needle in [
+        (f"/{ROOT.name}/dist/index.html", "피규어 박물관"),
+        (f"/{ROOT.name}/dist/figures/1401.html", "시로"),
+        (f"/{ROOT.name}/dist/figures/2750.html", "럭스"),
+        (f"/{ROOT.name}/dist/items/1400.html", "../figures/1401.html"),
+        (f"/{ROOT.name}/dist/sitemap.xml", "bosswise.github.io/figure-DB/figures/2750.html"),
+        (f"/{ROOT.name}/dist/ads.txt", "google.com"),
+        (f"/{ROOT.name}/dist/data/items.json", '"uid": 1401'),
+    ]:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=10) as r:
+            body = r.read().decode("utf-8", "ignore")
+            check(f"HTTP {path}", r.status == 200 and needle in body)
+    img = by_uid[1]["available_images"][0].rsplit(".", 1)[0] + ".webp"
+    url = f"http://127.0.0.1:{port}/{ROOT.name}/dist/images/thumb/{urllib.request.quote(img)}"
+    with urllib.request.urlopen(url, timeout=10) as r:
+        check("최적화 썸네일 응답", r.status == 200 and len(r.read(1024)) > 0, img)
+finally:
+    server.shutdown()
+
+print("\n결과:", "전부 통과" if not fails else f"실패 {len(fails)}개: {fails}")
+sys.exit(1 if fails else 0)

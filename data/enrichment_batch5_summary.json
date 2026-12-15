@@ -1,0 +1,236 @@
+{
+ "batch": "enrich_batch5_2026-12-15",
+ "staged_gs": 142,
+ "staged_other": 97,
+ "staged_total": 239,
+ "photos_ge_3": 220,
+ "photos_lt_3": 19,
+ "confidence": {
+  "medium": 53,
+  "high": 186
+ },
+ "cumulative_staged": 2388,
+ "total": 2750,
+ "cumulative_pct": 86.8,
+ "remaining": 362,
+ "remaining_by_manufacturer": [
+  [
+   "GOODSMILE",
+   157
+  ],
+  [
+   "TAITO",
+   22
+  ],
+  [
+   "FuRyu",
+   20
+  ],
+  [
+   "APEX",
+   13
+  ],
+  [
+   "Mihoyo",
+   12
+  ],
+  [
+   "HoYoverse",
+   11
+  ],
+  [
+   "Kotobukiya",
+   10
+  ],
+  [
+   "Hobby-sakura",
+   9
+  ],
+  [
+   "Flare",
+   8
+  ],
+  [
+   "Orange Rouge",
+   8
+  ],
+  [
+   "Max Factory",
+   7
+  ],
+  [
+   "Trieagles studio",
+   6
+  ],
+  [
+   "미토스",
+   5
+  ],
+  [
+   "AEPX",
+   5
+  ],
+  [
+   "SEGA",
+   4
+  ],
+  [
+   "Alter",
+   4
+  ],
+  [
+   "Hobby Stock",
+   4
+  ],
+  [
+   "MEGA HOUSE",
+   4
+  ],
+  [
+   "GNFTOYZ",
+   3
+  ],
+  [
+   "SOSKILL",
+   3
+  ],
+  [
+   "blokees",
+   3
+  ],
+  [
+   "Myethos",
+   3
+  ],
+  [
+   "Fine Clover",
+   3
+  ],
+  [
+   "Genesis",
+   3
+  ],
+  [
+   "하비맥스",
+   3
+  ],
+  [
+   "AniGift",
+   2
+  ],
+  [
+   "Stargazer",
+   2
+  ],
+  [
+   "spiritale",
+   2
+  ],
+  [
+   "eStream",
+   2
+  ],
+  [
+   "Phat!",
+   2
+  ],
+  [
+   "X-PLUS",
+   1
+  ],
+  [
+   "Union Creative",
+   1
+  ],
+  [
+   "FREEing",
+   1
+  ],
+  [
+   "Hanabee",
+   1
+  ],
+  [
+   "HATSU WEKLIN",
+   1
+  ],
+  [
+   "Reverse Studio",
+   1
+  ],
+  [
+   "ENSOUTOYS",
+   1
+  ],
+  [
+   "Otaku Toys",
+   1
+  ],
+  [
+   "Snail Shell Studio",
+   1
+  ],
+  [
+   "T.toystudio",
+   1
+  ],
+  [
+   "HEARTSUM",
+   1
+  ],
+  [
+   "KAIYODO",
+   1
+  ],
+  [
+   "FNEX",
+   1
+  ],
+  [
+   "RIBOSE",
+   1
+  ],
+  [
+   "Design COCO",
+   1
+  ],
+  [
+   "Tokyo Otaku Mode",
+   1
+  ],
+  [
+   "BROCCOLI",
+   1
+  ],
+  [
+   "Aqua Marine",
+   1
+  ],
+  [
+   "BANPRESTO",
+   1
+  ],
+  [
+   "Wonderful Works",
+   1
+  ],
+  [
+   "APEX (APEX)",
+   1
+  ],
+  [
+   "인피니티스튜디오",
+   1
+  ]
+ ],
+ "new_release_corrections": 115,
+ "new_correction_kinds": {
+  "conflict_correction": 16,
+  "fill_blank": 94,
+  "placeholder_correction": 5
+ },
+ "total_release_corrections": 1846,
+ "new_review_entries": 151,
+ "new_unstaged_review": 82,
+ "total_review": 1353
+}

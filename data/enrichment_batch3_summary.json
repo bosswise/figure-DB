@@ -1,0 +1,72 @@
+{
+ "batch": "enrich_batch3_2026-12-15",
+ "ran_at": "2026-12-15T13:36:07.399505+00:00",
+ "elapsed_sec": 1523.0,
+ "index": {
+  "total_entries": 3930,
+  "with_number": 3881,
+  "unique_line_number": 3834,
+  "totals": {
+   "nendoroid": 2968,
+   "figma": 962
+  }
+ },
+ "targets": 463,
+ "remaining_outside": 16,
+ "targets_this_run": 463,
+ "staged_new": 462,
+ "staged_total": 462,
+ "success_rate_targets": "462/463",
+ "failures": [
+  {
+   "uid": 797,
+   "line": "nendoroid",
+   "number": "2623",
+   "english_name": "Nendoroid 2623 SPY x FAMILY Anya Forger Casual",
+   "reason": "index_not_found"
+  }
+ ],
+ "failure_reasons": {
+  "index_not_found": 1
+ },
+ "blocked": false,
+ "flag_counts": {
+  "page_number_mismatch": 5,
+  "photos_lt_3": 15,
+  "manufacturer_conflict": 91,
+  "no_official_release_month": 10,
+  "release_month_conflict": 417,
+  "height_conflict": 4,
+  "page_release_is_rerelease": 42,
+  "has_rerelease": 42,
+  "multiple_index_candidates": 5
+ },
+ "photos_ge_3": 447,
+ "photos_lt_3": 15,
+ "confidence": {
+  "medium": 10,
+  "high": 452
+ },
+ "release_correction_stats_batch3": {
+  "fill_blank": 5,
+  "no_official_month": 10,
+  "placeholder_correction": 417,
+  "already_match": 30
+ },
+ "release_corrections_file_count": 1292,
+ "review_list_count": 436,
+ "requests": 452,
+ "cache_hits": 11,
+ "published": 0,
+ "targets_new_range_2373_plus": {
+  "targets": 421,
+  "staged": 420,
+  "failed": 1
+ },
+ "targets_older_and_figma": {
+  "targets": 42,
+  "staged": 42,
+  "failed": 0
+ },
+ "cumulative_staged": 1369
+}

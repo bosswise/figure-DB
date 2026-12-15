@@ -1,0 +1,318 @@
+{
+ "category": [],
+ "manufacturer": [
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "GOODSMILE아츠상하이",
+   "variants": {
+    "GOODSMILE 아츠 상하이": 4,
+    "GOODSMILE아츠상하이": 12
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "GOODSMILE컴퍼니",
+   "variants": {
+    "GOODSMILE 컴퍼니": 2,
+    "GOODSMILE컴퍼니": 2
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "Square Enix",
+   "variants": {
+    "Square Enix": 7,
+    "SquareEnix": 1
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "Wonderful Works",
+   "variants": {
+    "Wonderful Works": 2,
+    "Wonderful works": 1
+   }
+  }
+ ],
+ "manufacturer_typo_candidates": [
+  {
+   "counts": [
+    2,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE상하이",
+    "GOODSMILE상하이아츠"
+   ],
+   "similarity": 0.923
+  },
+  {
+   "counts": [
+    2,
+    12
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE상하이",
+    "GOODSMILE아츠상하이"
+   ],
+   "similarity": 0.923
+  },
+  {
+   "counts": [
+    2,
+    4
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "SENTINAL",
+    "SENTINEL"
+   ],
+   "similarity": 0.875
+  },
+  {
+   "counts": [
+    2083,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE",
+    "GOODSMILE상하이"
+   ],
+   "similarity": 0.857
+  },
+  {
+   "counts": [
+    2083,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE",
+    "GOODSMILE컴퍼니"
+   ],
+   "similarity": 0.857
+  },
+  {
+   "counts": [
+    4,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE 아츠 상하이",
+    "GOODSMILE상하이"
+   ],
+   "similarity": 0.857
+  },
+  {
+   "counts": [
+    2,
+    12
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE상하이아츠",
+    "GOODSMILE아츠상하이"
+   ],
+   "similarity": 0.857
+  },
+  {
+   "counts": [
+    4,
+    1
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "TOMYTEC",
+    "toy tec"
+   ],
+   "similarity": 0.857
+  },
+  {
+   "counts": [
+    2,
+    80
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "DMM Factory",
+    "Max Factory"
+   ],
+   "similarity": 0.818
+  },
+  {
+   "counts": [
+    2083,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE",
+    "GOODSMILE 컴퍼니"
+   ],
+   "similarity": 0.818
+  },
+  {
+   "counts": [
+    4,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE 아츠 상하이",
+    "GOODSMILE상하이아츠"
+   ],
+   "similarity": 0.8
+  },
+  {
+   "counts": [
+    4,
+    3
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "toy tec(Toytec)",
+    "toy tec(Toytec)(Toytec)"
+   ],
+   "similarity": 0.789
+  },
+  {
+   "counts": [
+    2083,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE",
+    "GOODSMILE상하이아츠"
+   ],
+   "similarity": 0.783
+  },
+  {
+   "counts": [
+    2083,
+    12
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE",
+    "GOODSMILE아츠상하이"
+   ],
+   "similarity": 0.783
+  },
+  {
+   "counts": [
+    9,
+    17
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "AEPX",
+    "APEX"
+   ],
+   "similarity": 0.75
+  },
+  {
+   "counts": [
+    2,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE상하이",
+    "GOODSMILE컴퍼니"
+   ],
+   "similarity": 0.75
+  },
+  {
+   "counts": [
+    1,
+    6
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "Reverse Studio",
+    "Trieagles studio"
+   ],
+   "similarity": 0.733
+  },
+  {
+   "counts": [
+    2083,
+    4
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE",
+    "GOODSMILE 아츠 상하이"
+   ],
+   "similarity": 0.72
+  },
+  {
+   "counts": [
+    2,
+    2
+   ],
+   "note": "오타 후보. 사람이 확인 후 매핑 파일에 추가할 것",
+   "pair": [
+    "GOODSMILE 컴퍼니",
+    "GOODSMILE상하이"
+   ],
+   "similarity": 0.72
+  }
+ ],
+ "position": [],
+ "series": [
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "리그오브레전드",
+   "variants": {
+    "리그 오브 레전드": 7,
+    "리그오브레전드": 30
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "메탈 기어 솔리드",
+   "variants": {
+    "메탈 기어 솔리드": 2,
+    "메탈기어 솔리드": 1
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "역시 내 청춘 러브코메디는 잘못됐다",
+   "variants": {
+    "역시 내 청춘 러브코메디는 잘못됐다": 5,
+    "역시 내 청춘 러브코메디는 잘못됐다.": 3
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "좀비 랜드 사가",
+   "variants": {
+    "좀비 랜드 사가": 2,
+    "좀비랜드 사가": 1
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "체인소맨",
+   "variants": {
+    "체인소 맨": 2,
+    "체인소맨": 11
+   }
+  },
+  {
+   "note": "공백/대소문자만 다른 표기. 자동 합치기 전에 승인 필요",
+   "suggested_canonical": "하츠네미쿠",
+   "variants": {
+    "하츠네 미쿠": 72,
+    "하츠네미쿠": 230
+   }
+  }
+ ]
+}

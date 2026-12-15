@@ -1,0 +1,7 @@
+# 수집기 HTTP 캐시 (GitHub Actions cache로만 재사용, 저장소에 넣지 않음)
+.cache/
+__pycache__/
+# 빌드 산출물 (GitHub Actions가 생성해 게시, 저장소에 넣지 않음)
+dist/
+preview*.html
+.DS_Store

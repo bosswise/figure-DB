@@ -1,0 +1,162 @@
+{
+ "adapters": {
+  "alter": {
+   "attribution": "출처: ALTER 공식 제품 페이지",
+   "db_manufacturers": [
+    "Alter"
+   ],
+   "db_share_note": "Alter 4점뿐이지만 스케일 피규어 비중 확대와 구조화된 일본어 제원(작품명/발매월/가격/사이즈/소재) 때문에 3호로 구현. miHoYo 계열(23점)과도 겹친다.",
+   "enabled": true,
+   "max_items_per_run": 6,
+   "min_interval_sec": 3,
+   "status": "implemented",
+   "watch_urls": [
+    "https://alter-web.jp/",
+    "https://alter-web.jp/products/"
+   ]
+  },
+  "apex": {
+   "attribution": "출처: APEX-TOYS 공식 제품 페이지",
+   "db_manufacturers": [
+    "APEX",
+    "AEPX(오표기, APEX로 정규화)"
+   ],
+   "db_share_note": "APEX 17 + AEPX 9 + APEX (APEX) 1 = 27점. 공식 사이트에 제품명/원작/스케일/발매월/가격이 구조화돼 있다.",
+   "enabled": true,
+   "max_items_per_run": 6,
+   "min_interval_sec": 3,
+   "status": "implemented",
+   "watch_urls": [
+    "https://apex-toys.com/apex-toys",
+    "https://apex-toys.com/products?brand=apex-toys"
+   ]
+  },
+  "bandai_banpresto": {
+   "db_manufacturers": [
+    "BANPRESTO"
+   ],
+   "db_share_note": "기존 DB에 BANPRESTO 1점뿐이라 이 아카이브 기준 우선순위 최하위. 반다이 스피리츠 프라이즈/一番くじ까지 넓힐 때 별도 검토.",
+   "enabled": false,
+   "status": "planned_low_priority",
+   "watch_urls": []
+  },
+  "furyu": {
+   "attribution": "출처: FURYU 공식 제품 페이지",
+   "db_manufacturers": [
+    "FuRyu"
+   ],
+   "db_share_note": "38점(Scale 31 + Noodle Stopper 7, 기존 2,750점의 1.4%). 공식몰 furyu-hm.com(Shopify, robots Allow:/) 신착/발매예정 컬렉션 + 프라이즈 furyuprize.com/schedule(피규어 항목만) 어댑터 구현·검증(2026-12-15). 공식몰 비피규어(Blu-ray 등)는 제목 키워드로 제외. charahiroba.com은 사용하지 않는다.",
+   "enabled": true,
+   "exclude_title_keywords": [
+    "Blu-ray",
+    "DVD",
+    "ぬいぐるみ",
+    "書籍",
+    "雑貨"
+   ],
+   "max_items_per_run": 8,
+   "min_interval_sec": 3,
+   "status": "implemented",
+   "watch_urls": [
+    "https://furyu-hm.com/collections/new-items",
+    "https://furyu-hm.com/collections/future-release-items",
+    "https://furyuprize.com/schedule"
+   ]
+  },
+  "goodsmile": {
+   "attribution": "출처: Good Smile Company 공식 제품 페이지",
+   "db_manufacturers": [
+    "GOODSMILE",
+    "Orange Rouge",
+    "Max Factory",
+    "FREEing",
+    "Phat!",
+    "GOODSMILE아츠상하이"
+   ],
+   "db_share_note": "GOODSMILE 2,083 + Orange Rouge 182 + Max Factory 80 + FREEing 34 + Phat! 8 + 상하이 계열 약 24 = 기존 2,750점의 약 88%가 goodsmile.com 공식 스토어 한 곳에서 커버된다.",
+   "enabled": true,
+   "exclude_title_keywords": [
+    "Plushie",
+    "option parts",
+    "Decals",
+    "Face Plate Set",
+    "Kuripan",
+    "Chocopuni",
+    "option care parts"
+   ],
+   "include_title_prefixes": [
+    "Nendoroid",
+    "figma",
+    "POP UP PARADE",
+    "MODEROID",
+    "HELLO! GOOD SMILE",
+    "Nendoroid Doll",
+    "Harmonia"
+   ],
+   "max_items_per_run": 10,
+   "min_interval_sec": 3,
+   "status": "implemented",
+   "watch_urls": [
+    "https://www.goodsmile.com/en"
+   ]
+  },
+  "hobby_sakura": {
+   "db_manufacturers": [
+    "Hobby-sakura"
+   ],
+   "db_share_note": "22점. 공식 스토어 구조 확인 후 추가.",
+   "enabled": false,
+   "status": "planned",
+   "watch_urls": []
+  },
+  "kotobukiya": {
+   "db_manufacturers": [
+    "Kotobukiya"
+   ],
+   "db_share_note": "10점. 2026-12-15 확인: www.kotobukiya.co.jp/product/ 와 en.kotobukiya.co.jp 모두 robots.txt 포함 403. 우회하지 않는다. 대안: 공식 SNS/RSS 발표를 사람이 링크 입력(candidate_intake.py), 또는 제휴/프레스 피드 문의.",
+   "enabled": false,
+   "status": "blocked_403",
+   "watch_urls": []
+  },
+  "medicos": {
+   "attribution": "출처: MEDICOS ENTERTAINMENT 공식 제품 페이지",
+   "db_manufacturers": [
+    "Medicos",
+    "Medicos 엔터테인먼트"
+   ],
+   "db_share_note": "26점(넨도로이드 25 + Scale 1). 공식 숍(medicos-e-shop.net)은 robots.txt 포함 403이라 읽지 않는다. 공식 사이트 GALLERY 제품 상세(robots는 /wp-admin/만 차단)에서 제원·사진 URL 수집. 가격/JAN은 갤러리에 없어 검수 항목.",
+   "enabled": true,
+   "max_items_per_run": 6,
+   "min_interval_sec": 3,
+   "status": "implemented",
+   "watch_urls": [
+    "https://www.medicos-e.net/gallery/"
+   ]
+  },
+  "sega": {
+   "db_manufacturers": [
+    "SEGA"
+   ],
+   "db_share_note": "5점. segaplaza.jp robots 404. 프라이즈 중심이라 우선순위 낮음.",
+   "enabled": false,
+   "status": "planned_low_priority",
+   "watch_urls": []
+  },
+  "taito": {
+   "db_manufacturers": [
+    "TAITO"
+   ],
+   "db_share_note": "32점(전부 Scale/프라이즈). robots Allow:/ + Crawl-delay 20초. 목록(/prize)은 JS 템플릿이라 정적 발견 불가, sitemap.xml에도 제품 URL이 사실상 없음(템플릿 URL만). 제품 상세(/prize/<10자리ID>)는 정적이지만 이름+등장일 수준으로 제원·사진 빈약. 내부 API 역추적은 하지 않는다. 대안: 공식 발표 링크 수동 입력(candidate_intake.py), topics 공지 감시는 가치 낮아 보류. (2026-12-15 확인)",
+   "enabled": false,
+   "min_interval_sec": 20,
+   "status": "planned_js_list_detail_static",
+   "watch_urls": [
+    "https://www.taito.co.jp/prize"
+   ]
+  }
+ },
+ "default_min_interval_sec": 3,
+ "max_images_per_candidate": 6,
+ "note": "제조사 공식 페이지 감시 설정. 수집 결과는 data/candidates.jsonl 검수 대기열(pending_review)에만 쌓이고 자동 게시되지 않는다. 사진은 내려받지 않고 URL+출처만 기록한다.",
+ "user_agent": "figure-museum-candidate-collector/0.2 (+https://bosswise.github.io/figure-DB/; review-queue only; contact via site)"
+}

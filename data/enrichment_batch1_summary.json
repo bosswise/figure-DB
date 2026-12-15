@@ -1,0 +1,364 @@
+{
+ "batch": "enrich_batch1_2026-12-15",
+ "ran_at": "2026-12-15T10:56:27.776723+00:00",
+ "elapsed_sec": 2.4,
+ "index": {
+  "total_entries": 4198,
+  "with_number": 3116,
+  "unique_line_number": 3102,
+  "page_counts": {
+   "nendoroid_series": 95,
+   "figma": 27
+  }
+ },
+ "db_numbered_items": 1385,
+ "selected": 160,
+ "staged_new": 113,
+ "already_staged": 0,
+ "failures": [
+  {
+   "uid": 232,
+   "line": "figma",
+   "number": "EX067",
+   "english_name": "figma EX067 Snow Miku Fuyu Urara",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1888,
+   "line": "nendoroid",
+   "number": "1438",
+   "english_name": "Nendoroid 1438 Birds of Prey Harley Quinn",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1705,
+   "line": "nendoroid",
+   "number": "1617",
+   "english_name": "Nendoroid 1617 Pretty Boy Detective Club Dojima Mayumi",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1636,
+   "line": "nendoroid",
+   "number": "1694",
+   "english_name": "Nendoroid 1694 Batman 1989",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 835,
+   "line": "nendoroid",
+   "number": "1745",
+   "english_name": "Nendoroid 1745 Urusei Yatsura Lum School Uniform",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1016,
+   "line": "nendoroid",
+   "number": "2287",
+   "english_name": "Nendoroid 2287 Akebi's Sailor Uniform Akebi Komachi",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1054,
+   "line": "nendoroid",
+   "number": "2322",
+   "reason": "fetch_fail",
+   "detail": "HTTPError HTTP Error 404: Not Found"
+  },
+  {
+   "uid": 974,
+   "line": "nendoroid",
+   "number": "2369",
+   "english_name": "Nendoroid 2369 Bocchi the Rock! Gotoh Hitori Approval Desire Monster",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1020,
+   "line": "nendoroid",
+   "number": "2376",
+   "english_name": "Nendoroid 2376 Evangelion Ikari Gendo",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1001,
+   "line": "nendoroid",
+   "number": "2392",
+   "english_name": "Nendoroid 2392 Arknights Hoshiguma",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 1005,
+   "line": "nendoroid",
+   "number": "2402",
+   "english_name": "Nendoroid 2402 My Hero Academia Lady Nagant",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 989,
+   "line": "nendoroid",
+   "number": "2415",
+   "english_name": "Nendoroid 2415 Delicious in Dungeon Senshi",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 965,
+   "line": "nendoroid",
+   "number": "2423",
+   "english_name": "Nendoroid 2423 Blue Archive Misono Mika",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 967,
+   "line": "nendoroid",
+   "number": "2433",
+   "english_name": "Nendoroid 2433 My Dress-Up Darling Kitagawa Marin Swimsuit",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 954,
+   "line": "nendoroid",
+   "number": "2446",
+   "english_name": "Nendoroid 2446 Gushing over Magical Girls Magia Baiser",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 934,
+   "line": "nendoroid",
+   "number": "2457",
+   "english_name": "Nendoroid 2457 Path to Nowhere Zoya",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 932,
+   "line": "nendoroid",
+   "number": "2470",
+   "english_name": "Nendoroid 2470 Blue Archive Rikuhachima Aru",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 927,
+   "line": "nendoroid",
+   "number": "2479",
+   "english_name": "Nendoroid 2479 Furry Land Caesar",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 926,
+   "line": "nendoroid",
+   "number": "2487",
+   "english_name": "Nendoroid 2487 Heaven Burns Red Kunimi Tama",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 902,
+   "line": "nendoroid",
+   "number": "2497",
+   "english_name": "Nendoroid 2497 Frieren Stark",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 900,
+   "line": "nendoroid",
+   "number": "2507",
+   "english_name": "Nendoroid 2507 Muse Dash Violin Girl",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 890,
+   "line": "nendoroid",
+   "number": "2518",
+   "english_name": "Nendoroid 2518 Sonic the Hedgehog Shadow the Hedgehog",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 884,
+   "line": "nendoroid",
+   "number": "2527",
+   "english_name": "Nendoroid 2527 KonoSuba Iris",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 717,
+   "line": "nendoroid",
+   "number": "2536",
+   "english_name": "Nendoroid 2536 BanG Dream! Takamatsu Tomori",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 870,
+   "line": "nendoroid",
+   "number": "2546",
+   "english_name": "Nendoroid 2546 Frieren Ubel",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 867,
+   "line": "nendoroid",
+   "number": "2555",
+   "english_name": "Nendoroid 2555 Kindergarten Wars Rita",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 568,
+   "line": "nendoroid",
+   "number": "2573",
+   "english_name": "Nendoroid 2573 Hololive Tokoyami Towa",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 566,
+   "line": "nendoroid",
+   "number": "2581",
+   "english_name": "Nendoroid 2581 Fate/Grand Order Kadoc Zemlupus",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 834,
+   "line": "nendoroid",
+   "number": "2591",
+   "english_name": "Nendoroid 2591 The Idolmaster Shiny Colors Ichikawa Hinana",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 831,
+   "line": "nendoroid",
+   "number": "2603",
+   "english_name": "Nendoroid 2603 Blue Archive Plana",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 809,
+   "line": "nendoroid",
+   "number": "2612",
+   "english_name": "Nendoroid 2612 Makeine: Too Many Losing Heroines! Yanami Anna",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 810,
+   "line": "nendoroid",
+   "number": "2624",
+   "english_name": "Nendoroid 2624 Fullmetal Alchemist Alphonse Elric",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 790,
+   "line": "nendoroid",
+   "number": "2637",
+   "english_name": "Nendoroid 2637 Fairy Tail Erza Scarlet",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 794,
+   "line": "nendoroid",
+   "number": "2651",
+   "english_name": "Nendoroid 2651 Cowboy Bebop Spike Spiegel",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 789,
+   "line": "nendoroid",
+   "number": "2665",
+   "english_name": "Nendoroid 2665 Umamusume Mihono Bourbon",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 2728,
+   "line": "nendoroid",
+   "number": "2678",
+   "english_name": "Nendoroid 2678 League of Legends Jinx Arcane",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 760,
+   "line": "nendoroid",
+   "number": "2687",
+   "english_name": "Nendoroid 2687 Naruto Shippuden Senju Hashirama",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 769,
+   "line": "nendoroid",
+   "number": "2696",
+   "english_name": "Nendoroid 2696 Honkai Star Rail Sunday",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 766,
+   "line": "nendoroid",
+   "number": "2706",
+   "english_name": "Nendoroid 2706 Persona 5 Akechi Goro School Uniform",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 758,
+   "line": "nendoroid",
+   "number": "2717",
+   "english_name": "Nendoroid 2717 Sakamoto Days Sakamoto Taro",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 541,
+   "line": "nendoroid",
+   "number": "2727",
+   "english_name": "Nendoroid 2727 Blue Archive Sorasaki Hina",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 505,
+   "line": "nendoroid",
+   "number": "2741",
+   "english_name": "Nendoroid 2741 Hololive Usada Pekora Casual",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 516,
+   "line": "nendoroid",
+   "number": "2752",
+   "english_name": "Nendoroid 2752 Shikanoko Noko",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 700,
+   "line": "nendoroid",
+   "number": "2764",
+   "english_name": "Nendoroid 2764 Honkai Star Rail Dr. Ratio",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 705,
+   "line": "nendoroid",
+   "number": "2777",
+   "english_name": "Nendoroid 2777 Monthly Girls' Nozaki-kun Mikoshiba Mikoto",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 675,
+   "line": "nendoroid",
+   "number": "2786",
+   "english_name": "Nendoroid 2786 Like a Dragon Majima Goro",
+   "reason": "index_not_found"
+  },
+  {
+   "uid": 504,
+   "line": "nendoroid",
+   "number": "2797",
+   "english_name": "Nendoroid 2797 Evangelion Ikari Shinji Plugsuit",
+   "reason": "index_not_found"
+  }
+ ],
+ "failure_reasons": {
+  "index_not_found": 46,
+  "fetch_fail": 1
+ },
+ "flag_counts": {
+  "release_month_conflict": 107,
+  "page_release_is_rerelease": 13,
+  "has_rerelease": 13,
+  "height_conflict": 6,
+  "manufacturer_conflict": 11
+ },
+ "photos_ge_3": 113,
+ "requests": 2,
+ "cache_hits": 113,
+ "published": 0
+}

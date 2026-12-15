@@ -1,0 +1,746 @@
+{
+ "generated_at": "2026-12-16",
+ "total": 62,
+ "new_in_this_run": 33,
+ "by_adapter": {
+  "goodsmile": 13,
+  "apex": 9,
+  "alter": 7,
+  "medicos": 15,
+  "furyu": 18
+ },
+ "by_adapter_new": {
+  "goodsmile": 8,
+  "apex": 4,
+  "alter": 2,
+  "medicos": 9,
+  "furyu": 10
+ },
+ "status": {
+  "pending_review": 62
+ },
+ "dedupe": {
+  "new": 62
+ },
+ "readiness": {
+  "부족": 40,
+  "검수 가능": 22
+ },
+ "candidates": [
+  {
+   "candidate_id": "b820d6e6cf1fcc85",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 3225 Ibuki Mioda",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 5,
+   "source_url": "https://www.goodsmile.com/en/product/1143907/Nendoroid+Ibuki+Mioda"
+  },
+  {
+   "candidate_id": "a6c6b638be4c1196",
+   "adapter": "goodsmile",
+   "name": "POP UP PARADE SP Big Daddy and Little Sister",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.goodsmile.com/en/product/1142498/POP+UP+PARADE+SP+Big+Daddy+and+Little+Sister"
+  },
+  {
+   "candidate_id": "4c7cb29b31ebb974",
+   "adapter": "goodsmile",
+   "name": "figma Racing Miku 2026 ver.",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.goodsmile.com/en/product/1148021/figma+Racing+Miku+2026+ver."
+  },
+  {
+   "candidate_id": "32582da8a552c136",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 2957 Otoya Ittoki",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 5,
+   "source_url": "https://www.goodsmile.com/en/product/1138355/Nendoroid+Otoya+Ittoki"
+  },
+  {
+   "candidate_id": "61a517361cd34b2e",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 2958 Masato Hijirikawa",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 5,
+   "source_url": "https://www.goodsmile.com/en/product/1138614/Nendoroid+Masato+Hijirikawa"
+  },
+  {
+   "candidate_id": "2b55852e5e7b4ca2",
+   "adapter": "apex",
+   "name": "Springy Mydei Chibi Figure",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mx8v8ymo"
+  },
+  {
+   "candidate_id": "007089bff4fa2668",
+   "adapter": "apex",
+   "name": "Palico \"Kit T.\" ＆ Palamute \"Pup R.\" Mini Trading Figures",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mx4fw8b8"
+  },
+  {
+   "candidate_id": "0530545d1e66b478",
+   "adapter": "apex",
+   "name": "SYMPHORIA",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mx4fqqye"
+  },
+  {
+   "candidate_id": "209229385070b892",
+   "adapter": "apex",
+   "name": "Springy Anaxagoras Chibi Figure",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mwinck1o"
+  },
+  {
+   "candidate_id": "796f8cfc802f2f90",
+   "adapter": "apex",
+   "name": "Chapayev「Melody of the White Cavalier」Ver.",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mwinad7o"
+  },
+  {
+   "candidate_id": "06710237665a998e",
+   "adapter": "alter",
+   "name": "Phainon",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://alter-web.jp/products/667/"
+  },
+  {
+   "candidate_id": "2cd7e39b47f70a80",
+   "adapter": "alter",
+   "name": "RN Pola & RN Zara",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://alter-web.jp/products/665/"
+  },
+  {
+   "candidate_id": "6f40bfa8cf2ca52a",
+   "adapter": "alter",
+   "name": "Kasugano Sora",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://alter-web.jp/products/664/"
+  },
+  {
+   "candidate_id": "13dd8da043444928",
+   "adapter": "alter",
+   "name": "Orfevre",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://alter-web.jp/products/663/"
+  },
+  {
+   "candidate_id": "58f78a279a7490e4",
+   "adapter": "alter",
+   "name": "Gentildonna",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://alter-web.jp/products/660/"
+  },
+  {
+   "candidate_id": "44e2bb4a4dbe9345",
+   "adapter": "medicos",
+   "name": "Re▼Dress 緒山まひろ 1/4 ワンピースVer.～大人な下着に挑戦！～",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e7%b7%92%e5%b1%b1%e3%81%be%e3%81%b2%e3%82%8d-1-4-%e3%83%af%e3%83%b3%e3%83%94%e3%83%bc%e3%82%b9ver-%ef%bd%9e%e5%a4%a7%e4%ba%ba%e3%81%aa%e4%b8%8b%e7%9d%80%e3%81%ab%e6%8c%91%e6%88%a6/"
+  },
+  {
+   "candidate_id": "27327e1da226ab8f",
+   "adapter": "medicos",
+   "name": "ねんどろいど ディエゴ・ブランドー DX",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e3%81%ad%e3%82%93%e3%81%a9%e3%82%8d%e3%81%84%e3%81%a9-%e3%83%87%e3%82%a3%e3%82%a8%e3%82%b4%e3%83%bb%e3%83%96%e3%83%a9%e3%83%b3%e3%83%89%e3%83%bc-dx/"
+  },
+  {
+   "candidate_id": "3a9174ad5ca92cc9",
+   "adapter": "medicos",
+   "name": "Re▼Dress クロエ・フォン・アインツベルン 1/4 スイートデビルVer.",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e3%82%af%e3%83%ad%e3%82%a8%e3%83%bb%e3%83%95%e3%82%a9%e3%83%b3%e3%83%bb%e3%82%a2%e3%82%a4%e3%83%b3%e3%83%84%e3%83%99%e3%83%ab%e3%83%b3-1-4-%e3%82%b9%e3%82%a4%e3%83%bc%e3%83%88/"
+  },
+  {
+   "candidate_id": "64c08c18e2d1747b",
+   "adapter": "medicos",
+   "name": "『バニーガーデン』「花奈 1/4 逆バニーVer.」",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e3%80%8e%e3%83%90%e3%83%8b%e3%83%bc%e3%82%ac%e3%83%bc%e3%83%87%e3%83%b3%e3%80%8f%e3%80%8c%e8%8a%b1%e5%a5%88-1-4-%e9%80%86%e3%83%90%e3%83%8b%e3%83%bcver-%e3%80%8d/"
+  },
+  {
+   "candidate_id": "360a87a53d8c0010",
+   "adapter": "medicos",
+   "name": "超像可動『ジョジョの奇妙な冒険 第7部 スティール・ボール・ラン』「ジョニィ・ジョースター・サード」【WF&MEDICOS流通限定特典付き】",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e8%b6%85%e5%83%8f%e5%8f%af%e5%8b%95%e3%80%8e%e3%82%b8%e3%83%a7%e3%82%b8%e3%83%a7%e3%81%ae%e5%a5%87%e5%a6%99%e3%81%aa%e5%86%92%e9%99%ba-%e7%ac%ac7%e9%83%a8-%e3%82%b9%e3%83%86%e3%82%a3%e3%83%bc-3/"
+  },
+  {
+   "candidate_id": "b70284ba0d50f53c",
+   "adapter": "medicos",
+   "name": "超像可動『ジョジョの奇妙な冒険 第4部』「キラークイーン Ver.CLEAR & GOLD」",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 5,
+   "source_url": "https://www.medicos-e.net/gallery/%e8%b6%85%e5%83%8f%e5%8f%af%e5%8b%95%e3%80%8e%e3%82%b8%e3%83%a7%e3%82%b8%e3%83%a7%e3%81%ae%e5%a5%87%e5%a6%99%e3%81%aa%e5%86%92%e9%99%ba-%e7%ac%ac4%e9%83%a8%e3%80%8f%e3%80%8c%e3%82%ad%e3%83%a9%e3%83%bc/"
+  },
+  {
+   "candidate_id": "fc57134e31fd50d3",
+   "adapter": "furyu",
+   "name": "久世しずか&雲母坂まりな 1/7スケールフィギュア",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://furyu-hm.com/products/fnx-js9sg8wl"
+  },
+  {
+   "candidate_id": "6bc90185748b9fbf",
+   "adapter": "furyu",
+   "name": "しぐれうい “Wishing Umbrella” 1/7スケールフィギュア",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음",
+    "발매월 없음",
+    "사진 1장"
+   ],
+   "images": 1,
+   "source_url": "https://furyu-hm.com/products/fnx-otf2ucmj"
+  },
+  {
+   "candidate_id": "c73bbd5e97bad879",
+   "adapter": "furyu",
+   "name": "ムチュートフィギュアーキャンチョメー",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://furyuprize.com/item/22644"
+  },
+  {
+   "candidate_id": "9179f26a30de24f6",
+   "adapter": "furyu",
+   "name": "4.5ちゃん 巡音ルカ 海の魔女ver.",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://furyu-hm.com/products/tnl-ln4thkge"
+  },
+  {
+   "candidate_id": "a4c0d816914de6e5",
+   "adapter": "furyu",
+   "name": "フリーレン フォトフレームフィギュア",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음",
+    "발매월 없음",
+    "사진 1장"
+   ],
+   "images": 1,
+   "source_url": "https://furyu-hm.com/products/fnx-cyv366r3"
+  },
+  {
+   "candidate_id": "f1470c71d6decb6f",
+   "adapter": "furyu",
+   "name": "ぬーどるストッパーフィギュア ーウッディー",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 4,
+   "source_url": "https://furyuprize.com/item/24033"
+  },
+  {
+   "candidate_id": "2847ab2276f2fb57",
+   "adapter": "furyu",
+   "name": "nazoQ ぬーどるストッパーフィギュア 桜ミク 【コンプリートBOX】",
+   "is_new": false,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://furyu-hm.com/products/nzq-8xc2jtm7"
+  },
+  {
+   "candidate_id": "2a251eb29a3ab1b7",
+   "adapter": "furyu",
+   "name": "D：キラーワイフ - シークレットポリス 1/7スケールフィギュア",
+   "is_new": false,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음",
+    "발매월 없음",
+    "사진 1장"
+   ],
+   "images": 1,
+   "source_url": "https://furyu-hm.com/products/fnx-ijix7fvh"
+  },
+  {
+   "candidate_id": "0c5b94cbf4246da9",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 3227 Abby",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.goodsmile.com/en/product/1144775/Nendoroid+Abby"
+  },
+  {
+   "candidate_id": "d5b91dfb1dc54d46",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 3224 Femme Soule",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.goodsmile.com/en/product/1145338/Nendoroid+Femme+Soule"
+  },
+  {
+   "candidate_id": "3862fa73ec44df84",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 3209 Maomao: Banquet of the Western Capital Ver. [Basic]",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 4,
+   "source_url": "https://www.goodsmile.com/en/product/1145340/Nendoroid+Maomao+Banquet+of+the+Western+Capital+Ver.+Basic+"
+  },
+  {
+   "candidate_id": "49d3f4964be764c4",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 3210 Jinshi: Banquet of the Western Capital Ver. [Basic]",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 4,
+   "source_url": "https://www.goodsmile.com/en/product/1145341/Nendoroid+Jinshi+Banquet+of+the+Western+Capital+Ver.+Basic+"
+  },
+  {
+   "candidate_id": "11a902dd0a4a15b9",
+   "adapter": "goodsmile",
+   "name": "Nendoroid Cosmic Princess Kaguya! Complete Set",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.goodsmile.com/en/product/1146616/Nendoroid+Cosmic+Princess+Kaguya+Complete+Set"
+  },
+  {
+   "candidate_id": "f6c46109703b11e1",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 3048 Hatsune Miku: Magical Mirai 2025 Ver.",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.goodsmile.com/en/product/1138612/Nendoroid+Hatsune+Miku+Magical+Mirai+2025+Ver."
+  },
+  {
+   "candidate_id": "24ebca7a411a57a0",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 673 Hatsune Miku: Magical Mirai 2016 Ver.",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음",
+    "사진 2장"
+   ],
+   "images": 2,
+   "source_url": "https://www.goodsmile.com/en/product/3668/Nendoroid+Hatsune+Miku+Magical+Mirai+2016+Ver."
+  },
+  {
+   "candidate_id": "81ba61842e281b2f",
+   "adapter": "goodsmile",
+   "name": "Nendoroid 930 Hatsune Miku Magical Mirai 2017 Ver.",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "발매월 없음",
+    "사진 1장"
+   ],
+   "images": 1,
+   "source_url": "https://www.goodsmile.com/en/product/5200/Nendoroid+Hatsune+Miku+Magical+Mirai+2017+Ver."
+  },
+  {
+   "candidate_id": "6a637e0debdad28d",
+   "adapter": "apex",
+   "name": "Mizuki",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mwinbbj7"
+  },
+  {
+   "candidate_id": "3c35c1b46b1b711d",
+   "adapter": "apex",
+   "name": "Springy Hyacinthia Chibi Figure",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mwi234h9"
+  },
+  {
+   "candidate_id": "da77be731849c409",
+   "adapter": "apex",
+   "name": "Ukinami Yuzuha",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mwi20uga"
+  },
+  {
+   "candidate_id": "663cfe92ac8c6c16",
+   "adapter": "apex",
+   "name": "Cuties Series: Perlica",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://apex-toys.com/product/apex-toys/apextoys-mwi1z7at"
+  },
+  {
+   "candidate_id": "4a66c99f66a001d6",
+   "adapter": "alter",
+   "name": "Schwarz",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://alter-web.jp/products/597/"
+  },
+  {
+   "candidate_id": "a1c9d1034915fa05",
+   "adapter": "alter",
+   "name": "W",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://alter-web.jp/products/596/"
+  },
+  {
+   "candidate_id": "7f1c24630b4d36ab",
+   "adapter": "medicos",
+   "name": "超像可動『ジョジョの奇妙な冒険 第1部』「ジョナサン・ジョースター・サード」【WF限定特典付き】",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e8%b6%85%e5%83%8f%e5%8f%af%e5%8b%95%e3%80%8e%e3%82%b8%e3%83%a7%e3%82%b8%e3%83%a7%e3%81%ae%e5%a5%87%e5%a6%99%e3%81%aa%e5%86%92%e9%99%ba-%e7%ac%ac1%e9%83%a8%e3%80%8f%e3%80%8c%e3%82%b8%e3%83%a7%e3%83%8a/"
+  },
+  {
+   "candidate_id": "39c0e86d785d9d91",
+   "adapter": "medicos",
+   "name": "ねんどろいど ジョニィ・ジョースター DX",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e3%81%ad%e3%82%93%e3%81%a9%e3%82%8d%e3%81%84%e3%81%a9-%e3%82%b8%e3%83%a7%e3%83%8b%e3%82%a3%e3%83%bb%e3%82%b8%e3%83%a7%e3%83%bc%e3%82%b9%e3%82%bf%e3%83%bc-dx/"
+  },
+  {
+   "candidate_id": "aba7d3ef5b71d58d",
+   "adapter": "medicos",
+   "name": "Re▼Dress 時崎狂三 1/4 YシャツVer.",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e6%99%82%e5%b4%8e%e7%8b%82%e4%b8%89-1-4-y%e3%82%b7%e3%83%a3%e3%83%84ver/"
+  },
+  {
+   "candidate_id": "63884e9e42592c78",
+   "adapter": "medicos",
+   "name": "ぴえん猫ソフビフィギュア",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e3%81%b4%e3%81%88%e3%82%93%e7%8c%ab%e3%82%bd%e3%83%95%e3%83%93%e3%83%95%e3%82%a3%e3%82%ae%e3%83%a5%e3%82%a2/"
+  },
+  {
+   "candidate_id": "e4c89a4836116e24",
+   "adapter": "medicos",
+   "name": "G-14 イヨ ローシャンテメイド 夏ver.",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/g-14-%e3%82%a4%e3%83%a8-%e3%83%ad%e3%83%bc%e3%82%b7%e3%83%a3%e3%83%b3%e3%83%86%e3%83%a1%e3%82%a4%e3%83%89-%e5%a4%8fver/"
+  },
+  {
+   "candidate_id": "081d7e9fb1848b8a",
+   "adapter": "medicos",
+   "name": "Re▼Dress 陸奥こまろ 1/4 体操着Ver.",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e9%99%b8%e5%a5%a5%e3%81%93%e3%81%be%e3%82%8d-1-4-%e4%bd%93%e6%93%8d%e7%9d%80ver/"
+  },
+  {
+   "candidate_id": "2a4a34523cb93ebb",
+   "adapter": "medicos",
+   "name": "超像可動 アニメ『ジョジョの奇妙な冒険 スターダストクルセイダース』「空条承太郎 Ver.2」",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/chozokado_jotaro_ver2/"
+  },
+  {
+   "candidate_id": "0e76d90f8c534852",
+   "adapter": "medicos",
+   "name": "アニメ『銀河特急 ミルキー☆サブウェイ』チハル＆マキナ",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e3%82%a2%e3%83%8b%e3%83%a1%e3%80%8e%e9%8a%80%e6%b2%b3%e7%89%b9%e6%80%a5-%e3%83%9f%e3%83%ab%e3%82%ad%e3%83%bc%e2%98%86%e3%82%b5%e3%83%96%e3%82%a6%e3%82%a7%e3%82%a4%e3%80%8f%e3%83%81%e3%83%8f%e3%83%ab/"
+  },
+  {
+   "candidate_id": "260c5650d3298575",
+   "adapter": "medicos",
+   "name": "超像Artコレクション アニメ『スティール・ボール・ラン ジョジョの奇妙な冒険』「ジョニィ・ジョースター&スローダンサー」【特典付き】",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 6,
+   "source_url": "https://www.medicos-e.net/gallery/%e8%b6%85%e5%83%8fart%e3%82%b3%e3%83%ac%e3%82%af%e3%82%b7%e3%83%a7%e3%83%b3-%e3%82%a2%e3%83%8b%e3%83%a1%e3%80%8e%e3%82%b9%e3%83%86%e3%82%a3%e3%83%bc%e3%83%ab%e3%83%bb%e3%83%9c%e3%83%bc%e3%83%ab/"
+  },
+  {
+   "candidate_id": "1b1e096b8151075c",
+   "adapter": "furyu",
+   "name": "ぬーどるストッパーフィギュア ーバズ・ライトイヤーー",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 3,
+   "source_url": "https://furyuprize.com/item/24034"
+  },
+  {
+   "candidate_id": "6a8a86a01aa53f84",
+   "adapter": "furyu",
+   "name": "nazoQ ぬーどるストッパーフィギュア 桜ミク 【ピース】",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://furyu-hm.com/products/nzq-8patrlk3"
+  },
+  {
+   "candidate_id": "24ce2ff228634c25",
+   "adapter": "furyu",
+   "name": "ウンファ：タクティカル・アップ 1/7スケールフィギュア",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음",
+    "발매월 없음",
+    "사진 1장"
+   ],
+   "images": 1,
+   "source_url": "https://furyu-hm.com/products/fnx-y6lveiog"
+  },
+  {
+   "candidate_id": "42594b0e00e8d534",
+   "adapter": "furyu",
+   "name": "ぬーどるストッパーフィギュアークロロ=ルシルフルーVol.2",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 5,
+   "source_url": "https://furyuprize.com/item/22622"
+  },
+  {
+   "candidate_id": "e8fa26056a07ac5c",
+   "adapter": "furyu",
+   "name": "涼宮ハルヒ 1/7スケールフィギュア",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://furyu-hm.com/products/fnx-y6dbte5m"
+  },
+  {
+   "candidate_id": "77b004da73749190",
+   "adapter": "furyu",
+   "name": "エクス・アルビオ  1/7スケールフィギュア",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음",
+    "발매월 없음",
+    "사진 1장"
+   ],
+   "images": 1,
+   "source_url": "https://furyu-hm.com/products/fnx-xx6e5hvu"
+  },
+  {
+   "candidate_id": "87d30737a8a65e67",
+   "adapter": "furyu",
+   "name": "ぬーどるストッパーフィギュアーパクノダー",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 5,
+   "source_url": "https://furyuprize.com/item/22623"
+  },
+  {
+   "candidate_id": "2da1f9c1b0258ca1",
+   "adapter": "furyu",
+   "name": "イレイナ ブルームver. 1/7スケールフィギュア",
+   "is_new": true,
+   "readiness": "검수 가능",
+   "missing": [],
+   "images": 6,
+   "source_url": "https://furyu-hm.com/products/fnx-ft5l8m7o"
+  },
+  {
+   "candidate_id": "786611d15ae5b360",
+   "adapter": "furyu",
+   "name": "加賀美ハヤト 1/7スケールフィギュア",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음",
+    "발매월 없음",
+    "사진 1장"
+   ],
+   "images": 1,
+   "source_url": "https://furyu-hm.com/products/fnx-gvbar3ab"
+  },
+  {
+   "candidate_id": "2644478d2413f325",
+   "adapter": "furyu",
+   "name": "ムチュートフィギュアーミクッピーラムネー",
+   "is_new": true,
+   "readiness": "부족",
+   "missing": [
+    "가격 없음"
+   ],
+   "images": 5,
+   "source_url": "https://furyuprize.com/item/22735"
+  }
+ ],
+ "note": "전부 pending_review, 자동 게시 0건. 검수 가능 기준은 가격·발매월·사진 3장 이상·중복판정이며 한국어 제품명 변환은 승인 전 별도 검수 필요."
+}
