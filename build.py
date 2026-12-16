@@ -639,13 +639,19 @@ def official_store_html(it, cfg):
     return f'<div class="shops official-shops">{"".join(links)}</div>'
 
 def seo_head(cfg, title, description, canonical, og_type="website", og_image="", og_image_alt=""):
-    """공통 메타·OG·트위터 카드. OG 이미지 규칙은 docs/seo_promo.md."""
+    """공통 메타·OG·트위터 카드. OG 이미지 규칙은 docs/seo_promo.md.
+    네이버 서치어드바이저 소유확인 태그는 config/site_config.json의
+    naver_site_verification 값으로 전 페이지 head에 넣는다."""
+    naver = clean(cfg.get("naver_site_verification"))
+    naver_tag = (f'<meta name="naver-site-verification" content="{esc(naver)}">\n'
+                 if re.match(r"^[a-f0-9]+$", naver) else "")
     img = (f'<meta property="og:image" content="{esc(og_image)}">\n'
            f'<meta property="og:image:alt" content="{esc(og_image_alt or title)}">\n'
            f'<meta name="twitter:card" content="summary_large_image">\n'
            f'<meta name="twitter:image" content="{esc(og_image)}">\n') if og_image else \
           '<meta name="twitter:card" content="summary">\n'
-    return (f'<meta name="description" content="{esc(description)}">\n'
+    return (f'{naver_tag}'
+            f'<meta name="description" content="{esc(description)}">\n'
             f'<link rel="canonical" href="{esc(canonical)}">\n'
             f'<meta property="og:site_name" content="샐러맨더 — 피규어 아카이브">\n'
             f'<meta property="og:locale" content="ko_KR">\n'
