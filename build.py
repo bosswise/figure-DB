@@ -760,7 +760,7 @@ def site_footer(cfg, total, prefix=""):
 <span>사진은 각 제조사 공식 제품 사진이며 출처는 상세 페이지에 표기합니다.<br>
 이미지와 정보의 권리는 각 제조사와 원작 권리자에게 있습니다.<br>
 삭제·수정 요청은 {form_link}로 등록 번호와 함께 보내 주세요.<br>
-<a href="{prefix}app.html">앱 설치</a> · <a href="{prefix}premium.html">프리미엄 베타</a> · <a href="{prefix}guide/genuine.html">정품 확인 가이드</a> · <a href="{prefix}terms.html">이용약관</a> · <a href="{prefix}privacy.html">개인정보처리방침</a> · <a href="{prefix}mypage.html">마이페이지</a></span>
+<a href="{prefix}app.html">앱 설치</a> · <a href="{prefix}premium.html">프리미엄 베타</a> · <a href="{prefix}guide/genuine.html">정품 확인 가이드</a> · <a href="{prefix}terms.html">이용약관</a> · <a href="{prefix}privacy.html">개인정보처리방침</a> · <a href="{prefix}delete-account.html">계정 삭제 요청</a> · <a href="{prefix}mypage.html">마이페이지</a></span>
 </div></footer>"""
 
 # --- 광고 자리 (docs/community_ads_plan.md 5절, docs/seo_promo.md) ---
@@ -1193,6 +1193,39 @@ def report_page(cfg, total):
         description="피규어 정보 오류, 사진 문제, 신규 피규어를 샐러맨더 피규어 아카이브에 제보하는 페이지",
         extra_scripts='<script src="assets/feedback.js"></script>')
 
+def delete_account_page(cfg, total):
+    """Google Play 데이터 보안용 계정 삭제 요청 페이지.
+
+    앱을 삭제했거나 로그인할 수 없는 사용자도 웹에서 요청할 수 있어야 하므로
+    로그인 없이 가입 이메일로 접수한다. 요청은 feedback 테이블의
+    account_delete 유형으로 저장되고, 실제 삭제는 본인 확인 뒤 운영자가 한다.
+    """
+    body = """<article class="delete-account">
+<span class="eyebrow">Account Deletion</span>
+<h1>샐러맨더 계정 삭제 요청</h1>
+<p>샐러맨더 — 피규어 아카이브 앱과 웹사이트에서 만든 계정을 삭제하려면 아래 양식으로 요청해 주세요. 앱을 이미 삭제했거나 로그인할 수 없어도 가입 이메일만으로 요청할 수 있습니다.</p>
+<h2>요청 방법</h2>
+<ol>
+<li>가입할 때 사용한 이메일을 입력합니다.</li>
+<li>삭제 후 복구할 수 없다는 확인란에 체크합니다.</li>
+<li><strong>계정 삭제 요청하기</strong>를 누릅니다.</li>
+<li>운영자가 본인 확인을 마친 뒤 계정을 삭제하고, 입력한 이메일로 처리 결과를 안내합니다.</li>
+</ol>
+<h2>삭제되는 데이터</h2>
+<ul>
+<li>계정 이메일, 닉네임과 프로필 정보</li>
+<li>보유·위시리스트 기록과 알림 신청 정보</li>
+<li>평점, 댓글, 게시글 등 계정에 연결된 사용자 콘텐츠</li>
+</ul>
+<p>법령상 보존 의무가 있는 정보가 있는 경우 해당 기간 동안만 분리 보관한 뒤 파기합니다. 삭제가 완료되면 계정과 기록은 복구할 수 없습니다.</p>
+<h2>삭제 요청 양식</h2>
+<div id="deleteAccountRoot"><p class="cm-loading">삭제 요청 양식을 불러오는 중…</p></div>
+<p class="fb-note">비밀번호는 입력하지 마세요. 본인 확인이 필요하면 가입 이메일로 확인 절차를 안내합니다.</p>
+</article>"""
+    return simple_page(cfg, total, "계정 삭제 요청", body, path="delete-account.html",
+        description="샐러맨더 피규어 아카이브 앱과 웹사이트 계정 및 연결된 데이터의 삭제를 요청하는 페이지",
+        extra_scripts='<script src="assets/delete-account.js"></script>')
+
 # --- 갈래 페이지 (browse/) ---
 # 제조사·시리즈·카테고리·연도·종류별 목록 페이지를 만들어 내부 링크와
 # 검색 유입, 광고 자리를 늘린다. 작은 갈래는 만들지 않는다(얇은 페이지 방지).
@@ -1446,7 +1479,7 @@ def privacy_page(cfg, total):
 <h2>5. 처리 위탁과 국외 이전</h2>
 <p>회원 인증과 데이터 저장은 Supabase(Supabase Inc.)의 클라우드 서비스를 이용합니다. 이에 따라 이메일, 닉네임, 컬렉션 기록이 Supabase 서버가 위치한 국외(미국 등)로 이전·저장될 수 있습니다. 사이트 호스팅은 GitHub Pages를 이용합니다.</p>
 <h2>6. 회원의 권리</h2>
-<p>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있고, 탈퇴를 통해 삭제를 요청할 수 있습니다. 알림 수신 동의는 언제든지 철회할 수 있습니다. 요청은 {CONTACT_BLANK} 으로 보내 주세요.</p>
+<p>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있고, 탈퇴를 통해 삭제를 요청할 수 있습니다. 계정 삭제는 앱을 삭제한 뒤에도 <a href="delete-account.html">계정 삭제 요청 페이지</a>에서 가입 이메일로 요청할 수 있습니다. 알림 수신 동의는 언제든지 철회할 수 있습니다. 그 밖의 요청은 {CONTACT_BLANK} 으로 보내 주세요.</p>
 <h2>7. 쿠키와 로컬 저장소</h2>
 <p>로그인 상태 유지와 화면 테마(다크 모드) 설정을 위해 브라우저 저장소를 사용합니다. 광고가 게재되는 경우 광고 사업자가 쿠키를 사용할 수 있으며, 이는 브라우저 설정에서 차단할 수 있습니다.</p>
 <h2>8. 개인정보 보호책임자</h2>
@@ -1620,7 +1653,7 @@ def main():
     (out / "items").mkdir(parents=True)
     (out / "data").mkdir(parents=True)
     (out / "assets").mkdir(parents=True)
-    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "price-chart.js", "pwa.js"]:
+    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "delete-account.js", "price-chart.js", "pwa.js"]:
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     if SUPABASE:
         (out / "assets" / "member-config.js").write_text(
@@ -1641,6 +1674,7 @@ def main():
     (out / "privacy.html").write_text(privacy_page(cfg, len(items)), encoding="utf-8")
     (out / "terms.html").write_text(terms_page(cfg, len(items)), encoding="utf-8")
     (out / "report.html").write_text(report_page(cfg, len(items)), encoding="utf-8")
+    (out / "delete-account.html").write_text(delete_account_page(cfg, len(items)), encoding="utf-8")
     (out / "premium.html").write_text(premium_page(cfg, len(items)), encoding="utf-8")
     (out / "app.html").write_text(app_page(cfg, len(items)), encoding="utf-8")
     (out / "guide").mkdir(parents=True, exist_ok=True)
@@ -1722,7 +1756,7 @@ def main():
 
     base = cfg["canonical_base"].rstrip("/")
     urls = ([f"{base}/", f"{base}/new.html", f"{base}/board.html", f"{base}/report.html",
-             f"{base}/premium.html", f"{base}/app.html"]
+             f"{base}/delete-account.html", f"{base}/premium.html", f"{base}/app.html"]
             + [f"{base}/guide/{slug}.html" for slug, _t, _d, _b in GUIDE_PAGES]
             + [f"{base}/{p}" for p in browse_paths]
             + [f"{base}/figures/{it['uid']}.html" for it in items if not it.get("adult")])

@@ -19,7 +19,7 @@
 
 create table if not exists public.feedback (
   id          uuid primary key default gen_random_uuid(),
-  type        text not null check (type in ('info_error', 'photo_error', 'new_figure', 'other')),
+  type        text not null check (type in ('info_error', 'photo_error', 'new_figure', 'other', 'account_delete')),
   figure_uid  integer check (figure_uid is null or figure_uid > 0),
   figure_name text check (figure_name is null or char_length(figure_name) <= 200),
   content     text not null check (char_length(content) between 10 and 2000),

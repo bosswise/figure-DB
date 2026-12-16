@@ -42,8 +42,8 @@ check("이미지 없는 39개 페이지 존재",
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
 adult_items = [it for it in items if it.get("adult")]
-check("sitemap URL = 홈+신제품+게시판+제보+프리미엄+앱설치+가이드2+갈래+상세(성인 제외)",
-      sitemap.count("<url>") == 8 + len(browse_pages) + 2772 - len(adult_items),
+check("sitemap URL = 홈+신제품+게시판+제보+계정삭제+프리미엄+앱설치+가이드2+갈래+상세(성인 제외)",
+      sitemap.count("<url>") == 9 + len(browse_pages) + 2772 - len(adult_items),
       f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
 check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
@@ -54,6 +54,22 @@ check("자체 제보 페이지 (구글 설문지 없음)", "feedbackRoot" in rep
       and "docs.google.com/forms" not in report and "docs.google.com/forms" not in shiro)
 check("상세에서 제보 자동 연결", "../report.html?uid=1401" in shiro)
 check("feedback.js 게시본 포함", (DIST / "assets" / "feedback.js").exists())
+delete_account = (DIST / "delete-account.html").read_text(encoding="utf-8")
+delete_account_js = (DIST / "assets" / "delete-account.js").read_text(encoding="utf-8")
+check("계정 삭제 요청 페이지 (플레이스토어 데이터 보안용)",
+      "샐러맨더 계정 삭제 요청" in delete_account
+      and "로그인할 수 없어도 가입 이메일" in delete_account
+      and "삭제되는 데이터" in delete_account
+      and "deleteAccountRoot" in delete_account
+      and "assets/delete-account.js" in delete_account
+      and "/delete-account.html" in sitemap)
+check("계정 삭제 요청 feedback 연결",
+      "account_delete" in delete_account_js
+      and "/rest/v1/feedback" in delete_account_js
+      and "account_delete" in (ROOT / "supabase" / "schema5.sql").read_text(encoding="utf-8"))
+check("개인정보처리방침·푸터 계정 삭제 링크",
+      'href="delete-account.html"' in (DIST / "privacy.html").read_text(encoding="utf-8")
+      and 'href="delete-account.html"' in (DIST / "index.html").read_text(encoding="utf-8"))
 price_hist = [json.loads(l) for l in
               (ROOT / "data" / "price_history.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 check("가격 이력 초기 포인트 전 항목", len({r["uid"] for r in price_hist}) == 2772

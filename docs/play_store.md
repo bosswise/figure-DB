@@ -67,7 +67,8 @@ https://bosswise.github.io/.well-known/assetlinks.json
    - 타겟층: 만 13세 이상 (아동 대상 아님)
    - 데이터 보안: 회원가입 시 이메일·닉네임 수집, 게시글·댓글·제보 등 사용자 콘텐츠,
      보유·위시리스트 기록. 전송 중 암호화 예, 삭제 요청 가능으로 답함
-   - 계정 삭제: 제보하기/이메일 요청 경로를 개인정보처리방침에 명시해 둘 것
+   - 계정 삭제 URL: https://bosswise.github.io/figure-DB/delete-account.html
+     (로그인 없이 가입 이메일로 요청 가능, feedback의 account_delete 유형으로 접수)
 5. .aab 업로드 (내부 테스트 → 비공개 테스트 → 프로덕션 순 권장)
 6. 앱 서명 키 지문을 Muse에게 전달 → assetlinks.json을 루트 저장소에 업로드
    (지문은 비밀이 아니므로 채팅으로 보내도 됨. 키스토어 비밀번호는 금지)
