@@ -38,6 +38,9 @@ class ManualAdapter:
 
 ADAPTERS: list = [ManualAdapter()]  # Phase 2: 공식 제조사 어댑터를 앞에 추가
 
+sys.path.insert(0, str(ROOT))
+from build import adult_reason  # 성인 분류 규칙 공유 (docs/adult_policy.md)
+
 def norm_key(s):
     return re.sub(r"[\s\-_·./()]+", "", str(s or "")).casefold()
 
@@ -123,7 +126,10 @@ def main():
         "proposed_uid": max(it["uid"] for it in items) + 1 + (
             sum(1 for _ in open(args.staging, encoding="utf-8"))
             if Path(args.staging).exists() and not args.dry_run else 0),
-        "extraction_warnings": extracted["warnings"] + args.warning,
+         "extraction_warnings": extracted["warnings"] + args.warning + (
+            [f"성인 항목으로 자동 분류됨: {adult_reason(fields)} "
+             "(docs/adult_policy.md 이중 보호 적용, 검수 시 확인)"]
+            if adult_reason(fields) else []),
         "review": {"reviewed_at": None, "decision": None, "note": None},
         "created_at": now,
     }

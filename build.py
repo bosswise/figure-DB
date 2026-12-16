@@ -115,6 +115,81 @@ def load_photo_order_overrides():
 
 PHOTO_ORDER_OVERRIDES = load_photo_order_overrides()
 
+
+# 성인 피규어 이중 보호 (docs/adult_policy.md):
+# 자기 선언만으로는 청소년보호법상 본인확인 기준에 못 미치므로 완충 장치로
+# (1) 목록·갈래 사진 블러 + "성인" 배지, (2) 상세 자기 선언 게이트,
+# (3) 성인 상세 noindex + sitemap 제외를 함께 적용한다.
+# 분류는 보수적으로 한다. 수동 판정은 data/adult_overrides.json에
+# {"overrides": {"<uid>": {"adult": true/false, "reason": "..."}}} 로 남긴다.
+ADULT_STRONG = ["캐스트오프", "캐스트 오프", "cast-off", "cast off", "castoff",
+                "r-18", "r18", "18금", "18+", "성인용", "성인 전용", "누드",
+                "란제리", "속옷", "lingerie", "nude", "adult only"]
+# 노출 의상 키워드는 스케일급에서만 성인으로 본다(넨도로이드 바니걸 등 제외).
+ADULT_COSTUME = ["바니", "bunny", "래빗", "rabbit", "수영복", "비키니",
+                 "swimsuit", "bikini"]
+ADULT_MAKERS = {"spiritale"}          # 성인 라인으로 알려진 제조사/브랜드
+ADULT_LINES = ["b-style"]             # FREEing 바니 라인
+ADULT_FALSE_POSITIVE = ["성인식", "바니타스", "캐슬바니아"]
+
+def load_adult_overrides():
+    p = ROOT / "data" / "adult_overrides.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    ov = data.get("overrides", data) if isinstance(data, dict) else {}
+    return {int(k): v for k, v in ov.items()}
+
+ADULT_OVERRIDES = load_adult_overrides()
+
+def adult_reason(fields):
+    """fields: character/series/memo/english_name/manufacturer/position 등.
+    성인으로 분류하면 사유 문자열, 아니면 빈 문자열."""
+    text = " ".join(clean(fields.get(k)) for k in
+                    ("character", "series", "memo", "english_name")).casefold()
+    for fp in ADULT_FALSE_POSITIVE:
+        text = text.replace(fp, "")
+    for kw in ADULT_STRONG:
+        if kw in text:
+            return f"성인 키워드 '{kw}'"
+    maker = clean(fields.get("manufacturer")).casefold()
+    if maker in ADULT_MAKERS:
+        return f"성인 라인 제조사 '{fields.get('manufacturer')}'"
+    for line in ADULT_LINES:
+        if line in text:
+            return f"성인 라인 '{line}'"
+    if clean(fields.get("position")) in ("Scale", "Hyper Body"):
+        for kw in ADULT_COSTUME:
+            if kw in text:
+                return f"노출 의상 스케일 '{kw}'"
+    return ""
+
+def classify_adult(it):
+    ov = ADULT_OVERRIDES.get(it.get("uid"))
+    if ov is not None:
+        it["adult"] = bool(ov.get("adult"))
+        it["adult_reason"] = ov.get("reason", "수동 판정")
+        return it
+    reason = adult_reason(it)
+    it["adult"] = bool(reason)
+    it["adult_reason"] = reason
+    return it
+
+def adult_badge_html(it):
+    return '<span class="adult-badge">성인</span>' if it.get("adult") else ""
+
+def adult_gate_html(it):
+    if not it.get("adult"):
+        return ""
+    return ('<div class="adult-gate" id="adultGate" role="alertdialog" aria-label="성인 콘텐츠 확인">'
+            '<strong>성인 콘텐츠</strong>'
+            '<p>이 기록은 성인 피규어입니다. 만 19세 이상만 사진을 볼 수 있습니다.</p>'
+            '<button class="btn primary" type="button" id="adultConfirm">성인입니다</button>'
+            '<a class="btn" href="../index.html#collection">목록으로 돌아가기</a></div>')
+
 # 가격 이력: scripts/collect_price_history.py가 매일 쌓는 관측 포인트.
 # 상세 페이지에는 무료 공개 구간(최근 PRICE_FREE_DAYS일)만 심고,
 # 전체 이력은 프리미엄 회원이 Supabase price_history에서 불러온다(schema4.sql).
@@ -211,7 +286,7 @@ def enrichment_section(it):
     if source:
         credit += (f' · <a href="{esc(source)}" target="_blank" rel="noopener">'
                    f'공식 페이지에서 확인</a>')
-    return f"""<section class="enrichment">
+    return f"""<section class="enrichment{" adult-blur" if it.get("adult") else ""}">
 <h3>공식 제원 · Official Specifications</h3>
 <dl class="spec">{spec}</dl>
 {gallery}
@@ -357,6 +432,8 @@ def load_rows(args):
             "_affiliate_link": clean(d["affiliate_link"]),
             "_mania_price_raw": clean(d["mania_price_raw"]),
         })
+    for it in items:
+        classify_adult(it)
     return header, items
 
 def norm_key(s):
@@ -638,7 +715,7 @@ def official_store_html(it, cfg):
                 '<a href="../guide/genuine.html">정품 확인 가이드</a>를 참고하세요.</p>')
     return f'<div class="shops official-shops">{"".join(links)}</div>'
 
-def seo_head(cfg, title, description, canonical, og_type="website", og_image="", og_image_alt=""):
+def seo_head(cfg, title, description, canonical, og_type="website", og_image="", og_image_alt="", noindex=False):
     """공통 메타·OG·트위터 카드. OG 이미지 규칙은 docs/seo_promo.md.
     네이버 서치어드바이저 소유확인 태그는 config/site_config.json의
     naver_site_verification 값으로 전 페이지 head에 넣는다."""
@@ -650,7 +727,8 @@ def seo_head(cfg, title, description, canonical, og_type="website", og_image="",
            f'<meta name="twitter:card" content="summary_large_image">\n'
            f'<meta name="twitter:image" content="{esc(og_image)}">\n') if og_image else \
           '<meta name="twitter:card" content="summary">\n'
-    return (f'{naver_tag}'
+    robots = '<meta name="robots" content="noindex,nofollow">\n' if noindex else ""
+    return (f'{naver_tag}{robots}'
             f'<meta name="description" content="{esc(description)}">\n'
             f'<link rel="canonical" href="{esc(canonical)}">\n'
             f'<meta property="og:site_name" content="샐러맨더 — 피규어 아카이브">\n'
@@ -676,6 +754,8 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     avail = it.get("available_images", it["images"])
     ext = it.get("external_images") or []
     og_img = (f"{base}/images/full/{Path(avail[0]).stem}.webp" if avail else (ext[0] if ext else ""))
+    if it.get("adult"):
+        og_img = ""  # 성인 사진은 공유 미리보기에도 노출하지 않는다
     thumb_base = cfg.get("image_base_thumb_detail", "../images/thumb/")
     pos = POS_LABEL.get(it["position"], it["position"])
     if avail:
@@ -733,13 +813,13 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     same = [x for x in items_by_series.get(it["series"], []) if x["uid"] != it["uid"]]
     same.sort(key=lambda x: abs(x["uid"] - it["uid"]))
     related = "".join(
-        f'<a class="card" href="{x["uid"]}.html"><span class="matte">'
+        f'<a class="card{" adult" if x.get("adult") else ""}" href="{x["uid"]}.html"><span class="matte">'
         f'<span class="pos">{esc(POS_LABEL.get(x["position"], x["position"]))}</span>'
         + (f'<img loading="lazy" src="{esc(thumb_base + Path(x.get("available_images", x["images"])[0]).stem + ".webp")}" alt="{esc(x["character"])}">'
            if x.get("available_images", x["images"]) else
            (f'<img loading="lazy" src="{esc(x["external_images"][0])}" alt="{esc(x["character"])}" referrerpolicy="no-referrer">'
             if x.get("external_images") else '<span class="noimg">이미지 준비 중</span>'))
-        + new_badge_html(x)
+        + new_badge_html(x) + adult_badge_html(x)
         + f'</span><span class="body"><span class="meta-row"><span class="no">No.{x["uid"]}</span>'
           f'<span>{esc(x["series"])}</span></span><h4>{esc(x["character"])}</h4>'
           f'<span class="maker">{esc(x["manufacturer"])} · {esc(CAT_LABEL.get(x["category"], x["category"]))}</span>'
@@ -769,7 +849,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
                   "category": pos or it["category"]}
     if it["manufacturer"]:
         product_ld["brand"] = {"@type": "Brand", "name": it["manufacturer"]}
-    if og_img: product_ld["image"] = og_img
+    if og_img and not it.get("adult"): product_ld["image"] = og_img
     if it["english_name"]: product_ld["alternateName"] = it["english_name"]
     if re.match(r"^\d{4}-\d{2}-\d{2}$", it["release_date"] or ""):
         product_ld["releaseDate"] = it["release_date"]
@@ -778,7 +858,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} {esc(pos)} 가격·발매일 정보 - 샐러맨더</title>
-{seo_head(cfg, title + " - 샐러맨더", description, canonical, "article", og_img, title)}
+{seo_head(cfg, title + " - 샐러맨더", description, canonical, "article", og_img, title, noindex=bool(it.get("adult")))}
 {json_ld(product_ld)}
 {json_ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "홈", "item": base + "/"},
@@ -793,10 +873,10 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 <main class="wrap">
 <section class="detail detail-page">
 <p class="crumb"><a href="../index.html">홈</a> / 소장품 / <a href="../index.html?series={q_series}">{esc(it['series'])}</a> / <b>No.{it['uid']}</b></p>
-<div class="detail-head"><h1>{esc(title)}{new_badge_html(it)}</h1>
+<div class="detail-head"><h1>{esc(title)}{new_badge_html(it)}{adult_badge_html(it)}</h1>
 {f'<span class="en">{esc(it["english_name"])}</span>' if it["english_name"] else ''}</div>
 <div class="detail-grid">
-<figure class="gallery">{gallery}
+<figure class="gallery{" adult-gated" if it.get("adult") else ""}">{gallery}{adult_gate_html(it)}
 {photo_credit_html(it, cfg)}
 </figure>
 <div class="record">
@@ -828,6 +908,11 @@ document.getElementById('mainImg').src=b.dataset.full;
 document.querySelectorAll('.thumbs button').forEach(function(x){{x.classList.toggle('on',x===b)}});
 var c=document.getElementById('figCount');if(c)c.textContent='사진 {len(avail) or len(ext)}장 중 '+b.dataset.idx;}})}});
 if(document.documentElement.dataset.theme==='dark')document.getElementById('darkBtn').textContent='라이트 모드';
+var gate=document.getElementById('adultGate');
+if(gate){{try{{if(sessionStorage.getItem('adultConfirmed')==='1'){{document.querySelector('.gallery').classList.add('adult-open');gate.remove()}}}}catch(e){{}}
+var gb=document.getElementById('adultConfirm');
+if(gb)gb.addEventListener('click',function(){{try{{sessionStorage.setItem('adultConfirmed','1')}}catch(e){{}}
+document.querySelector('.gallery').classList.add('adult-open');gate.remove()}})}}
 try{{var r=JSON.parse(localStorage.getItem('recentUids')||'[]').filter(function(u){{return u!=={it['uid']}}});
 r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(0,20)))}}catch(e){{}}
 </script>
@@ -1051,9 +1136,9 @@ def card_html(it, prefix):
     else:
         img = '<span class="noimg">이미지 준비 중</span>'
     price = f"{it['original_price']:,}원" if it["original_price"] is not None else "미기록"
-    return (f'<a class="card" href="{prefix}figures/{it["uid"]}.html"><span class="matte">'
+    return (f'<a class="card{" adult" if it.get("adult") else ""}" href="{prefix}figures/{it["uid"]}.html"><span class="matte">'
             f'<span class="pos">{esc(POS_LABEL.get(it["position"], it["position"]))}</span>{img}'
-            f'{new_badge_html(it)}</span><span class="body">'
+            f'{new_badge_html(it)}{adult_badge_html(it)}</span><span class="body">'
             f'<span class="meta-row"><span class="no">No.{it["uid"]}</span><span>{esc(it["series"])}</span></span>'
             f'<h4>{esc(it["character"])}</h4>'
             f'<span class="maker">{esc(it["manufacturer"])} · {esc(CAT_LABEL.get(it["category"], it["category"]))}</span>'
@@ -1310,15 +1395,20 @@ def new_page(cfg, total, candidates):
             price = f"{ex['price']:,.0f} {ex.get('price_currency') or ''}".strip()
         release = ex.get("release_month") or f.get("release_date") or "발매월 미정"
         fetched = (src.get("fetched_at") or "")[:10]
+        cand_adult = bool(adult_reason({
+            "character": title, "series": series, "memo": ex.get("memo") or "",
+            "english_name": ex.get("title_en") or ex.get("name_en") or "",
+            "manufacturer": maker, "position": f.get("position") or ex.get("position") or "Scale"}))
         img_html = (f'<span class="matte"><span class="pos">발표 정보</span>'
-                    f'<img loading="lazy" src="{esc(imgs[0]["source_url"])}" alt="{esc(title)}"></span>'
+                    f'<img loading="lazy" src="{esc(imgs[0]["source_url"])}" alt="{esc(title)}">'
+                    f'{"<span class=\"adult-badge\">성인</span>" if cand_adult else ""}</span>'
                     if imgs else '<span class="matte"><span class="noimg">사진 준비 중</span></span>')
         attribution = next((i.get("attribution") for i in imgs if i.get("attribution")), "")
         official = safe_url(src.get("url"))
         link = (f'<a class="shop" href="{esc(official)}" target="_blank" rel="noopener">공식 페이지에서 확인</a>'
                 if official else "")
         cards.append(
-            f'<article class="card new-card">{img_html}<span class="body">'
+            f'<article class="card new-card{" adult" if cand_adult else ""}">{img_html}<span class="body">'
             f'<span class="meta-row"><span class="no">{esc(fetched)}</span><span>{esc(series)}</span></span>'
             f'<h4>{esc(title)}</h4>'
             f'<span class="maker">{esc(maker)} · {esc(POS_LABEL.get(f.get("position"), f.get("position") or ""))}</span>'
@@ -1493,7 +1583,7 @@ def main():
              f"{base}/premium.html"]
             + [f"{base}/guide/{slug}.html" for slug, _t, _d, _b in GUIDE_PAGES]
             + [f"{base}/{p}" for p in browse_paths]
-            + [f"{base}/figures/{it['uid']}.html" for it in items])
+            + [f"{base}/figures/{it['uid']}.html" for it in items if not it.get("adult")])
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"<url><loc>{esc(u)}</loc></url>" for u in urls]
@@ -1522,6 +1612,7 @@ def main():
         "optimized_images_in_dist": copied,
         "photo_credit_sidecar_entries": photo_applied,
         "photo_credit_warnings": photo_warnings,
+        "adult_items": sum(1 for it in items if it.get("adult")),
     }, ensure_ascii=False))
 
 if __name__ == "__main__":

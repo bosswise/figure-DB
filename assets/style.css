@@ -448,3 +448,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .pc-empty,.pc-note{color:var(--muted);font-size:13px;line-height:1.65}
 .pc-premium{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .pc-premium p{color:var(--ink-2);margin:6px 0 0;line-height:1.65}
+
+/* 성인 피규어 이중 보호 (docs/adult_policy.md) */
+.adult-badge{display:inline-block;background:#8c2b1d;color:#fff;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;padding:4px 8px;margin-left:8px;vertical-align:middle}
+.card .matte .adult-badge{position:absolute;top:0;right:0;margin:0}
+.card.adult .matte img{filter:blur(18px) saturate(.7);transform:scale(1.08)}
+.card.adult:hover .matte img{transform:scale(1.1)}
+.gallery{position:relative}
+.gallery.adult-gated .stage img,.gallery.adult-gated .thumbs img{filter:blur(24px) saturate(.7)}
+.gallery.adult-gated.adult-open .stage img,.gallery.adult-gated.adult-open .thumbs img{filter:none}
+.enrichment.adult-blur img{filter:blur(24px) saturate(.7)}
+.adult-gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:color-mix(in srgb,var(--paper) 72%,transparent);padding:24px;z-index:2}
+.adult-gate strong{font-family:var(--font-serif,serif);font-size:20px}
+.adult-gate p{color:var(--ink-2);margin:0}

@@ -41,8 +41,9 @@ check("이미지 없는 39개 페이지 존재",
 
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
-check("sitemap URL = 홈+신제품+게시판+제보+프리미엄+가이드2+갈래+상세 2,772",
-      sitemap.count("<url>") == 7 + len(browse_pages) + 2772,
+adult_items = [it for it in items if it.get("adult")]
+check("sitemap URL = 홈+신제품+게시판+제보+프리미엄+가이드2+갈래+상세(성인 제외)",
+      sitemap.count("<url>") == 7 + len(browse_pages) + 2772 - len(adult_items),
       f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
 check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
@@ -133,6 +134,26 @@ try:
         check("최적화 썸네일 응답", r.status == 200 and len(r.read(1024)) > 0, img)
 finally:
     server.shutdown()
+
+
+
+# 성인 피규어 이중 보호 (docs/adult_policy.md)
+check("성인 항목 분류 존재", len(adult_items) >= 1, f"{len(adult_items)}건")
+check("성인 상세 sitemap 제외",
+      all(f"/figures/{it['uid']}.html" not in sitemap for it in adult_items))
+for it in adult_items[:3]:
+    page = (DIST / "figures" / f"{it['uid']}.html").read_text(encoding="utf-8")
+    check(f"성인 상세 uid {it['uid']} noindex+게이트+배지",
+          'content="noindex,nofollow"' in page and 'id="adultGate"' in page
+          and "성인입니다" in page and "adult-badge" in page
+          and 'property="og:image"' not in page)
+browse_html = "".join(p.read_text(encoding="utf-8") for p in browse_pages)
+check("갈래 카드 성인 블러+배지", 'class="card adult"' in browse_html
+      and "adult-badge" in browse_html)
+check("목록 JS 성인 블러+배지",
+      "adultBadge" in (DIST / "assets" / "app.js").read_text(encoding="utf-8"))
+check("성인 CSS 블러", "blur(18px)" in (DIST / "assets" / "style.css").read_text(encoding="utf-8"))
+check("성인식 오탐 제외", not by_uid[1782].get("adult") and not by_uid[1783].get("adult"))
 
 print("\n결과:", "전부 통과" if not fails else f"실패 {len(fails)}개: {fails}")
 sys.exit(1 if fails else 0)

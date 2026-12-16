@@ -183,8 +183,9 @@ function cardHTML(i){
       ? `<img loading="lazy" src="${esc(ext[0])}" alt="${esc(i.character)}" referrerpolicy="no-referrer">`
       : `<span class="noimg">이미지 준비 중</span>`);
   const newBadge = i.is_new ? `<span class="new-badge">NEW</span>` : "";
-  return `<a class="card" href="figures/${i.uid}.html">
-    <span class="matte"><span class="pos">${esc(posLabel(i.position))}</span>${newBadge}${thumb}</span>
+  const adultBadge = i.adult ? `<span class="adult-badge">성인</span>` : "";
+  return `<a class="card${i.adult ? " adult" : ""}" href="figures/${i.uid}.html">
+    <span class="matte"><span class="pos">${esc(posLabel(i.position))}</span>${newBadge}${adultBadge}${thumb}</span>
     <span class="body">
       <span class="meta-row"><span class="no">No.${i.uid}</span><span>${esc(i.series)}</span></span>
       <h4>${esc(i.character)}</h4>
