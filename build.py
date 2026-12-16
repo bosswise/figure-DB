@@ -120,16 +120,11 @@ PHOTO_ORDER_OVERRIDES = load_photo_order_overrides()
 # 자기 선언만으로는 청소년보호법상 본인확인 기준에 못 미치므로 완충 장치로
 # (1) 목록·갈래 사진 블러 + "성인" 배지, (2) 상세 자기 선언 게이트,
 # (3) 성인 상세 noindex + sitemap 제외를 함께 적용한다.
-# 분류는 보수적으로 한다. 수동 판정은 data/adult_overrides.json에
+# 분류는 확실한 것만 한다(애매한 항목은 포함하지 않는다). 수동 판정은 data/adult_overrides.json에
 # {"overrides": {"<uid>": {"adult": true/false, "reason": "..."}}} 로 남긴다.
 ADULT_STRONG = ["캐스트오프", "캐스트 오프", "cast-off", "cast off", "castoff",
                 "r-18", "r18", "18금", "18+", "성인용", "성인 전용", "누드",
                 "란제리", "속옷", "lingerie", "nude", "adult only"]
-# 노출 의상 키워드는 스케일급에서만 성인으로 본다(넨도로이드 바니걸 등 제외).
-ADULT_COSTUME = ["바니", "bunny", "래빗", "rabbit", "수영복", "비키니",
-                 "swimsuit", "bikini"]
-ADULT_MAKERS = {"spiritale"}          # 성인 라인으로 알려진 제조사/브랜드
-ADULT_LINES = ["b-style"]             # FREEing 바니 라인
 ADULT_FALSE_POSITIVE = ["성인식", "바니타스", "캐슬바니아"]
 
 def load_adult_overrides():
@@ -155,16 +150,6 @@ def adult_reason(fields):
     for kw in ADULT_STRONG:
         if kw in text:
             return f"성인 키워드 '{kw}'"
-    maker = clean(fields.get("manufacturer")).casefold()
-    if maker in ADULT_MAKERS:
-        return f"성인 라인 제조사 '{fields.get('manufacturer')}'"
-    for line in ADULT_LINES:
-        if line in text:
-            return f"성인 라인 '{line}'"
-    if clean(fields.get("position")) in ("Scale", "Hyper Body"):
-        for kw in ADULT_COSTUME:
-            if kw in text:
-                return f"노출 의상 스케일 '{kw}'"
     return ""
 
 def classify_adult(it):

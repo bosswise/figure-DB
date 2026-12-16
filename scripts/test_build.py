@@ -138,18 +138,12 @@ finally:
 
 
 # 성인 피규어 이중 보호 (docs/adult_policy.md)
-check("성인 항목 분류 존재", len(adult_items) >= 1, f"{len(adult_items)}건")
+check("성인 항목은 확실한 것만 (현재 0건)", len(adult_items) == 0, f"{len(adult_items)}건")
 check("성인 상세 sitemap 제외",
       all(f"/figures/{it['uid']}.html" not in sitemap for it in adult_items))
-for it in adult_items[:3]:
-    page = (DIST / "figures" / f"{it['uid']}.html").read_text(encoding="utf-8")
-    check(f"성인 상세 uid {it['uid']} noindex+게이트+배지",
-          'content="noindex,nofollow"' in page and 'id="adultGate"' in page
-          and "성인입니다" in page and "adult-badge" in page
-          and 'property="og:image"' not in page)
+check("성인 게이트 코드 존재", "adultGate" in (ROOT / "build.py").read_text(encoding="utf-8"))
 browse_html = "".join(p.read_text(encoding="utf-8") for p in browse_pages)
-check("갈래 카드 성인 블러+배지", 'class="card adult"' in browse_html
-      and "adult-badge" in browse_html)
+check("갈래 카드 성인 블러 CSS 준비", "card.adult" in (DIST / "assets" / "style.css").read_text(encoding="utf-8"))
 check("목록 JS 성인 블러+배지",
       "adultBadge" in (DIST / "assets" / "app.js").read_text(encoding="utf-8"))
 check("성인 CSS 블러", "blur(18px)" in (DIST / "assets" / "style.css").read_text(encoding="utf-8"))

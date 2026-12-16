@@ -15,14 +15,10 @@
 
 ## 자동 분류 규칙 (`build.py` `adult_reason`)
 
-보수적으로 분류한다. 애매하면 포함한다.
+확실한 것만 분류한다. 애매한 항목(바니·수영복 의상 스케일, 성인 라인 추정 등)은 포함하지 않는다.
 
 - 강 키워드(전 종류): 캐스트오프, cast-off, R-18, 18금, 18+, 성인용,
   성인 전용, 누드, 란제리, 속옷, lingerie, nude, adult only.
-- 성인 라인: 제조사 `spiritale`, 라인명 `B-style`.
-- 노출 의상 키워드는 스케일/Hyper Body에서만: 바니, bunny, 래빗,
-  rabbit, 수영복, 비키니, swimsuit, bikini.
-  (넨도로이드 바니걸·수영복 버전은 제외)
 - 오탐 제외: 성인식, 바니타스, 캐슬바니아.
 
 수동 판정은 `data/adult_overrides.json`에
