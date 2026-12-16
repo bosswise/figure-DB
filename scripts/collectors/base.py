@@ -204,7 +204,13 @@ def build_candidate(adapter, url, parsed, items, max_images=6):
     if not fields["search_keyword"]:
         fields["search_keyword"] = fields["english_name"] or fields["character"]
 
-    image_urls = list(dict.fromkeys(parsed.get("image_urls", [])))[:max_images]
+    # 사진 순서 규칙(docs/photo_policy.md): 1번은 본체 전신 사진이어야 한다.
+    # 받침대/박스/부품/설명서/특전으로 보이는 URL은 뒤로 보낸다.
+    _tail_keys = ("stand", "base", "box", "package", "parts", "manual",
+                  "instruction", "bonus", "acrylic", "badge", "keyring")
+    _urls = list(dict.fromkeys(parsed.get("image_urls", [])))
+    image_urls = ([u for u in _urls if not any(k in u.lower() for k in _tail_keys)]
+                  + [u for u in _urls if any(k in u.lower() for k in _tail_keys)])[:max_images]
     existing = {img for it in items for img in it.get("images", [])}
     filenames = proposed_filenames(fields, len(image_urls), existing)
     attribution = parsed.get("attribution") or adapter.attribution
@@ -216,6 +222,7 @@ def build_candidate(adapter, url, parsed, items, max_images=6):
     if len(image_urls) < 3:
         warnings.append(f"공식 사진 URL {len(image_urls)}장만 추출됨(목표 3장). 검수 시 공식 페이지에서 보완할 것")
     warnings.append("이미지 출처 정책 확인 전에는 공식 사진을 복사/게시하지 않음 (URL+출처만 기록)")
+    warnings.append("사진 순서 검수 필수: 1번이 본체 전신 사진인지 눈으로 확인하고, 받침대/박스/부품/설명서/특전 사진은 뒤로 보낼 것")
 
     return {
         "candidate_id": hashlib.sha256(url.encode()).hexdigest()[:16],

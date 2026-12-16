@@ -99,6 +99,21 @@ def load_registered_new():
         return {}
     return {int(k): v for k, v in data.items()}
 REGISTERED_NEW = load_registered_new()
+
+# 사진 순서 교정: 메인 사진이 받침대/박스/부품/특전인 항목은
+# data/photo_order_overrides.json에 본체 전신 사진이 1번이 되는 순서를 기록한다.
+# 시트 원본 순서와 무관하게 빌드에서 적용되며, 규칙은 docs/photo_policy.md 참고.
+def load_photo_order_overrides():
+    p = ROOT / "data" / "photo_order_overrides.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    return {int(k): v.get("order") or [] for k, v in data.items()}
+
+PHOTO_ORDER_OVERRIDES = load_photo_order_overrides()
 def is_new_item(registered_at):
     try:
         reg = date.fromisoformat(str(registered_at)[:10])
@@ -170,17 +185,79 @@ def to_int(s):
     try: return int(s)
     except ValueError: return None
 
+REQUIRED_CSV_HEADERS = {
+    0: {"id", "uid"},
+    1: {"manufacturer"},
+    2: {"series"},
+    3: {"character"},
+    4: {"scale"},
+    5: {"original_price"},
+    8: {"image"},
+    10: {"category"},
+    13: {"year", "release_date"},
+    19: {"제휴링크", "affiliate_link"},
+}
+
+def validate_sheet_rows(rows, source):
+    """게시 CSV가 FIGURE-DB의 DB 탭인지 확인한다.
+
+    다른 탭(예: 사용설명서)을 게시하면 헤더와 uid 행이 맞지 않으므로,
+    잘못된 데이터로 빌드하지 않도록 여기서 명확히 거부한다.
+    """
+    if not rows or len(rows) < 2:
+        raise ValueError(f"{source}: 데이터 행이 없습니다")
+    header = [clean(value).lstrip("\ufeff").casefold() for value in rows[0]]
+    if len(header) < len(FIELDS):
+        raise ValueError(
+            f"{source}: 헤더 열이 {len(header)}개뿐입니다"
+            f"(DB 탭은 {len(FIELDS)}개 필요)")
+    mismatches = []
+    for index, accepted in REQUIRED_CSV_HEADERS.items():
+        actual = header[index] if index < len(header) else ""
+        if actual not in accepted:
+            expected = "/".join(sorted(accepted))
+            mismatches.append(f"{index + 1}열은 {expected!r}여야 하는데 {actual!r}입니다")
+    if mismatches:
+        raise ValueError(f"{source}: DB 탭 헤더가 아닙니다 — " + "; ".join(mismatches))
+
+    body = [row for row in rows[1:] if any(clean(value) for value in row)]
+    numeric_uid_rows = sum(
+        1 for row in body
+        if row and re.fullmatch(r"\d+", clean(row[0])))
+    if numeric_uid_rows < 100 or numeric_uid_rows < len(body) * 0.9:
+        raise ValueError(
+            f"{source}: 숫자 uid 행이 {numeric_uid_rows}/{len(body)}개뿐입니다"
+            " — DB 탭이 아닌 것으로 보입니다")
+
+def load_snapshot_rows(snapshot_path):
+    data = json.loads(Path(snapshot_path).read_text(encoding="utf-8"))
+    rows = data["values"]
+    validate_sheet_rows(rows, "저장소 스냅샷")
+    return rows
+
 def load_rows(args):
-    if args.csv_url:
-        url = os.environ.get("SHEET_CSV_URL", "")
-        if not url: sys.exit("SHEET_CSV_URL 환경변수가 없습니다.")
-        text = urllib.request.urlopen(url, timeout=60).read().decode("utf-8-sig")
-        rows = list(csv.reader(io.StringIO(text)))
-    elif args.csv:
-        rows = list(csv.reader(open(args.csv, encoding="utf-8-sig", newline="")))
+    if args.csv_url or args.csv:
+        source = "SHEET_CSV_URL" if args.csv_url else f"CSV 파일({args.csv})"
+        try:
+            if args.csv_url:
+                url = os.environ.get("SHEET_CSV_URL", "")
+                if not url:
+                    raise ValueError("SHEET_CSV_URL 환경변수가 없습니다")
+                text = urllib.request.urlopen(url, timeout=60).read().decode("utf-8-sig")
+                rows = list(csv.reader(io.StringIO(text)))
+            else:
+                with open(args.csv, encoding="utf-8-sig", newline="") as f:
+                    rows = list(csv.reader(f))
+            validate_sheet_rows(rows, source)
+        except Exception as exc:
+            print(
+                f"::warning title=SHEET_CSV_URL 검증 실패::"
+                f"{exc} 저장소 스냅샷({args.snapshot})으로 폴백해 빌드를 계속합니다. "
+                "게시 CSV가 FIGURE-DB의 DB 탭을 가리키는지 확인하세요.",
+                file=sys.stderr)
+            rows = load_snapshot_rows(args.snapshot)
     else:
-        data = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
-        rows = data["values"]
+        rows = load_snapshot_rows(args.snapshot)
     header, body = rows[0], rows[1:]
     items = []
     for r in body:
@@ -191,6 +268,9 @@ def load_rows(args):
         raw_images = [x.strip() for x in clean(d["image"]).split(",") if x.strip()]
         external_images = [x for x in raw_images if x.startswith(("http://", "https://"))]
         images = [x + ".jpg" for x in raw_images if not x.startswith(("http://", "https://"))]
+        override = PHOTO_ORDER_OVERRIDES.get(to_int(d["uid"]))
+        if override and set(override) == set(images):
+            images = list(override)
         reg = REGISTERED_NEW.get(to_int(d["uid"]), {})
         for u in reg.get("images") or []:
             if u not in external_images:
