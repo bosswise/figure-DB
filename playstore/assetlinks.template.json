@@ -1,0 +1,1 @@
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"io.github.bosswise.salamander","sha256_cert_fingerprints":["여기에_플레이_앱_서명_키_SHA256_지문","여기에_업로드_키_SHA256_지문"]}}]

@@ -401,6 +401,21 @@ def member_scripts(prefix="", community=False):
         out += f'\n<script src="{prefix}assets/community.js"></script>'
     return out
 
+def pwa_head(prefix=""):
+    """PWA manifest·아이콘·테마 색상. manifest/sw.js/offline.html은 static/에서
+    사이트 루트로 복사된다. prefix는 페이지 깊이만큼의 ../ 반복."""
+    return (f'<link rel="manifest" href="{prefix}manifest.webmanifest">\n'
+            f'<meta name="theme-color" content="#1B1710">\n'
+            f'<meta name="mobile-web-app-capable" content="yes">\n'
+            f'<meta name="apple-mobile-web-app-capable" content="yes">\n'
+            f'<meta name="apple-mobile-web-app-title" content="샐러맨더">\n'
+            f'<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
+            f'<link rel="icon" type="image/png" href="{prefix}assets/icons/favicon.png">\n'
+            f'<link rel="apple-touch-icon" href="{prefix}assets/icons/apple-touch-icon.png">')
+
+def pwa_script(prefix=""):
+    return f'<script src="{prefix}assets/pwa.js" defer></script>'
+
 def esc(s): return html.escape(str(s if s is not None else ""), quote=True)
 def clean(s): return str(s if s is not None else "").strip()
 def to_int(s):
@@ -745,7 +760,7 @@ def site_footer(cfg, total, prefix=""):
 <span>사진은 각 제조사 공식 제품 사진이며 출처는 상세 페이지에 표기합니다.<br>
 이미지와 정보의 권리는 각 제조사와 원작 권리자에게 있습니다.<br>
 삭제·수정 요청은 {form_link}로 등록 번호와 함께 보내 주세요.<br>
-<a href="{prefix}premium.html">프리미엄 베타</a> · <a href="{prefix}guide/genuine.html">정품 확인 가이드</a> · <a href="{prefix}terms.html">이용약관</a> · <a href="{prefix}privacy.html">개인정보처리방침</a> · <a href="{prefix}mypage.html">마이페이지</a></span>
+<a href="{prefix}app.html">앱 설치</a> · <a href="{prefix}premium.html">프리미엄 베타</a> · <a href="{prefix}guide/genuine.html">정품 확인 가이드</a> · <a href="{prefix}terms.html">이용약관</a> · <a href="{prefix}privacy.html">개인정보처리방침</a> · <a href="{prefix}mypage.html">마이페이지</a></span>
 </div></footer>"""
 
 # --- 광고 자리 (docs/community_ads_plan.md 5절, docs/seo_promo.md) ---
@@ -961,6 +976,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     {"@type": "ListItem", "position": 3, "name": title, "item": canonical}]})}
 {FONT_LINKS}
 <link rel="stylesheet" href="../assets/style.css">
+{pwa_head("../")}
 {THEME_SCRIPT}
 </head><body>
 {site_header(cfg, total, prefix="../")}
@@ -1012,6 +1028,7 @@ r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(
 </script>
 {member_scripts('../', community=True)}
 <script src="../assets/price-chart.js"></script>
+{pwa_script("../")}
 {analytics_snippet(cfg)}
 </body></html>
 """
@@ -1039,6 +1056,7 @@ def index_page(cfg, items):
 {json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": "샐러맨더 — 피규어 아카이브", "url": cfg["canonical_base"].rstrip("/") + "/", "inLanguage": "ko-KR"})}
 {FONT_LINKS}
 <link rel="stylesheet" href="assets/style.css">
+{pwa_head()}
 {THEME_SCRIPT}
 </head><body>
 {site_header(cfg, total, inline_theme=False)}
@@ -1137,6 +1155,7 @@ def index_page(cfg, items):
 <script>window.IMAGE_BASE={json.dumps(cfg['image_base_index'])}</script>
 <script src="assets/app.js"></script>
 {member_scripts()}
+{pwa_script()}
 {analytics_snippet(cfg)}
 </body></html>
 """
@@ -1151,6 +1170,7 @@ def simple_page(cfg, total, title, body_html, noindex=False, community=False, pa
 {seo_head(cfg, title + " - 샐러맨더", description or (title + " — 샐러맨더 피규어 아카이브"), base + "/" + path)}
 {FONT_LINKS}
 <link rel="stylesheet" href="{prefix}assets/style.css">
+{pwa_head(prefix)}
 {THEME_SCRIPT}
 </head><body>
 {site_header(cfg, total, prefix=prefix)}
@@ -1159,6 +1179,7 @@ def simple_page(cfg, total, title, body_html, noindex=False, community=False, pa
 </main>
 {site_footer(cfg, total, prefix=prefix)}
 {member_scripts(prefix, community=community)}
+{pwa_script(prefix)}
 {extra_scripts}
 {analytics_snippet(cfg)}
 </body></html>
@@ -1357,6 +1378,27 @@ def guide_page(cfg, total, slug, title, description, body_html):
 </section>"""
     return simple_page(cfg, total, title, body, path=f"guide/{slug}.html",
                        prefix="../", description=description)
+
+def app_page(cfg, total):
+    body = """<section class="browse">
+<p class="crumb"><a href="index.html">홈</a> / <b>앱 설치</b></p>
+<span class="eyebrow">App</span>
+<h1>샐러맨더 앱으로 설치하기</h1>
+<p class="browse-lead">샐러맨더는 앱 스토어를 거치지 않고 홈 화면에 바로 설치할 수 있습니다.
+설치하면 주소창 없이 전체 화면으로 열리고, 이전에 본 소장품은 오프라인에서도 볼 수 있습니다.</p>
+<div class="browse-group"><h2>안드로이드 (크롬)</h2>
+<p class="browse-lead">사이트 아래에 뜨는 <b>앱 설치</b> 버튼을 누르거나, 크롬 메뉴(⋮)에서
+<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</p></div>
+<div class="browse-group"><h2>아이폰·아이패드 (사파리)</h2>
+<p class="browse-lead">하단 <b>공유</b> 버튼을 누르고 <b>홈 화면에 추가</b>를 선택하세요.
+이름은 ‘샐러맨더’로 자동 입력됩니다.</p></div>
+<div class="browse-group"><h2>PC (크롬·엣지)</h2>
+<p class="browse-lead">주소창 오른쪽의 <b>설치</b> 아이콘을 누르면 바탕화면 앱으로 설치됩니다.</p></div>
+<p class="browse-lead">설치해도 계정과 보유·위시리스트 기록은 그대로 이어집니다.
+삭제는 다른 앱처럼 아이콘을 길게 눌러 제거하면 됩니다.</p>
+</section>"""
+    return simple_page(cfg, total, "앱 설치", body, path="app.html",
+                       description="샐러맨더 피규어 아카이브를 안드로이드·아이폰·PC 홈 화면에 앱으로 설치하는 방법")
 
 def board_page(cfg, total):
     return simple_page(cfg, total, "커뮤니티",
@@ -1578,11 +1620,16 @@ def main():
     (out / "items").mkdir(parents=True)
     (out / "data").mkdir(parents=True)
     (out / "assets").mkdir(parents=True)
-    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "price-chart.js"]:
+    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "price-chart.js", "pwa.js"]:
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     if SUPABASE:
         (out / "assets" / "member-config.js").write_text(
             "window.FM_SUPABASE=" + json.dumps(SUPABASE) + ";\n", encoding="utf-8")
+    icons_src = ROOT / "assets" / "icons"
+    if icons_src.is_dir():
+        (out / "assets" / "icons").mkdir(parents=True, exist_ok=True)
+        for icon in sorted(icons_src.glob("*.png")):
+            shutil.copyfile(icon, out / "assets" / "icons" / icon.name)
     shutil.copyfile(data_dir / "items.json", out / "data" / "items.json")
     shutil.copyfile(data_dir / "legacy_id_map.json", out / "data" / "legacy_id_map.json")
     (out / "index.html").write_text(index_page(cfg, items), encoding="utf-8")
@@ -1595,6 +1642,7 @@ def main():
     (out / "terms.html").write_text(terms_page(cfg, len(items)), encoding="utf-8")
     (out / "report.html").write_text(report_page(cfg, len(items)), encoding="utf-8")
     (out / "premium.html").write_text(premium_page(cfg, len(items)), encoding="utf-8")
+    (out / "app.html").write_text(app_page(cfg, len(items)), encoding="utf-8")
     (out / "guide").mkdir(parents=True, exist_ok=True)
     for slug, gtitle, gdesc, gbody in GUIDE_PAGES:
         (out / "guide" / f"{slug}.html").write_text(
@@ -1674,7 +1722,7 @@ def main():
 
     base = cfg["canonical_base"].rstrip("/")
     urls = ([f"{base}/", f"{base}/new.html", f"{base}/board.html", f"{base}/report.html",
-             f"{base}/premium.html"]
+             f"{base}/premium.html", f"{base}/app.html"]
             + [f"{base}/guide/{slug}.html" for slug, _t, _d, _b in GUIDE_PAGES]
             + [f"{base}/{p}" for p in browse_paths]
             + [f"{base}/figures/{it['uid']}.html" for it in items if not it.get("adult")])

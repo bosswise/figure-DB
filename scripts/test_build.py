@@ -42,8 +42,8 @@ check("이미지 없는 39개 페이지 존재",
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
 adult_items = [it for it in items if it.get("adult")]
-check("sitemap URL = 홈+신제품+게시판+제보+프리미엄+가이드2+갈래+상세(성인 제외)",
-      sitemap.count("<url>") == 7 + len(browse_pages) + 2772 - len(adult_items),
+check("sitemap URL = 홈+신제품+게시판+제보+프리미엄+앱설치+가이드2+갈래+상세(성인 제외)",
+      sitemap.count("<url>") == 8 + len(browse_pages) + 2772 - len(adult_items),
       f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
 check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
@@ -164,6 +164,29 @@ check("숫자 붙은 이상 표기 제거", all(not any(ch.isdigit() for ch in b
       or by_uid[u]["display_name"].split()[-1] in ("ver.",) for u in (47, 50))
       and "4193" not in by_uid[47]["display_name"] and "7450" not in by_uid[50]["display_name"])
 check("검색 별칭 코드 존재", "aliases" in (DIST / "assets" / "app.js").read_text(encoding="utf-8"))
+
+# PWA (manifest·서비스워커·아이콘·설치 안내)
+manifest = json.loads((DIST / "manifest.webmanifest").read_text(encoding="utf-8"))
+check("PWA manifest", manifest["name"].startswith("샐러맨더")
+      and manifest["display"] == "standalone" and manifest["start_url"] == "."
+      and manifest["scope"] == ".")
+check("PWA 아이콘 192/512/maskable 파일 존재",
+      all((DIST / ic["src"]).exists() for ic in manifest["icons"])
+      and {ic["sizes"] for ic in manifest["icons"]} == {"192x192", "512x512"}
+      and any(ic["purpose"] == "maskable" for ic in manifest["icons"]))
+sw = (DIST / "sw.js").read_text(encoding="utf-8")
+check("서비스워커 오프라인 폴백", "offline.html" in sw and "addEventListener(\"fetch\"" in sw
+      and (DIST / "offline.html").exists())
+check("홈·상세·일반 페이지 manifest 연결",
+      'rel="manifest" href="manifest.webmanifest"' in index
+      and 'rel="manifest" href="../manifest.webmanifest"' in shiro
+      and 'rel="manifest" href="manifest.webmanifest"' in premium)
+check("pwa.js 게시본+설치 배너 코드", (DIST / "assets" / "pwa.js").exists()
+      and "beforeinstallprompt" in (DIST / "assets" / "pwa.js").read_text(encoding="utf-8")
+      and "assets/pwa.js" in index and "../assets/pwa.js" in shiro)
+app_html = (DIST / "app.html").read_text(encoding="utf-8")
+check("앱 설치 안내 페이지", "홈 화면에 추가" in app_html and "/app.html" in sitemap)
+check("테마 색상 메타", 'name="theme-color" content="#1B1710"' in index)
 
 print("\n결과:", "전부 통과" if not fails else f"실패 {len(fails)}개: {fails}")
 sys.exit(1 if fails else 0)
