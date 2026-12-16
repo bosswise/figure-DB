@@ -367,6 +367,46 @@
    "candidate_id": "c817213238c999a4",
    "first_seen_at": "2026-12-16T08:06:21.699542+00:00",
    "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-f2hvus68": {
+   "candidate_id": "cd1dcd158c0cf5bb",
+   "first_seen_at": "2026-12-16T19:00:08.163231+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-xmfsokp": {
+   "candidate_id": "d7ddb9c524e97d50",
+   "first_seen_at": "2026-12-16T19:00:11.002543+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-l8esnsk4": {
+   "candidate_id": "9895fa6fa9cff88d",
+   "first_seen_at": "2026-12-16T19:00:14.149304+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-dzv65oov": {
+   "candidate_id": "edf5837da1088d1a",
+   "first_seen_at": "2026-12-16T19:00:17.057155+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-u89oyls": {
+   "candidate_id": "df7c0674fc7e8ab9",
+   "first_seen_at": "2026-12-16T19:00:20.943588+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-lxn773cl": {
+   "candidate_id": "f625efba110acf45",
+   "first_seen_at": "2026-12-16T19:00:23.015924+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-38x5ij3z": {
+   "candidate_id": "3fb3bea536be0305",
+   "first_seen_at": "2026-12-16T19:00:26.049309+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-64rr4p2x": {
+   "candidate_id": "1fafe44bed5be594",
+   "first_seen_at": "2026-12-16T19:00:29.065844+00:00",
+   "verdict": "new"
   }
  }
 }
