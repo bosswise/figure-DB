@@ -15,12 +15,12 @@ report = json.loads((ROOT / "data" / "validation_report.json").read_text(encodin
 legacy = json.loads((ROOT / "data" / "legacy_id_map.json").read_text(encoding="utf-8"))
 by_uid = {it["uid"]: it for it in items}
 
-check("uid 유일성", len(by_uid) == len(items) == 2750, f"{len(items)}개")
-check("uid 범위 1~2750, 누락 없음", sorted(by_uid) == list(range(1, 2751)))
+check("uid 유일성", len(by_uid) == len(items) == 2772, f"{len(items)}개")
+check("uid 범위 1~2772, 누락 없음", sorted(by_uid) == list(range(1, 2773)))
 details = list((DIST / "figures").glob("*.html"))
-check("/figures/ 상세 페이지 2,750개", len(details) == 2750, f"{len(details)}개")
+check("/figures/ 상세 페이지 2,772개", len(details) == 2772, f"{len(details)}개")
 redirects = list((DIST / "items").glob("*.html"))
-check("옛 items/ 리다이렉트 2,750개", len(redirects) == 2750, f"{len(redirects)}개")
+check("옛 items/ 리다이렉트 2,772개", len(redirects) == 2772, f"{len(redirects)}개")
 
 shiro = (DIST / "figures" / "1401.html").read_text(encoding="utf-8")
 check("uid 1401이 시로를 염", "시로" in by_uid[1401]["character"] and "시로" in shiro,
@@ -40,7 +40,19 @@ check("이미지 없는 39개 페이지 존재",
       and all("이미지 준비 중" in (DIST / "figures" / f"{u}.html").read_text(encoding="utf-8") for u in no_img))
 
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-check("sitemap URL 2,753개 (홈+신제품+게시판+상세 2,750)", sitemap.count("<url>") == 2753, f"{sitemap.count('<url>')}개")
+browse_pages = list((DIST / "browse").rglob("*.html"))
+check("sitemap URL = 홈+신제품+게시판+제보+갈래+상세 2,772",
+      sitemap.count("<url>") == 4 + len(browse_pages) + 2772,
+      f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
+check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
+check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
+      and "갈래보기" in (DIST / "browse" / "index.html").read_text(encoding="utf-8"))
+check("sitemap에 갈래·제보 포함", "/browse/index.html" in sitemap and "/report.html" in sitemap)
+report = (DIST / "report.html").read_text(encoding="utf-8")
+check("자체 제보 페이지 (구글 설문지 없음)", "feedbackRoot" in report and "assets/feedback.js" in report
+      and "docs.google.com/forms" not in report and "docs.google.com/forms" not in shiro)
+check("상세에서 제보 자동 연결", "../report.html?uid=1401" in shiro)
+check("feedback.js 게시본 포함", (DIST / "assets" / "feedback.js").exists())
 check("canonical 도메인 통일", "https://bosswise.github.io/figure-DB/figures/1401.html" in shiro
       and "figure-museum.co.kr" not in shiro)
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
@@ -82,7 +94,7 @@ port = server.server_address[1]
 threading.Thread(target=server.serve_forever, daemon=True).start()
 try:
     for path, needle in [
-        (f"/{ROOT.name}/dist/index.html", "피규어 박물관"),
+        (f"/{ROOT.name}/dist/index.html", "샐러맨더"),
         (f"/{ROOT.name}/dist/figures/1401.html", "시로"),
         (f"/{ROOT.name}/dist/figures/2750.html", "럭스"),
         (f"/{ROOT.name}/dist/items/1400.html", "../figures/1401.html"),

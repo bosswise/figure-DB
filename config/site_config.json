@@ -1,8 +1,7 @@
 {
- "site_name": "피규어 박물관",
+ "site_name": "샐러맨더 — 피규어 아카이브",
  "canonical_base": "https://bosswise.github.io/figure-DB",
  "adsense_client": "ca-pub-2624340884962829",
- "report_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdfyj75_8hnUXpRxQAeeDqFuDLhg_3WHNJYXz26VJR1in7aDQ/viewform?usp=header",
  "contact_email": "iiopasd2003@gmail.com",
  "image_base_index": "images/thumb/",
  "image_base_detail": "../images/full/",

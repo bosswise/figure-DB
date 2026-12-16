@@ -1,4 +1,4 @@
-/* 피규어 박물관 — 커뮤니티 2차 (평점·댓글·게시판·신고·차단)
+/* 샐러맨더 — 피규어 아카이브 커뮤니티 2차 (평점·댓글·게시판·신고·차단)
    설계: docs/community_ads_plan.md · 스키마: supabase/schema2.sql
    member.js(window.FM)가 먼저 로드돼 있어야 한다. 보안은 DB RLS가 담당한다.
    마운트 지점:

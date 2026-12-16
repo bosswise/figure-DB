@@ -1,5 +1,5 @@
 "use strict";
-/* 피규어 박물관 목록: 검색/필터/정렬/페이지네이션 (preview2.html 디자인 이식)
+/* 샐러맨더 — 피규어 아카이브 목록: 검색/필터/정렬/페이지네이션 (preview2.html 디자인 이식)
    데이터·URL 구조는 기존과 동일: data/items.json, figures/<uid>.html, 옛 ?id= 변환 유지 */
 const $ = s => document.querySelector(s);
 const POS_LABEL = {"Nendoroid":"넨도로이드","Scale":"스케일","figma":"피그마","Mini":"미니","plastic model":"프라모델","Goods":"굿즈","Noodle Stopper":"누들 스토퍼","Action":"액션","Hyper Body":"하이퍼 바디","Look-up":"룩업","Action figure":"액션 피규어"};
@@ -173,11 +173,15 @@ function adCardHTML(page){
 }
 function cardHTML(i){
   const imgs = i.available_images || i.images || [];
+  const ext = i.external_images || [];
   const thumb = imgs.length
     ? `<img loading="lazy" src="${window.IMAGE_BASE}${encodeURI(imgs[0].replace(/\.jpe?g$/i, ".webp"))}" alt="${esc(i.character)}">`
-    : `<span class="noimg">이미지 준비 중</span>`;
+    : (ext.length
+      ? `<img loading="lazy" src="${esc(ext[0])}" alt="${esc(i.character)}" referrerpolicy="no-referrer">`
+      : `<span class="noimg">이미지 준비 중</span>`);
+  const newBadge = i.is_new ? `<span class="new-badge">NEW</span>` : "";
   return `<a class="card" href="figures/${i.uid}.html">
-    <span class="matte"><span class="pos">${esc(posLabel(i.position))}</span>${thumb}</span>
+    <span class="matte"><span class="pos">${esc(posLabel(i.position))}</span>${newBadge}${thumb}</span>
     <span class="body">
       <span class="meta-row"><span class="no">No.${i.uid}</span><span>${esc(i.series)}</span></span>
       <h4>${esc(i.character)}</h4>

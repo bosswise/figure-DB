@@ -1,4 +1,4 @@
-/* 피규어 박물관 — 회원 시스템 1차 (Supabase Auth + 컬렉션/위시리스트)
+/* 샐러맨더 — 피규어 아카이브 회원 시스템 1차 (Supabase Auth + 컬렉션/위시리스트)
    설계: docs/community_ads_plan.md · 스키마: supabase/schema.sql
    설정은 window.FM_SUPABASE = {url, key} 로 주입된다 (빌드 시 member-config.js 생성).
    publishable(anon) key는 공개용이며 보안은 DB의 RLS 정책이 담당한다. */
@@ -244,7 +244,7 @@
     modal.innerHTML =
       '<div class="fm-modal" role="dialog" aria-modal="true" aria-labelledby="fmAuthTitle">' +
         '<button type="button" class="fm-modal-close" data-auth-close aria-label="닫기">×</button>' +
-        '<span class="eyebrow">Figure Museum Membership</span>' +
+        '<span class="eyebrow">Salamander Membership</span>' +
         '<h2 id="fmAuthTitle">로그인</h2>' +
         '<p class="fm-modal-note" data-auth-note hidden></p>' +
         '<div class="fm-tabs" role="tablist">' +

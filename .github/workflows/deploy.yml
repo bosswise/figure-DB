@@ -1,4 +1,4 @@
-# 피규어 박물관 GitHub Pages 배포 (Phase 2 확정안, 아직 실제 저장소에 적용 안 함)
+# 샐러맨더 — 피규어 아카이브 GitHub Pages 배포 (Phase 2 확정안, 아직 실제 저장소에 적용 안 함)
 # 전제:
 # - 이 rebuild/ 폴더가 저장소 루트다.
 # - 최적화 이미지(optimized_images/thumb, full WebP)는 저장소에 들어 있고,
@@ -7,7 +7,7 @@
 #   시크릿이 없으면 data/sheet_snapshot_raw.json 스냅샷으로 빌드한다.
 # - 도메인 figure-museum.co.kr 은 만료 상태다. 재등록 전까지 canonical 기본값은
 #   config/site_config.json 의 canonical_base 한 곳에서만 바꾼다.
-name: Build and deploy figure museum to GitHub Pages
+name: Build and deploy Salamander to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -21,6 +21,9 @@ on:
       - "config/**"
       - "data/sheet_snapshot_raw.json"
       - "data/photo_credits.json"
+      - "data/registered_new.json"
+      - "data/enrichment_approved.json"
+      - "data/candidates.jsonl"
       - "static/**"
       - "optimized_images/**"
       - ".github/workflows/deploy.yml"

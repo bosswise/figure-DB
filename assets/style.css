@@ -1,4 +1,4 @@
-/* 피규어 박물관 — "소장품 도감" 테마 (docs/design_theme.md, preview2.html 이식) */
+/* 샐러맨더 — 피규어 아카이브 — "소장품 도감" 테마 (docs/design_theme.md, preview2.html 이식) */
 :root{
   --paper:#F3EFE6; --surface:#FBF9F3; --matte:#E9E2D0;
   --ink:#1B1710; --ink-2:#4A4438; --muted:#7A7261;
@@ -174,6 +174,7 @@ nav.main a:hover,nav.main a.on{border-color:var(--accent)}
 footer{margin-top:80px;border-top:2px solid var(--line-strong)}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;padding-top:26px;padding-bottom:40px;color:var(--muted);font-size:13px}
 footer .flogo{font-family:var(--font-serif);font-weight:900;font-size:20px;color:var(--ink)}
+footer .flogo small{font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.18em;color:var(--muted);margin-left:6px}
 footer .spacer{flex:1}
 
 @media(max-width:1080px){
@@ -390,3 +391,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .new-lead{color:var(--ink-2);max-width:44em;margin:0 0 8px}
 .new-card .new-credit{display:block;color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.5}
 .new-card .shop{margin-top:10px;display:inline-block}
+
+.new-badge{display:inline-block;background:var(--accent,#c73e2c);color:#fff;font-family:var(--font-mono,monospace);font-size:10px;font-weight:700;letter-spacing:.14em;padding:4px 8px;border-radius:2px;vertical-align:middle;margin-left:10px}
+.card .matte .new-badge{position:absolute;top:0;right:0;margin:0;z-index:2}
+
+/* 자체 제보하기 (report.html) */
+.feedback{max-width:720px;padding:44px 0 10px}
+.feedback h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(28px,3.4vw,42px);margin:10px 0 12px}
+.fb-lead{color:var(--ink-2);line-height:1.7;margin:0 0 18px}
+.fb-target{background:var(--surface);border:1px solid var(--line);padding:12px 16px;margin:0 0 18px}
+.fb-target a{color:var(--accent);font-weight:700}
+.fb-field{display:block;margin-bottom:16px}
+.fb-field>span{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.fb-field select,.fb-field input,.fb-field textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit}
+.fb-field textarea{resize:vertical;line-height:1.65}
+.fb-field select:focus,.fb-field input:focus,.fb-field textarea:focus{border-color:var(--accent);outline:none}
+.fb-count{display:block;text-align:right;color:var(--muted);font-size:12px;margin-top:5px}
+.fb-hp{position:absolute;left:-9999px;top:-9999px}
+.fb-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.fb-status{color:var(--muted);font-size:14px}
+.fb-status.err{color:var(--accent);font-weight:600}
+.fb-note{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:16px}
+
+/* 갈래 페이지 (browse/) */
+.browse{padding:44px 0 10px}
+.browse h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(28px,3.4vw,42px);margin:10px 0 12px}
+.browse-lead{color:var(--ink-2);max-width:46em;line-height:1.7;margin:0 0 8px}
+.browse-group{margin-top:36px}
+.browse-group h2{font-family:var(--font-serif);font-weight:900;font-size:22px;border-bottom:2px solid var(--line-strong);padding-bottom:10px;margin:0 0 14px}
+.browse-links{display:flex;flex-wrap:wrap;gap:8px}
+.browse-links a{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:8px 13px;font-size:14px}
+.browse-links a:hover{border-color:var(--accent);color:var(--accent)}
+.browse-links a small{color:var(--muted);font-family:var(--font-mono);font-size:11.5px;margin-left:6px}
+.browse-more{color:var(--muted);font-size:13.5px;margin-top:18px}
+.browse-more a{color:var(--accent);font-weight:700}
