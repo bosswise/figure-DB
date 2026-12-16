@@ -41,8 +41,8 @@ check("이미지 없는 39개 페이지 존재",
 
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
-check("sitemap URL = 홈+신제품+게시판+제보+갈래+상세 2,772",
-      sitemap.count("<url>") == 4 + len(browse_pages) + 2772,
+check("sitemap URL = 홈+신제품+게시판+제보+프리미엄+가이드2+갈래+상세 2,772",
+      sitemap.count("<url>") == 7 + len(browse_pages) + 2772,
       f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
 check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
@@ -61,6 +61,20 @@ check("가격 이력 초기 포인트 전 항목", len({r["uid"] for r in price_
 check("상세 가격 그래프 섹션", "가격 변동" in shiro and "data-price-chart" in shiro
       and "assets/price-chart.js" in shiro)
 check("price-chart.js 게시본 포함", (DIST / "assets" / "price-chart.js").exists())
+premium = (DIST / "premium.html").read_text(encoding="utf-8")
+check("프리미엄 베타 페이지", "프리미엄 베타" in premium and "결제 없이" in premium
+      and "/premium.html" in sitemap)
+check("프리미엄 베타 전체 이력 개방", "&quot;beta&quot;: true" in shiro)
+check("가이드 페이지 2개", (DIST / "guide" / "genuine.html").exists()
+      and (DIST / "guide" / "nendoroid.html").exists()
+      and "/guide/genuine.html" in sitemap)
+check("발매월 갈래 페이지", (DIST / "browse" / "release").exists()
+      and len(list((DIST / "browse" / "release").glob("*.html"))) >= 10)
+check("상세 내부 링크 갈래 연결", "../browse/series/" in shiro and "BreadcrumbList" in shiro)
+check("공식 스토어 자리+정품 안내", "공식 스토어" in shiro and "정품 확인 가이드" in shiro)
+cfg = json.loads((ROOT / "config" / "site_config.json").read_text(encoding="utf-8"))
+check("분석 코드 비어 있으면 스크립트 없음",
+      bool(cfg.get("goatcounter_code")) == ("goatcounter" in shiro))
 check("canonical 도메인 통일", "https://bosswise.github.io/figure-DB/figures/1401.html" in shiro
       and "figure-museum.co.kr" not in shiro)
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro

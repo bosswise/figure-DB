@@ -162,6 +162,9 @@ const HOUSE_BANNERS = [
   {eyebrow:"커뮤니티 안내", title:"내 컬렉션을 기록하고 자랑하세요",
    body:"회원가입 후 보유·위시리스트를 기록하고, 게시판에서 수집 이야기를 나눌 수 있습니다.",
    href:"board.html", cta:"커뮤니티 가기"},
+  {eyebrow:"프리미엄 베타", title:"가격 변동 그래프 전체 기간, 지금 무료 베타",
+   body:"기록가 이력과 발매·가격 알림을 베타 기간 동안 결제 없이 열어 둡니다.",
+   href:"premium.html", cta:"프리미엄 베타 보기"},
 ];
 function adCardHTML(page){
   const b = HOUSE_BANNERS[(page - 1) % HOUSE_BANNERS.length];

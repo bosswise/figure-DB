@@ -119,6 +119,13 @@ PHOTO_ORDER_OVERRIDES = load_photo_order_overrides()
 # 상세 페이지에는 무료 공개 구간(최근 PRICE_FREE_DAYS일)만 심고,
 # 전체 이력은 프리미엄 회원이 Supabase price_history에서 불러온다(schema4.sql).
 PRICE_FREE_DAYS = 30
+# 프리미엄 베타: 결제 없이 전체 가격 이력을 무료로 연다. config에서 끌 수 있다.
+try:
+    PREMIUM_BETA = bool(json.loads(
+        (ROOT / "config" / "site_config.json").read_text(encoding="utf-8")
+    ).get("premium_beta", True))
+except Exception:
+    PREMIUM_BETA = True
 def load_price_history():
     p = ROOT / "data" / "price_history.jsonl"
     by_uid = defaultdict(list)
@@ -144,11 +151,14 @@ def price_history_section(it):
     pts = PRICE_HISTORY.get(it["uid"], [])
     if not pts:
         return ""
+    # 프리미엄 베타 기간에는 전체 이력을 무료로 연다(premium_beta).
+    # 베타 종료 시 PRICE_FREE_DAYS 구간만 심는 원래 동작으로 돌아간다.
     last_date = date.fromisoformat(pts[-1]["date"])
     free = [p for p in pts
             if (last_date - date.fromisoformat(p["date"])).days <= PRICE_FREE_DAYS]
-    payload = {"uid": it["uid"], "points": free, "total": len(pts),
-               "from": pts[0]["date"]}
+    shown = pts if PREMIUM_BETA else free
+    payload = {"uid": it["uid"], "points": shown, "total": len(pts),
+               "from": pts[0]["date"], "beta": PREMIUM_BETA}
     return f"""<section class="price-history">
 <h3>가격 변동 · Price History</h3>
 <p class="pc-lead">기록가 관측 이력입니다. 매일 스냅샷을 쌓아 주식 차트처럼 보여 줍니다.</p>
@@ -208,6 +218,16 @@ def enrichment_section(it):
 <div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>{credit}
 <span class="takedown">사진·정보의 권리는 각 제조사와 원작 권리자에게 있습니다.</span></div>
 </section>"""
+
+def analytics_snippet(cfg):
+    """개인정보 친화 분석(GoatCounter, 쿠키리스·무료).
+    config/site_config.json의 goatcounter_code에 계정 코드를 넣으면 켜진다.
+    비어 있으면 아무것도 넣지 않는다. 설정법: docs/monetization.md"""
+    code = clean(cfg.get("goatcounter_code"))
+    if not code or not re.match(r"^[a-z0-9-]+$", code):
+        return ""
+    return (f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
+            f'async src="//gc.zgo.at/count.js"></script>')
 
 def member_scripts(prefix="", community=False):
     if not SUPABASE:
@@ -543,6 +563,7 @@ def site_header(cfg, total, prefix="", inline_theme=True):
 <a href="{prefix}new.html">신제품</a>
 <a href="{prefix}browse/index.html">갈래보기</a>
 <a href="{prefix}board.html">커뮤니티</a>
+<a href="{prefix}premium.html">프리미엄</a>
 <a href="{prefix}report.html">제보하기</a>
 </nav>
 <span class="auth-slot" data-auth-slot data-prefix="{prefix}"></span>
@@ -558,7 +579,7 @@ def site_footer(cfg, total, prefix=""):
 <span>사진은 각 제조사 공식 제품 사진이며 출처는 상세 페이지에 표기합니다.<br>
 이미지와 정보의 권리는 각 제조사와 원작 권리자에게 있습니다.<br>
 삭제·수정 요청은 {form_link}로 등록 번호와 함께 보내 주세요.<br>
-<a href="{prefix}terms.html">이용약관</a> · <a href="{prefix}privacy.html">개인정보처리방침</a> · <a href="{prefix}mypage.html">마이페이지</a></span>
+<a href="{prefix}premium.html">프리미엄 베타</a> · <a href="{prefix}guide/genuine.html">정품 확인 가이드</a> · <a href="{prefix}terms.html">이용약관</a> · <a href="{prefix}privacy.html">개인정보처리방침</a> · <a href="{prefix}mypage.html">마이페이지</a></span>
 </div></footer>"""
 
 # --- 광고 자리 (docs/community_ads_plan.md 5절, docs/seo_promo.md) ---
@@ -572,6 +593,8 @@ HOUSE_BANNERS = [
      "매시간 수집되는 제조사 발표 정보를 검수 전 단계로 먼저 공개합니다.", "new.html", "신제품 보러 가기"),
     ("커뮤니티 안내", "내 컬렉션을 기록하고 자랑하세요",
      "회원가입 후 보유·위시리스트를 기록하고, 게시판에서 수집 이야기를 나눌 수 있습니다.", "board.html", "커뮤니티 가기"),
+    ("프리미엄 베타", "가격 변동 그래프 전체 기간, 지금 무료 베타",
+     "기록가 이력과 발매·가격 알림을 베타 기간 동안 결제 없이 열어 둡니다.", "premium.html", "프리미엄 베타 보기"),
 ]
 
 def ad_slot(cfg, slot="detail", prefix="", variant=0):
@@ -593,6 +616,27 @@ def ad_slot(cfg, slot="detail", prefix="", variant=0):
             f'<span class="eyebrow">{esc(eyebrow)}</span>'
             f'<strong>{esc(title)}</strong><p>{esc(body)}</p>'
             f'<a class="btn" href="{prefix}{esc(href)}">{esc(cta)} →</a></aside>')
+
+def official_store_html(it, cfg):
+    """정품 취급이 확실한 공식 스토어 링크 자리.
+    가품 위험이 있는 마켓플레이스 제휴는 넣지 않는다. 공식 제품 페이지
+    (보강 데이터)와 config의 official_stores(제조사별 공식 스토어 검색
+    주소, 제휴 계약 시 여기에 등록)만 연결한다."""
+    links = []
+    rec = ENRICHMENT.get(it["uid"]) or {}
+    if rec.get("source_url"):
+        links.append(f'<a class="shop official" target="_blank" rel="noopener" '
+                     f'href="{esc(rec["source_url"])}">제조사 공식 제품 페이지</a>')
+    store = (cfg.get("official_stores") or {}).get(it["manufacturer"]) or {}
+    if store.get("url"):
+        q = urllib.request.quote(it["english_name"] or it["character"])
+        links.append(f'<a class="shop official" target="_blank" rel="sponsored noopener" '
+                     f'href="{esc(store["url"].format(q=q))}">{esc(store.get("name") or "공식 스토어")}에서 보기</a>')
+    if not links:
+        return ('<p class="sample-note">공식 스토어 링크는 정품 취급이 확인된 곳만 연결합니다. '
+                '아래 쇼핑 검색 결과는 판매자마다 정품 여부가 다를 수 있으니 '
+                '<a href="../guide/genuine.html">정품 확인 가이드</a>를 참고하세요.</p>')
+    return f'<div class="shops official-shops">{"".join(links)}</div>'
 
 def seo_head(cfg, title, description, canonical, og_type="website", og_image="", og_image_alt=""):
     """공통 메타·OG·트위터 카드. OG 이미지 규칙은 docs/seo_promo.md."""
@@ -618,7 +662,7 @@ def json_ld(data):
             + json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
             + "</script>")
 
-def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0):
+def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_keys=frozenset()):
     base = cfg["canonical_base"].rstrip("/")
     canonical = f"{base}/figures/{it['uid']}.html"
     img_base = cfg["image_base_detail"]
@@ -657,11 +701,15 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0):
     price = f"{it['original_price']:,}원" if it["original_price"] is not None else "미기록"
     q_maker = urllib.request.quote(it["manufacturer"])
     q_series = urllib.request.quote(it["series"])
+    def browse_link(kind, value, label):
+        if value and (kind, str(value)) in browse_keys:
+            return f'<a href="../browse/{kind}/{browse_slug(kind, str(value))}.html">{esc(label)}</a>'
+        return esc(label)
     rows = [("등록 번호", f"No.{it['uid']}"),
-            ("제조사", f'<a href="../index.html?maker={q_maker}">{esc(it["manufacturer"])}</a>' if it["manufacturer"] else ""),
-            ("시리즈", f'<a href="../index.html?series={q_series}">{esc(it["series"])}</a>' if it["series"] else ""),
-            ("카테고리", esc(CAT_LABEL.get(it["category"], it["category"]))),
-            ("종류", esc(pos)),
+            ("제조사", browse_link("maker", it["manufacturer"], it["manufacturer"])),
+            ("시리즈", browse_link("series", it["series"], it["series"])),
+            ("카테고리", browse_link("category", it["category"], CAT_LABEL.get(it["category"], it["category"]))),
+            ("종류", browse_link("position", it["position"], pos)),
             ("크기", esc(it["scale"])),
             ("기록가", f'{esc(price)} <span class="note">(발매/기록 가격이며 실시간 시세가 아닙니다)</span>'),
             ("발매일", esc(it["release_date"] or "미기록")),
@@ -708,7 +756,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0):
     description = " ".join(x for x in desc_bits if x) + " 정보"
     if it["release_date"]: description += f" · 발매 {it['release_date']}"
     if it["original_price"] is not None: description += f" · 기록가 {it['original_price']:,}원"
-    description += " — 샐러맨더 피규어 아카이브 소장품 기록"
+    description += " 가격 변동 그래프와 공식 사진 — 샐러맨더 피규어 아카이브 소장품 기록"
     product_ld = {"@context": "https://schema.org", "@type": "Product",
                   "name": title, "sku": f"figure-{it['uid']}",
                   "description": description, "url": canonical,
@@ -723,9 +771,14 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0):
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} - 샐러맨더</title>
+<title>{esc(title)} {esc(pos)} 가격·발매일 정보 - 샐러맨더</title>
 {seo_head(cfg, title + " - 샐러맨더", description, canonical, "article", og_img, title)}
 {json_ld(product_ld)}
+{json_ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": base + "/"},
+    {"@type": "ListItem", "position": 2, "name": it["series"] or "소장품",
+     "item": base + "/browse/series/" + browse_slug("series", it["series"]) + ".html" if ("series", it["series"]) in browse_keys else base + "/browse/index.html"},
+    {"@type": "ListItem", "position": 3, "name": title, "item": canonical}]})}
 {FONT_LINKS}
 <link rel="stylesheet" href="../assets/style.css">
 {THEME_SCRIPT}
@@ -749,7 +802,8 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0):
 <button class="btn primary" type="button" onclick="navigator.share?navigator.share({{title:document.title,url:location.href}}):navigator.clipboard.writeText(location.href).then(()=>alert('주소가 복사됐습니다'))">이 기록 공유하기</button>
 {form_link}
 </div>
-<h2 class="shops-title">쇼핑몰에서 검색</h2>
+<h2 class="shops-title">공식 스토어 · 쇼핑 검색</h2>
+{official_store_html(it, cfg)}
 <div class="shops">{shops}</div>
 <p class="sample-note affiliate-note">위 쇼핑 검색 링크는 제휴 링크로, 링크를 통해 구매하시면 운영자에게 수수료가 지급될 수 있습니다. 검색 결과와 가격은 각 쇼핑몰에서 확인해 주세요. 이 페이지의 기록가는 실시간 시세가 아닙니다.</p>
 </div></div>
@@ -773,6 +827,7 @@ r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(
 </script>
 {member_scripts('../', community=True)}
 <script src="../assets/price-chart.js"></script>
+{analytics_snippet(cfg)}
 </body></html>
 """
 
@@ -897,6 +952,7 @@ def index_page(cfg, items):
 <script>window.IMAGE_BASE={json.dumps(cfg['image_base_index'])}</script>
 <script src="assets/app.js"></script>
 {member_scripts()}
+{analytics_snippet(cfg)}
 </body></html>
 """
 
@@ -919,6 +975,7 @@ def simple_page(cfg, total, title, body_html, noindex=False, community=False, pa
 {site_footer(cfg, total, prefix=prefix)}
 {member_scripts(prefix, community=community)}
 {extra_scripts}
+{analytics_snippet(cfg)}
 </body></html>
 """
 
@@ -940,6 +997,7 @@ BROWSE_GROUPS = [
     ("category", "카테고리별", "category", 1, CAT_LABEL),
     ("year", "발매 연도별", "year", 1, None),
     ("position", "종류별", "position", 5, POS_LABEL),
+    ("release", "발매월별", "release_month", 3, None),
 ]
 BROWSE_CARD_LIMIT = 120
 
@@ -953,7 +1011,11 @@ def browse_groups(items):
     for kind, label, field, min_count, label_map in BROWSE_GROUPS:
         buckets = defaultdict(list)
         for it in items:
-            v = it.get(field)
+            if kind == "release":
+                m = re.match(r"^(\d{4})-(\d{2})", it.get("release_date") or "")
+                v = f"{m.group(1)}-{m.group(2)}" if m and int(m.group(1)) >= 2024 else None
+            else:
+                v = it.get(field)
             if v in (None, ""):
                 continue
             buckets[str(v)].append(it)
@@ -964,9 +1026,11 @@ def browse_groups(items):
             display = (label_map or {}).get(value, value)
             if kind == "year":
                 display = f"{value}년"
+            if kind == "release":
+                display = f"{value[:4]}년 {int(value[5:7])}월 발매"
             entries.append((display, value, sorted(lst, key=lambda x: x["uid"])))
         entries.sort(key=lambda e: (-len(e[2]), e[0]))
-        if kind == "year":
+        if kind in ("year", "release"):
             entries.sort(key=lambda e: e[1], reverse=True)
         out.append((kind, label, entries))
     return out
@@ -1037,11 +1101,77 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
 {more}
 {ad_slot(cfg, "list", prefix=prefix, variant=len(lst))}
 {siblings}
-</section>"""
+</section>
+{json_ld({"@context": "https://schema.org", "@type": "ItemList",
+          "name": f"{display} 피규어", "numberOfItems": len(lst),
+          "itemListElement": [{"@type": "ListItem", "position": n + 1,
+                               "url": cfg["canonical_base"].rstrip("/") + f"/figures/{x['uid']}.html",
+                               "name": x["character"]} for n, x in enumerate(shown[:30])]})}"""
     return simple_page(cfg, total, f"{display} 피규어", body,
         path=f"browse/{kind}/{browse_slug(kind, value)}.html", prefix=prefix,
         description=f"{display} 피규어 {len(lst)}점 목록 — 넨도로이드·피그마·스케일 피규어의 발매일, 기록가, 사진 정보")
 
+
+def premium_page(cfg, total):
+    """프리미엄 안내. 베타 기간에는 결제 없이 전체 기능을 연다."""
+    body = f"""<section class="browse premium">
+<span class="eyebrow">Premium Beta</span>
+<h1>프리미엄 베타 — 지금은 무료입니다</h1>
+<p class="browse-lead">샐러맨더 프리미엄은 수집가를 위한 기록 도구입니다. 베타 기간 동안 결제 없이
+모든 기능을 열어 둡니다. 회원가입만 하면 바로 쓸 수 있습니다.</p>
+<div class="browse-group"><h2>베타에서 열리는 기능</h2>
+<div class="browse-links">
+<a href="browse/index.html">가격 변동 그래프 전체 기간<small>상세 페이지</small></a>
+<a href="new.html">신제품 발표 모아보기<small>매시간 수집</small></a>
+<a href="mypage.html">보유·위시리스트 기록<small>마이페이지</small></a>
+<a href="report.html">발매·가격 알림 베타 신청<small>제보로 신청</small></a>
+</div></div>
+<p class="browse-lead">가격 그래프는 매일 쌓이는 기록가 이력을 주식 차트처럼 보여 줍니다.
+없는 과거 가격은 만들지 않으며, 기록가는 실시간 시세가 아닙니다.
+발매·가격 알림은 베타 신청자에게 먼저 열어 드립니다.</p>
+{ad_slot(cfg, "list", variant=2)}
+<p class="browse-more">정식 출시 시 가격과 결제 방식은 커뮤니티에 먼저 안내합니다.
+베타 기간에 가입한 회원은 정식 출시 후에도 혜택을 우선 적용받습니다.</p>
+</section>"""
+    return simple_page(cfg, total, "프리미엄 베타", body, path="premium.html",
+        description="샐러맨더 프리미엄 베타 — 가격 변동 그래프 전체 기간과 발매·가격 알림을 결제 없이 무료로 여는 베타 안내")
+
+GUIDE_PAGES = [
+    ("genuine", "피규어 정품 확인 가이드",
+     "넨도로이드·피그마·스케일 피규어 정품과 가품을 구별하는 확인 포인트",
+     """<p class="browse-lead">마켓플레이스에는 정품과 가품이 섞여 있습니다. 구매 전에 아래를 확인하세요.</p>
+<div class="browse-group"><h2>확인 포인트</h2><div class="browse-links">
+<a href="../browse/index.html">제조사 공식 사진과 대조하기<small>갈래보기</small></a>
+<a href="../report.html">가품 의심 제보하기<small>제보하기</small></a>
+</div></div>
+<p class="browse-lead">1. 박스 인쇄 품질과 홀로그램 스티커(제조사별 상이)를 확인합니다.
+2. 샐러맨더 상세 페이지의 공식 사진과 도색·조형·부속품을 대조합니다.
+3. 지나치게 싼 가격은 가품 신호입니다. 기록가와 비교해 보세요.
+4. 판매자 정보와 반품 조건을 확인하고, 공식 스토어 구매를 우선합니다.</p>
+<p class="browse-lead">샐러맨더는 가품 위험이 있는 마켓플레이스 제휴 링크를 넣지 않습니다.
+공식 스토어 링크는 정품 취급이 확인된 곳만 연결합니다.</p>"""),
+    ("nendoroid", "넨도로이드 번호 보는 법",
+     "넨도로이드 번호와 재판·한정 표기를 읽는 법, 번호로 피규어 찾는 법",
+     """<p class="browse-lead">넨도로이드는 발매 순서대로 번호가 붙습니다. 번호가 클수록 최근 제품입니다.
+재판 제품은 같은 번호로 다시 나오며, 한정판은 번호 뒤에 표기가 붙기도 합니다.</p>
+<div class="browse-group"><h2>번호로 찾기</h2><div class="browse-links">
+<a href="../browse/index.html">종류별 갈래에서 넨도로이드 보기<small>갈래보기</small></a>
+<a href="../new.html">최신 발표 넨도로이드<small>신제품</small></a>
+</div></div>
+<p class="browse-lead">샐러맨더 상세 페이지에서 제조사, 시리즈, 발매일, 기록가와
+가격 변동 그래프를 함께 확인할 수 있습니다.</p>"""),
+]
+
+def guide_page(cfg, total, slug, title, description, body_html):
+    body = f"""<section class="browse">
+<p class="crumb"><a href="../index.html">홈</a> / 가이드 / <b>{esc(title)}</b></p>
+<span class="eyebrow">Guide</span>
+<h1>{esc(title)}</h1>
+{body_html}
+{ad_slot(cfg, "list", prefix="../", variant=1)}
+</section>"""
+    return simple_page(cfg, total, title, body, path=f"guide/{slug}.html",
+                       prefix="../", description=description)
 
 def board_page(cfg, total):
     return simple_page(cfg, total, "커뮤니티",
@@ -1274,6 +1404,11 @@ def main():
     (out / "privacy.html").write_text(privacy_page(cfg, len(items)), encoding="utf-8")
     (out / "terms.html").write_text(terms_page(cfg, len(items)), encoding="utf-8")
     (out / "report.html").write_text(report_page(cfg, len(items)), encoding="utf-8")
+    (out / "premium.html").write_text(premium_page(cfg, len(items)), encoding="utf-8")
+    (out / "guide").mkdir(parents=True, exist_ok=True)
+    for slug, gtitle, gdesc, gbody in GUIDE_PAGES:
+        (out / "guide" / f"{slug}.html").write_text(
+            guide_page(cfg, len(items), slug, gtitle, gdesc, gbody), encoding="utf-8")
     groups = browse_groups(items)
     (out / "browse").mkdir(parents=True, exist_ok=True)
     (out / "browse" / "index.html").write_text(
@@ -1288,6 +1423,8 @@ def main():
                 encoding="utf-8")
             browse_paths.append(rel)
 
+    browse_keys = frozenset((kind, value) for kind, _label, entries in groups
+                            for _display, value, _lst in entries)
     by_series = defaultdict(list)
     for it in items: by_series[it["series"]].append(it)
     uids_sorted = [it["uid"] for it in items]
@@ -1295,7 +1432,8 @@ def main():
         prev_uid = uids_sorted[idx-1] if idx > 0 else None
         next_uid = uids_sorted[idx+1] if idx + 1 < len(items) else None
         (out / "figures" / f"{it['uid']}.html").write_text(
-            detail_page(it, by_series, cfg, prev_uid, next_uid, total=len(items)), encoding="utf-8")
+            detail_page(it, by_series, cfg, prev_uid, next_uid, total=len(items),
+                        browse_keys=browse_keys), encoding="utf-8")
 
     # 옛 items/N.html (0~2749) -> uid N+1의 /figures/ 주소로 리다이렉트.
     # 도메인이 만료돼 살아 있는 유입은 없지만, 과거 공유 링크를 위해 유지한다.
@@ -1345,7 +1483,9 @@ def main():
         shutil.copyfile(mascot, out / "images" / "mascot.png")
 
     base = cfg["canonical_base"].rstrip("/")
-    urls = ([f"{base}/", f"{base}/new.html", f"{base}/board.html", f"{base}/report.html"]
+    urls = ([f"{base}/", f"{base}/new.html", f"{base}/board.html", f"{base}/report.html",
+             f"{base}/premium.html"]
+            + [f"{base}/guide/{slug}.html" for slug, _t, _d, _b in GUIDE_PAGES]
             + [f"{base}/{p}" for p in browse_paths]
             + [f"{base}/figures/{it['uid']}.html" for it in items])
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',

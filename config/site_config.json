@@ -7,5 +7,8 @@
  "image_base_detail": "../images/full/",
  "image_base_thumb_detail": "../images/thumb/",
  "detail_dir": "figures",
- "legacy_dir": "items"
+ "legacy_dir": "items",
+ "goatcounter_code": "",
+ "premium_beta": true,
+ "official_stores": {}
 }

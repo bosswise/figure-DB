@@ -105,9 +105,13 @@
   document.querySelectorAll('[data-price-chart]').forEach(function (el) {
     var data;
     try { data = JSON.parse(el.getAttribute('data-price-chart')); } catch (e) { return; }
-    var foot = data.total > data.points.length
-      ? premiumFoot(data.total, data.from)
-      : '<p class="pc-note">기록가 기준 이력입니다. 실시간 시세가 아니며, 시세 수집이 붙으면 시장가도 함께 표시됩니다.</p>';
+    var foot = data.beta
+      ? '<div class="pc-premium"><span class="eyebrow">Premium Beta</span>' +
+        '<p>프리미엄 베타 기간이라 전체 가격 이력을 무료로 엽니다. ' +
+        '<a href="../premium.html">프리미엄 베타 안내</a></p></div>'
+      : (data.total > data.points.length
+        ? premiumFoot(data.total, data.from)
+        : '<p class="pc-note">기록가 기준 이력입니다. 실시간 시세가 아니며, 시세 수집이 붙으면 시장가도 함께 표시됩니다.</p>');
     renderChart(el, data.points, { foot: foot });
     upgradeIfPremium(el, data.uid, data.points);
   });
