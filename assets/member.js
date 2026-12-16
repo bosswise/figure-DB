@@ -123,6 +123,12 @@
     var firstErr = results.map(function (r) { return r.error; }).filter(Boolean)[0];
     FM.tablesReady = !firstErr;
     if (results[0].data) FM.profile = results[0].data;
+    // 프리미엄 plan은 별도 조회(schema4.sql 실행 전이면 조용히 free로 둔다)
+    if (FM.profile) {
+      var planRes = await FM.client.from('profiles').select('plan')
+        .eq('id', FM.user.id).maybeSingle();
+      FM.profile.plan = (!planRes.error && planRes.data && planRes.data.plan) || 'free';
+    }
     (results[1].data || []).forEach(function (r) { FM.owned.add(r.figure_uid); });
     (results[2].data || []).forEach(function (r) { FM.wish.add(r.figure_uid); });
   }

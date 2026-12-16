@@ -114,6 +114,46 @@ def load_photo_order_overrides():
     return {int(k): v.get("order") or [] for k, v in data.items()}
 
 PHOTO_ORDER_OVERRIDES = load_photo_order_overrides()
+
+# 가격 이력: scripts/collect_price_history.py가 매일 쌓는 관측 포인트.
+# 상세 페이지에는 무료 공개 구간(최근 PRICE_FREE_DAYS일)만 심고,
+# 전체 이력은 프리미엄 회원이 Supabase price_history에서 불러온다(schema4.sql).
+PRICE_FREE_DAYS = 30
+def load_price_history():
+    p = ROOT / "data" / "price_history.jsonl"
+    by_uid = defaultdict(list)
+    if not p.exists():
+        return by_uid
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+            by_uid[int(r["uid"])].append(
+                {"date": str(r["date"])[:10], "price": int(r["price"]),
+                 "kind": r.get("kind", "record"), "source": r.get("source", "")})
+        except (ValueError, KeyError, TypeError):
+            continue
+    for pts in by_uid.values():
+        pts.sort(key=lambda x: x["date"])
+    return by_uid
+
+PRICE_HISTORY = load_price_history()
+
+def price_history_section(it):
+    pts = PRICE_HISTORY.get(it["uid"], [])
+    if not pts:
+        return ""
+    last_date = date.fromisoformat(pts[-1]["date"])
+    free = [p for p in pts
+            if (last_date - date.fromisoformat(p["date"])).days <= PRICE_FREE_DAYS]
+    payload = {"uid": it["uid"], "points": free, "total": len(pts),
+               "from": pts[0]["date"]}
+    return f"""<section class="price-history">
+<h3>가격 변동 · Price History</h3>
+<p class="pc-lead">기록가 관측 이력입니다. 매일 스냅샷을 쌓아 주식 차트처럼 보여 줍니다.</p>
+<div class="pc-box" data-price-chart="{esc(json.dumps(payload, ensure_ascii=False))}"></div>
+</section>"""
 def is_new_item(registered_at):
     try:
         reg = date.fromisoformat(str(registered_at)[:10])
@@ -714,6 +754,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0):
 <p class="sample-note affiliate-note">위 쇼핑 검색 링크는 제휴 링크로, 링크를 통해 구매하시면 운영자에게 수수료가 지급될 수 있습니다. 검색 결과와 가격은 각 쇼핑몰에서 확인해 주세요. 이 페이지의 기록가는 실시간 시세가 아닙니다.</p>
 </div></div>
 {enrichment_section(it)}
+{price_history_section(it)}
 {ad_slot(cfg, "detail", prefix="../", variant=it["uid"])}
 {f'<div class="related"><h3>같은 시리즈의 소장품</h3><p>{esc(it["series"])} 시리즈로 묶인 다른 기록입니다.</p><div class="related-row">{related}</div></div>' if related else ''}
 <div class="figure-community" data-figure-community="{it['uid']}"></div>
@@ -731,6 +772,7 @@ try{{var r=JSON.parse(localStorage.getItem('recentUids')||'[]').filter(function(
 r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(0,20)))}}catch(e){{}}
 </script>
 {member_scripts('../', community=True)}
+<script src="../assets/price-chart.js"></script>
 </body></html>
 """
 
@@ -1216,7 +1258,7 @@ def main():
     (out / "items").mkdir(parents=True)
     (out / "data").mkdir(parents=True)
     (out / "assets").mkdir(parents=True)
-    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js"]:
+    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "price-chart.js"]:
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     if SUPABASE:
         (out / "assets" / "member-config.js").write_text(

@@ -425,3 +425,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .browse-links a small{color:var(--muted);font-family:var(--font-mono);font-size:11.5px;margin-left:6px}
 .browse-more{color:var(--muted);font-size:13.5px;margin-top:18px}
 .browse-more a{color:var(--accent);font-weight:700}
+
+/* 가격 변동 그래프 (assets/price-chart.js) */
+.price-history{margin-top:44px}
+.price-history h3{font-family:var(--font-serif);font-weight:900;font-size:22px;margin:0 0 6px}
+.pc-lead{color:var(--ink-2);margin:0 0 14px;max-width:46em}
+.pc-box{background:var(--surface);border:1px solid var(--line);padding:18px}
+.pc-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.pc-now{font-family:var(--font-serif);font-weight:900;font-size:28px}
+.pc-change{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.pc-change.up{color:var(--accent)}
+.pc-change.down{color:var(--olive)}
+.pc-svg{width:100%;height:auto;display:block}
+.pc-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+.pc-area{fill:var(--matte);opacity:.55}
+.pc-grid{stroke:var(--line);stroke-dasharray:3 4}
+.pc-axis{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+.pc-point{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.pc-collecting{display:flex;gap:14px;align-items:flex-start;padding:10px 0 4px}
+.pc-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:5px}
+.pc-collecting p{margin:0;color:var(--ink-2);line-height:1.7}
+.pc-empty,.pc-note{color:var(--muted);font-size:13px;line-height:1.65}
+.pc-premium{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.pc-premium p{color:var(--ink-2);margin:6px 0 0;line-height:1.65}

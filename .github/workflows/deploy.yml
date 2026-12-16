@@ -24,6 +24,7 @@ on:
       - "data/registered_new.json"
       - "data/enrichment_approved.json"
       - "data/candidates.jsonl"
+      - "data/price_history.jsonl"
       - "static/**"
       - "optimized_images/**"
       - ".github/workflows/deploy.yml"

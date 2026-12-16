@@ -53,6 +53,14 @@ check("자체 제보 페이지 (구글 설문지 없음)", "feedbackRoot" in rep
       and "docs.google.com/forms" not in report and "docs.google.com/forms" not in shiro)
 check("상세에서 제보 자동 연결", "../report.html?uid=1401" in shiro)
 check("feedback.js 게시본 포함", (DIST / "assets" / "feedback.js").exists())
+price_hist = [json.loads(l) for l in
+              (ROOT / "data" / "price_history.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+check("가격 이력 초기 포인트 전 항목", len({r["uid"] for r in price_hist}) == 2772
+      and all(r["price"] > 0 and r["source"] for r in price_hist),
+      f"{len(price_hist)}개 포인트")
+check("상세 가격 그래프 섹션", "가격 변동" in shiro and "data-price-chart" in shiro
+      and "assets/price-chart.js" in shiro)
+check("price-chart.js 게시본 포함", (DIST / "assets" / "price-chart.js").exists())
 check("canonical 도메인 통일", "https://bosswise.github.io/figure-DB/figures/1401.html" in shiro
       and "figure-museum.co.kr" not in shiro)
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
