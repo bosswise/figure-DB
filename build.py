@@ -175,6 +175,109 @@ def adult_gate_html(it):
             '<button class="btn primary" type="button" id="adultConfirm">성인입니다</button>'
             '<a class="btn" href="../index.html#collection">목록으로 돌아가기</a></div>')
 
+# --- 이름 풀네임/별칭 (docs/name_policy.md) ---
+# character는 짧은 원본명(예: 트리나), real_name은 풀 이름(예: 승리의여신니케 트리나 하나비).
+# 표시 제목은 display_name(풀 이름)을 쓰고, 짧은 원본명·영문명·검색 키워드는 aliases로
+# 남겨 짧게 검색해도 찾을 수 있게 한다. 확실하지 않은 버전/특전 표기는 지어내지 않는다.
+SERIES_KO = {"NIKKE": "승리의 여신: 니케", "하츠네미쿠": "보컬로이드 하츠네미쿠"}
+MAKER_KO = {"GOODSMILE": "굿스마일", "Max Factory": "맥스팩토리", "FuRyu": "후류",
+            "FREEing": "프링", "Hobby-sakura": "하비사쿠라", "Hanabee": "하나비",
+            "Flare": "플레어", "Medicos": "메디코스", "AMAKUNI": "아마쿠니",
+            "Union Creative": "유니온 크리에이티브", "Trieagles studio": "트라이이글스",
+            "Design COCO": "디자인코코", "GNFTOYZ": "GNF토이즈", "TAITO": "타이토",
+            "SEGA": "세가", "KAIYODO": "카이요도", "Alter": "알터", "APEX": "에이펙스"}
+
+def load_name_overrides():
+    p = ROOT / "data" / "name_overrides.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    ov = data.get("overrides", data) if isinstance(data, dict) else {}
+    return {int(k): v for k, v in ov.items()}
+
+NAME_OVERRIDES = load_name_overrides()
+
+def normalize_display_name(name):
+    n = re.sub(r"\s+", " ", clean(name))
+    n = n.replace("승리의여신니케", "승리의 여신: 니케").replace("승리의 여신 니케", "승리의 여신: 니케")
+    n = n.replace("누아루", "누아르").replace("하이퍼바디", "하이퍼 바디")
+    n = re.sub(r"\s+ver\.?$", " ver.", n, flags=re.I)
+    return n.strip()
+
+def _compact(s):
+    return re.sub(r"[\s\-_:·./()\[\]]+", "", str(s or "")).casefold()
+
+def derive_full_name(it):
+    ov = NAME_OVERRIDES.get(it.get("uid")) or {}
+    if ov.get("full_name"):
+        return normalize_display_name(ov["full_name"]), "override"
+    char, real = clean(it.get("character")), clean(it.get("real_name"))
+    base, basis = char, "character"
+    if real and len(real) >= len(char):
+        base, basis = real, "real_name"
+    base = normalize_display_name(base)
+    maker_ko = MAKER_KO.get(clean(it.get("manufacturer")), "")
+    # real_name을 골라 판형/제조사 표기가 빠졌으면 캐릭터명에 있던 표기만 되붙인다.
+    if basis == "real_name":
+        for edition in ("디럭스판", "통상판", "일반판", "호화판"):
+            if edition in char and edition not in base:
+                base = f"{edition} {base}"
+        for token in (maker_ko, "엔소토이즈", "루미너스박스", "GNF"):
+            if token and token in char and token not in base:
+                base = f"{base} {token}"
+    series = clean(it.get("series"))
+    series_ko = SERIES_KO.get(series, series)
+    # 시리즈 맥락이 빠진 짧은 이름에는 시리즈를 앞에 붙인다 (예: 길로틴 -> 승리의 여신: 니케 길로틴 후류)
+    if series_ko and _compact(series_ko) not in _compact(base) and "니케" not in base \
+            and "미쿠" not in base and len(base) < 18 \
+            and not base.startswith(("넨도로이드", "피그마", "figma")):
+        if re.search(r"[가-힣]", series_ko) and "(" not in series_ko:
+            base = f"{series_ko} {base}"
+            basis += "+series"
+            if maker_ko and maker_ko not in base:
+                base = f"{base} {maker_ko}"
+    return base, basis
+
+def derive_names(items):
+    for it in items:
+        full, basis = derive_full_name(it)
+        it["full_name"] = full
+        it["name_basis"] = basis
+    counts = Counter(it["full_name"] for it in items)
+    for it in items:
+        display = it["full_name"]
+        if counts[display] > 1:
+            maker = MAKER_KO.get(clean(it.get("manufacturer")), clean(it.get("manufacturer")))
+            pos = POS_LABEL.get(it.get("position"), clean(it.get("position")))
+            parts = [x for x in [maker, pos] if x and _compact(x) not in _compact(display)
+                     and not (x == "굿스마일" and display.startswith(("넨도로이드", "피그마")))]
+            if parts:
+                display = f"{display} ({' · '.join(parts)})"
+        it["display_name"] = display
+    # 그래도 이름이 완전히 같은 항목은 중복 행 후보라 제목에 번호를 붙이지 않고
+    # 카드/상세의 No. 표기로 구분하며, 검수 목록(data/name_audit_*.json)에 남긴다.
+        ov = NAME_OVERRIDES.get(it.get("uid")) or {}
+        aliases = []
+        for cand in [it.get("character"), it.get("real_name"), it["full_name"],
+                     it["display_name"], it.get("english_name"), it.get("search_keyword"),
+                     it.get("series"), it.get("manufacturer"),
+                     MAKER_KO.get(clean(it.get("manufacturer")), "")] + list(ov.get("aliases") or []):
+            cand = clean(cand)
+            if cand and cand not in aliases:
+                aliases.append(cand)
+            compact = cand.replace(" ", "")
+            if compact and compact != cand and compact not in aliases:
+                aliases.append(compact)
+        if "니케" in it["full_name"]:
+            for extra in ["승리의여신니케", "니케", "NIKKE"]:
+                if extra not in aliases:
+                    aliases.append(extra)
+        it["aliases"] = aliases
+    return items
+
 # 가격 이력: scripts/collect_price_history.py가 매일 쌓는 관측 포인트.
 # 상세 페이지에는 무료 공개 구간(최근 PRICE_FREE_DAYS일)만 심고,
 # 전체 이력은 프리미엄 회원이 Supabase price_history에서 불러온다(schema4.sql).
@@ -417,6 +520,7 @@ def load_rows(args):
             "_affiliate_link": clean(d["affiliate_link"]),
             "_mania_price_raw": clean(d["mania_price_raw"]),
         })
+    derive_names(items)
     for it in items:
         classify_adult(it)
     return header, items
@@ -735,7 +839,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     base = cfg["canonical_base"].rstrip("/")
     canonical = f"{base}/figures/{it['uid']}.html"
     img_base = cfg["image_base_detail"]
-    title = it["character"]
+    title = it.get("display_name") or it["character"]
     avail = it.get("available_images", it["images"])
     ext = it.get("external_images") or []
     og_img = (f"{base}/images/full/{Path(avail[0]).stem}.webp" if avail else (ext[0] if ext else ""))
@@ -785,6 +889,10 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
             ("기록가", f'{esc(price)} <span class="note">(발매/기록 가격이며 실시간 시세가 아닙니다)</span>'),
             ("발매일", esc(it["release_date"] or "미기록")),
             ("영문명", esc(it["english_name"]))]
+    if it.get("full_name") and it["full_name"] != title:
+        rows.append(("풀 이름", esc(it["full_name"])))
+    if it.get("character") and it["character"] != title:
+        rows.append(("짧은 이름·별칭", esc(it["character"])))
     if it["limited"]:
         rows.append(("한정판", "예"))
     if it["donor"] and it["donor"] != "(익명)":
@@ -800,13 +908,13 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     related = "".join(
         f'<a class="card{" adult" if x.get("adult") else ""}" href="{x["uid"]}.html"><span class="matte">'
         f'<span class="pos">{esc(POS_LABEL.get(x["position"], x["position"]))}</span>'
-        + (f'<img loading="lazy" src="{esc(thumb_base + Path(x.get("available_images", x["images"])[0]).stem + ".webp")}" alt="{esc(x["character"])}">'
+        + (f'<img loading="lazy" src="{esc(thumb_base + Path(x.get("available_images", x["images"])[0]).stem + ".webp")}" alt="{esc(x.get("display_name") or x["character"])}">'
            if x.get("available_images", x["images"]) else
-           (f'<img loading="lazy" src="{esc(x["external_images"][0])}" alt="{esc(x["character"])}" referrerpolicy="no-referrer">'
+           (f'<img loading="lazy" src="{esc(x["external_images"][0])}" alt="{esc(x.get("display_name") or x["character"])}" referrerpolicy="no-referrer">'
             if x.get("external_images") else '<span class="noimg">이미지 준비 중</span>'))
         + new_badge_html(x) + adult_badge_html(x)
         + f'</span><span class="body"><span class="meta-row"><span class="no">No.{x["uid"]}</span>'
-          f'<span>{esc(x["series"])}</span></span><h4>{esc(x["character"])}</h4>'
+          f'<span>{esc(x["series"])}</span></span><h4>{esc(x.get("display_name") or x["character"])}</h4>'
           f'<span class="maker">{esc(x["manufacturer"])} · {esc(CAT_LABEL.get(x["category"], x["category"]))}</span>'
           f'<span class="price-row"><span class="price">'
           f'{f"{x["original_price"]:,}원" if x["original_price"] is not None else "미기록"}<small>기록가</small></span>'
@@ -835,7 +943,8 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     if it["manufacturer"]:
         product_ld["brand"] = {"@type": "Brand", "name": it["manufacturer"]}
     if og_img and not it.get("adult"): product_ld["image"] = og_img
-    if it["english_name"]: product_ld["alternateName"] = it["english_name"]
+    alt_names = [a for a in it.get("aliases", []) if a != title]
+    if alt_names: product_ld["alternateName"] = alt_names[:8]
     if re.match(r"^\d{4}-\d{2}-\d{2}$", it["release_date"] or ""):
         product_ld["releaseDate"] = it["release_date"]
     # 기록가는 판매가가 아니므로 offers(가격·재고)는 넣지 않는다.
@@ -926,7 +1035,7 @@ def index_page(cfg, items):
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>샐러맨더 — 피규어 아카이브 | 넨도로이드·피그마·스케일 피규어 정보</title>
-{seo_head(cfg, "샐러맨더 — 피규어 아카이브", f"넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·기록가를 모아 둔 아카이브. 오늘 발표된 신제품 정보도 함께 봅니다.", cfg["canonical_base"].rstrip("/") + "/", "website", (cfg["canonical_base"].rstrip("/") + "/" + hero_img) if hero_img else "", hero["character"] if hero else "샐러맨더 — 피규어 아카이브")}
+{seo_head(cfg, "샐러맨더 — 피규어 아카이브", f"넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·기록가를 모아 둔 아카이브. 오늘 발표된 신제품 정보도 함께 봅니다.", cfg["canonical_base"].rstrip("/") + "/", "website", (cfg["canonical_base"].rstrip("/") + "/" + hero_img) if hero_img else "", (hero.get("display_name") or hero["character"]) if hero else "샐러맨더 — 피규어 아카이브")}
 {json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": "샐러맨더 — 피규어 아카이브", "url": cfg["canonical_base"].rstrip("/") + "/", "inLanguage": "ko-KR"})}
 {FONT_LINKS}
 <link rel="stylesheet" href="assets/style.css">
@@ -951,10 +1060,10 @@ def index_page(cfg, items):
 </p>
 </div>
 <div class="hero-figure" id="heroFigure">
-<div class="frame"><img id="heroImg" src="{esc(hero_img)}" alt="{esc(hero['character'] if hero else '')}"></div>
+<div class="frame"><img id="heroImg" src="{esc(hero_img)}" alt="{esc((hero.get('display_name') or hero['character']) if hero else '')}"></div>
 <div class="caption">
 <span class="eyebrow">오늘의 소장품</span>
-<h2 id="heroName">{esc(hero['character'] if hero else '')}</h2>
+<h2 id="heroName">{esc((hero.get('display_name') or hero['character']) if hero else '')}</h2>
 <span class="no" id="heroNo">No.{hero['uid'] if hero else ''}</span> · <span id="heroSeries">{esc(hero['series'] if hero else '')}</span>
 <dl>
 <dt>제조사</dt><dd id="heroMaker">{esc(hero['manufacturer'] if hero else '')}</dd>
@@ -1115,7 +1224,7 @@ def card_html(it, prefix):
     thumb_base = prefix + "images/thumb/"
     avail = it.get("available_images", it["images"])
     if avail:
-        img = f'<img loading="lazy" src="{esc(thumb_base + Path(avail[0]).stem + ".webp")}" alt="{esc(it["character"])}">'
+        img = f'<img loading="lazy" src="{esc(thumb_base + Path(avail[0]).stem + ".webp")}" alt="{esc(it.get("display_name") or it["character"])}">'
     elif it.get("external_images"):
         img = f'<img loading="lazy" src="{esc(it["external_images"][0])}" alt="{esc(it["character"])}" referrerpolicy="no-referrer">'
     else:
@@ -1125,7 +1234,7 @@ def card_html(it, prefix):
             f'<span class="pos">{esc(POS_LABEL.get(it["position"], it["position"]))}</span>{img}'
             f'{new_badge_html(it)}{adult_badge_html(it)}</span><span class="body">'
             f'<span class="meta-row"><span class="no">No.{it["uid"]}</span><span>{esc(it["series"])}</span></span>'
-            f'<h4>{esc(it["character"])}</h4>'
+            f'<h4>{esc(it.get("display_name") or it["character"])}</h4>'
             f'<span class="maker">{esc(it["manufacturer"])} · {esc(CAT_LABEL.get(it["category"], it["category"]))}</span>'
             f'<span class="price-row"><span class="price">{price}<small>기록가</small></span>'
             f'<span class="year">{it["year"] or "연도 미기록"}</span></span></span></a>')
@@ -1182,7 +1291,7 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
           "name": f"{display} 피규어", "numberOfItems": len(lst),
           "itemListElement": [{"@type": "ListItem", "position": n + 1,
                                "url": cfg["canonical_base"].rstrip("/") + f"/figures/{x['uid']}.html",
-                               "name": x["character"]} for n, x in enumerate(shown[:30])]})}"""
+                               "name": x.get("display_name") or x["character"]} for n, x in enumerate(shown[:30])]})}"""
     return simple_page(cfg, total, f"{display} 피규어", body,
         path=f"browse/{kind}/{browse_slug(kind, value)}.html", prefix=prefix,
         description=f"{display} 피규어 {len(lst)}점 목록 — 넨도로이드·피그마·스케일 피규어의 발매일, 기록가, 사진 정보")

@@ -149,5 +149,21 @@ check("목록 JS 성인 블러+배지",
 check("성인 CSS 블러", "blur(18px)" in (DIST / "assets" / "style.css").read_text(encoding="utf-8"))
 check("성인식 오탐 제외", not by_uid[1782].get("adult") and not by_uid[1783].get("adult"))
 
+# 이름 풀네임/별칭 (docs/name_policy.md)
+check("전 항목 display_name·aliases 존재",
+      all(it.get("display_name") and it.get("aliases") for it in items))
+check("트리나 풀 이름 표시", "승리의 여신: 니케 트리나" in by_uid[21]["display_name"]
+      and "트리나" in by_uid[21]["aliases"], by_uid[21]["display_name"])
+trina_page = (DIST / "figures" / "21.html").read_text(encoding="utf-8")
+check("트리나 상세 제목 풀 이름", "하나비 1/6 승리의 여신: 니케 트리나 (일반판)" in trina_page)
+check("짧은 이름 앨리스 풀 이름화", by_uid[1]["display_name"].startswith("승리의 여신: 니케 앨리스")
+      and "앨리스" in by_uid[1]["aliases"], by_uid[1]["display_name"])
+check("시리즈 빠진 이름 보강 (길로틴)", by_uid[105]["display_name"] == "승리의 여신: 니케 길로틴 후류",
+      by_uid[105]["display_name"])
+check("숫자 붙은 이상 표기 제거", all(not any(ch.isdigit() for ch in by_uid[u]["display_name"].split()[-1])
+      or by_uid[u]["display_name"].split()[-1] in ("ver.",) for u in (47, 50))
+      and "4193" not in by_uid[47]["display_name"] and "7450" not in by_uid[50]["display_name"])
+check("검색 별칭 코드 존재", "aliases" in (DIST / "assets" / "app.js").read_text(encoding="utf-8"))
+
 print("\n결과:", "전부 통과" if not fails else f"실패 {len(fails)}개: {fails}")
 sys.exit(1 if fails else 0)

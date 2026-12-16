@@ -1,0 +1,1810 @@
+{
+ "date": "2026-12-16",
+ "total": 2772,
+ "summary": {
+  "full_name_applied": 142,
+  "display_changed_total": 437,
+  "duplicate_display_groups": 109,
+  "duplicate_display_items": 228
+ },
+ "changed": [
+  {
+   "uid": 1,
+   "before": "앨리스",
+   "after": "승리의 여신: 니케 앨리스 프라모델 엑스플러스",
+   "full_name": "승리의 여신: 니케 앨리스 프라모델 엑스플러스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2,
+   "before": "미하라 본딩 체인",
+   "after": "승리의 여신: 니케 미하라 본딩체인 애니기프트",
+   "full_name": "승리의 여신: 니케 미하라 본딩체인 애니기프트",
+   "basis": "real_name"
+  },
+  {
+   "uid": 3,
+   "before": "프리바티",
+   "after": "피그마 676 승리의 여신: 니케 프리바티",
+   "full_name": "피그마 676 승리의 여신: 니케 프리바티",
+   "basis": "real_name"
+  },
+  {
+   "uid": 4,
+   "before": "도로시",
+   "after": "승리의 여신: 니케 도로시 하비사쿠라",
+   "full_name": "승리의 여신: 니케 도로시 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 5,
+   "before": "라피 레드후드 레드플레이버",
+   "after": "승리의 여신: 니케 라피 레드후드 레드플레이버 ver. 하비사쿠라",
+   "full_name": "승리의 여신: 니케 라피 레드후드 레드플레이버 ver. 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 6,
+   "before": "블랑 백묘",
+   "after": "승리의 여신: 니케 블랑 백묘 ver. Stargazer",
+   "full_name": "승리의 여신: 니케 블랑 백묘 ver. Stargazer",
+   "basis": "real_name"
+  },
+  {
+   "uid": 7,
+   "before": "누아루 흑묘",
+   "after": "승리의 여신: 니케 누아르 흑묘 ver. Stargazer",
+   "full_name": "승리의 여신: 니케 누아르 흑묘 ver. Stargazer",
+   "basis": "real_name"
+  },
+  {
+   "uid": 8,
+   "before": "D 킬러와이프",
+   "after": "누들스토퍼 승리의 여신: 니케 D 킬러와이프 후류",
+   "full_name": "누들스토퍼 승리의 여신: 니케 D 킬러와이프 후류",
+   "basis": "real_name"
+  },
+  {
+   "uid": 9,
+   "before": "미하라 페인이터",
+   "after": "승리의 여신: 니케 미하라 페인이터",
+   "full_name": "승리의 여신: 니케 미하라 페인이터",
+   "basis": "real_name"
+  },
+  {
+   "uid": 10,
+   "before": "레드후드 넌센스레드",
+   "after": "승리의 여신: 니케 레드후드 넌센스레드 ver. (굿스마일 · 스케일)",
+   "full_name": "승리의 여신: 니케 레드후드 넌센스레드 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 11,
+   "before": "신데렐라",
+   "after": "승리의 여신: 니케 신데렐라 하비사쿠라",
+   "full_name": "승리의 여신: 니케 신데렐라 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 12,
+   "before": "라피 레드후드",
+   "after": "승리의 여신: 니케 라피 레드후드 하비사쿠라",
+   "full_name": "승리의 여신: 니케 라피 레드후드 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 13,
+   "before": "마스트",
+   "after": "승리의 여신: 니케 마스트 메디코스",
+   "full_name": "승리의 여신: 니케 마스트 메디코스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 14,
+   "before": "홍련 레이서즈하이",
+   "after": "승리의 여신: 니케 홍련 레이서즈하이 ver.",
+   "full_name": "승리의 여신: 니케 홍련 레이서즈하이 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 15,
+   "before": "헬름 샹들리에 라이트",
+   "after": "승리의 여신: 니케 헬름 샹들리에 라이트 맥스팩토리",
+   "full_name": "승리의 여신: 니케 헬름 샹들리에 라이트 맥스팩토리",
+   "basis": "real_name"
+  },
+  {
+   "uid": 16,
+   "before": "홍련 흑영",
+   "after": "승리의 여신: 니케 홍련 흑영 굿스마일",
+   "full_name": "승리의 여신: 니케 홍련 흑영 굿스마일",
+   "basis": "real_name"
+  },
+  {
+   "uid": 17,
+   "before": "폴크방",
+   "after": "승리의 여신: 니케 폴크방 모이스트래빗 아마쿠니",
+   "full_name": "승리의 여신: 니케 폴크방 모이스트래빗 아마쿠니",
+   "basis": "real_name"
+  },
+  {
+   "uid": 18,
+   "before": "메이든 언더더썬",
+   "after": "승리의 여신: 니케 메이든 언더더썬 유니",
+   "full_name": "승리의 여신: 니케 메이든 언더더썬 유니",
+   "basis": "real_name"
+  },
+  {
+   "uid": 19,
+   "before": "메어리 메디컬래빗",
+   "after": "승리의 여신: 니케 메어리 메디컬래빗 플레어",
+   "full_name": "승리의 여신: 니케 메어리 메디컬래빗 플레어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 20,
+   "before": "D 킬러와이프 시크릿 파티 클리너",
+   "after": "승리의 여신: 니케 D:킬러와이프 시크릿 파티 클리너 프링",
+   "full_name": "승리의 여신: 니케 D:킬러와이프 시크릿 파티 클리너 프링",
+   "basis": "real_name"
+  },
+  {
+   "uid": 21,
+   "before": "트리나",
+   "after": "하나비 1/6 승리의 여신: 니케 트리나 (일반판)",
+   "full_name": "하나비 1/6 승리의 여신: 니케 트리나 (일반판)",
+   "basis": "override"
+  },
+  {
+   "uid": 22,
+   "before": "로산나 시크오션",
+   "after": "승리의 여신: 니케 로산나 시크오션 ver.",
+   "full_name": "승리의 여신: 니케 로산나 시크오션 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 23,
+   "before": "메이든",
+   "after": "승리의 여신: 니케 메이든",
+   "full_name": "승리의 여신: 니케 메이든",
+   "basis": "real_name"
+  },
+  {
+   "uid": 24,
+   "before": "신데렐라 유리공주",
+   "after": "승리의 여신: 니케 신데렐라 유리공주",
+   "full_name": "승리의 여신: 니케 신데렐라 유리공주",
+   "basis": "real_name"
+  },
+  {
+   "uid": 25,
+   "before": "그레이브 뷰티풀유",
+   "after": "승리의 여신: 니케 그레이브 뷰티풀유 하비사쿠라",
+   "full_name": "승리의 여신: 니케 그레이브 뷰티풀유 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 26,
+   "before": "라피 레드후드 플레어",
+   "after": "승리의 여신: 니케 라피 레드후드 플레어",
+   "full_name": "승리의 여신: 니케 라피 레드후드 플레어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 27,
+   "before": "유메미라이즈 앨리스",
+   "after": "유메미라이즈 승리의 여신: 니케 앨리스 세가",
+   "full_name": "유메미라이즈 승리의 여신: 니케 앨리스 세가",
+   "basis": "real_name"
+  },
+  {
+   "uid": 28,
+   "before": "신데렐라",
+   "after": "후류 누들스토퍼 승리의 여신: 니케 신데렐라",
+   "full_name": "후류 누들스토퍼 승리의 여신: 니케 신데렐라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 29,
+   "before": "프리바티 언카인드메이드",
+   "after": "승리의 여신: 니케 프리바티 언카인드메이드 ver.",
+   "full_name": "승리의 여신: 니케 프리바티 언카인드메이드 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 30,
+   "before": "앨리스 원더랜드바니",
+   "after": "승리의 여신: 니케 앨리스 원더랜드바니 ver.",
+   "full_name": "승리의 여신: 니케 앨리스 원더랜드바니 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 31,
+   "before": "소다 트윙클링 바니",
+   "after": "승리의 여신: 니케 소다 트윙클링 바니 알터",
+   "full_name": "승리의 여신: 니케 소다 트윙클링 바니 알터",
+   "basis": "real_name"
+  },
+  {
+   "uid": 32,
+   "before": "앨리스 원더랜드 바니",
+   "after": "하이퍼 바디 승리의 여신: 니케 앨리스 원더랜드 바니",
+   "full_name": "하이퍼 바디 승리의 여신: 니케 앨리스 원더랜드 바니",
+   "basis": "real_name"
+  },
+  {
+   "uid": 33,
+   "before": "피그마 665 모더니아 세컨드어펙션",
+   "after": "피그마 665 승리의 여신: 니케 모더니아 세컨드어펙션",
+   "full_name": "피그마 665 승리의 여신: 니케 모더니아 세컨드어펙션",
+   "basis": "real_name"
+  },
+  {
+   "uid": 34,
+   "before": "노이즈 클래식디바",
+   "after": "승리의 여신: 니케 노이즈 클래식디바 HATSU WEKLIN",
+   "full_name": "승리의 여신: 니케 노이즈 클래식디바 HATSU WEKLIN",
+   "basis": "real_name"
+  },
+  {
+   "uid": 35,
+   "before": "엠마 오피스테라피",
+   "after": "승리의 여신: 니케 엠마 오피스테라피 후류",
+   "full_name": "승리의 여신: 니케 엠마 오피스테라피 후류",
+   "basis": "real_name"
+  },
+  {
+   "uid": 36,
+   "before": "리틀머메이드 어비스플라워",
+   "after": "승리의 여신: 니케 리틀머메이드 어비스플라워 하비사쿠라",
+   "full_name": "승리의 여신: 니케 리틀머메이드 어비스플라워 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 37,
+   "before": "블랑",
+   "after": "승리의 여신: 니케 블랑 하비사쿠라",
+   "full_name": "승리의 여신: 니케 블랑 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 38,
+   "before": "누아르",
+   "after": "승리의 여신: 니케 누아르 하비사쿠라",
+   "full_name": "승리의 여신: 니케 누아르 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 39,
+   "before": "마스트 파이레츠하트",
+   "after": "승리의 여신: 니케 마스트 파이레츠하트 아마쿠니",
+   "full_name": "승리의 여신: 니케 마스트 파이레츠하트 아마쿠니",
+   "basis": "real_name"
+  },
+  {
+   "uid": 40,
+   "before": "이스케이프 퀸",
+   "after": "승리의 여신: 니케 퀀시 이스케이프 퀸 굿스마일",
+   "full_name": "승리의 여신: 니케 퀀시 이스케이프 퀸 굿스마일",
+   "basis": "real_name"
+  },
+  {
+   "uid": 41,
+   "before": "도로시 노스텔지어",
+   "after": "승리의 여신: 니케 도로시 노스텔지어 ver.",
+   "full_name": "승리의 여신: 니케 도로시 노스텔지어 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 42,
+   "before": "앨리스원더랜드 바니",
+   "after": "승리의 여신: 니케 앨리스 원더랜드 바니 프링",
+   "full_name": "승리의 여신: 니케 앨리스 원더랜드 바니 프링",
+   "basis": "real_name"
+  },
+  {
+   "uid": 43,
+   "before": "홍련",
+   "after": "피그마 640 승리의 여신: 니케 홍련",
+   "full_name": "피그마 640 승리의 여신: 니케 홍련",
+   "basis": "real_name"
+  },
+  {
+   "uid": 44,
+   "before": "628앨리스",
+   "after": "피그마 628 승리의 여신: 니케 앨리스",
+   "full_name": "피그마 628 승리의 여신: 니케 앨리스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 45,
+   "before": "홍련 흑영 GNF",
+   "after": "승리의 여신: 니케 홍련 흑영 GNF",
+   "full_name": "승리의 여신: 니케 홍련 흑영 GNF",
+   "basis": "real_name"
+  },
+  {
+   "uid": 46,
+   "before": "모더니아 세컨드어펙션",
+   "after": "승리의 여신: 니케 모더니아 세컨드어펙션 굿스마일",
+   "full_name": "승리의 여신: 니케 모더니아 세컨드어펙션 굿스마일",
+   "basis": "real_name"
+  },
+  {
+   "uid": 47,
+   "before": "신데렐라4193",
+   "after": "승리의 여신: 니케 신데렐라 맥스팩토리",
+   "full_name": "승리의 여신: 니케 신데렐라 맥스팩토리",
+   "basis": "real_name"
+  },
+  {
+   "uid": 48,
+   "before": "마르차나 스쿨데이즈",
+   "after": "승리의 여신: 니케 마르차나 스쿨데이즈 ver.",
+   "full_name": "승리의 여신: 니케 마르차나 스쿨데이즈 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 49,
+   "before": "앨리스 원더랜드바니",
+   "after": "승리의 여신: 니케 앨리스 원더랜드바니 플레어",
+   "full_name": "승리의 여신: 니케 앨리스 원더랜드바니 플레어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 50,
+   "before": "홍련7450",
+   "after": "승리의 여신: 니케 홍련 굿스마일",
+   "full_name": "승리의 여신: 니케 홍련 굿스마일",
+   "basis": "real_name"
+  },
+  {
+   "uid": 51,
+   "before": "클레이",
+   "after": "승리의 여신: 니케 클레이 플레어",
+   "full_name": "승리의 여신: 니케 클레이 플레어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 52,
+   "before": "신데렐라Hyper Body",
+   "after": "하이퍼 바디 승리의 여신: 니케 신데렐라",
+   "full_name": "하이퍼 바디 승리의 여신: 니케 신데렐라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 53,
+   "before": "메어리 베이갓데스",
+   "after": "승리의 여신: 니케 메어리 베이갓데스 리버스스튜디오",
+   "full_name": "승리의 여신: 니케 메어리 베이갓데스 리버스스튜디오",
+   "basis": "real_name"
+  },
+  {
+   "uid": 54,
+   "before": "베이",
+   "after": "승리의 여신: 니케 배이 플레어",
+   "full_name": "승리의 여신: 니케 배이 플레어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 55,
+   "before": "D 킬러와이프 엔소토이즈",
+   "after": "승리의 여신: 니케 D 킬러와이프 엔소토이즈",
+   "full_name": "승리의 여신: 니케 D 킬러와이프 엔소토이즈",
+   "basis": "real_name"
+  },
+  {
+   "uid": 56,
+   "before": "클레이",
+   "after": "승리의 여신: 니케 클레이",
+   "full_name": "승리의 여신: 니케 클레이",
+   "basis": "real_name"
+  },
+  {
+   "uid": 57,
+   "before": "이사벨 허니문 파티",
+   "after": "승리의 여신: 니케 이사벨 허니문 파티 ver. (하비사쿠라 · 스케일)",
+   "full_name": "승리의 여신: 니케 이사벨 허니문 파티 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 58,
+   "before": "배이",
+   "after": "승리의 여신: 니케 베이",
+   "full_name": "승리의 여신: 니케 베이",
+   "basis": "real_name"
+  },
+  {
+   "uid": 59,
+   "before": "앨리스",
+   "after": "승리의 여신: 니케 앨리스",
+   "full_name": "승리의 여신: 니케 앨리스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 60,
+   "before": "아니스",
+   "after": "하이퍼 바디 승리의 여신: 니케 아니스",
+   "full_name": "하이퍼 바디 승리의 여신: 니케 아니스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 61,
+   "before": "네로",
+   "after": "승리의 여신: 니케 네로 플레어",
+   "full_name": "승리의 여신: 니케 네로 플레어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 62,
+   "before": "모더니아 퍼스트어펙션",
+   "after": "승리의 여신: 니케 모더니아 퍼스트어펙션 맥스팩토리",
+   "full_name": "승리의 여신: 니케 모더니아 퍼스트어펙션 맥스팩토리",
+   "basis": "real_name"
+  },
+  {
+   "uid": 63,
+   "before": "크라운 네이키드 킹",
+   "after": "승리의 여신: 니케 크라운 네이키드 킹 ver.",
+   "full_name": "승리의 여신: 니케 크라운 네이키드 킹 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 64,
+   "before": "블랑 백묘",
+   "after": "승리의 여신: 니케 블랑 백묘 ver.",
+   "full_name": "승리의 여신: 니케 블랑 백묘 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 65,
+   "before": "신데렐라 쿼터스케일",
+   "after": "승리의 여신: 니케 신데렐라 쿼터스케일 하비사쿠라",
+   "full_name": "승리의 여신: 니케 신데렐라 쿼터스케일 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 66,
+   "before": "누아르 흑묘",
+   "after": "승리의 여신: 니케 누아르 흑묘 ver.",
+   "full_name": "승리의 여신: 니케 누아르 흑묘 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 67,
+   "before": "라푼젤 루미너스박스",
+   "after": "승리의 여신: 니케 라푼젤 루미너스박스",
+   "full_name": "승리의 여신: 니케 라푼젤 루미너스박스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 68,
+   "before": "이사벨",
+   "after": "승리의 여신: 니케 이사벨 허니문 파티 ver. (Otaku Toys · 스케일)",
+   "full_name": "승리의 여신: 니케 이사벨 허니문 파티 ver.",
+   "basis": "real_name+series"
+  },
+  {
+   "uid": 69,
+   "before": "레드후드 넌센스레드 ver. 쿼터스케일",
+   "after": "승리의 여신: 니케 레드후드 넌센스레드 ver. (하비사쿠라 · 스케일)",
+   "full_name": "승리의 여신: 니케 레드후드 넌센스레드 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 70,
+   "before": "퀀시",
+   "after": "승리의 여신: 니케 퀀시",
+   "full_name": "승리의 여신: 니케 퀀시",
+   "basis": "real_name"
+  },
+  {
+   "uid": 71,
+   "before": "디럭스판 신데렐라 쿼터스케일",
+   "after": "디럭스판 승리의 여신: 니케 신데렐라 쿼터스케일 하비사쿠라",
+   "full_name": "디럭스판 승리의 여신: 니케 신데렐라 쿼터스케일 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 72,
+   "before": "모더니아",
+   "after": "승리의 여신: 니케 모더니아",
+   "full_name": "승리의 여신: 니케 모더니아",
+   "basis": "real_name"
+  },
+  {
+   "uid": 73,
+   "before": "레드후드",
+   "after": "하이퍼 바디 승리의 여신: 니케 레드후드",
+   "full_name": "하이퍼 바디 승리의 여신: 니케 레드후드",
+   "basis": "real_name"
+  },
+  {
+   "uid": 74,
+   "before": "라피",
+   "after": "승리의 여신: 니케 라피 트라이이글스",
+   "full_name": "승리의 여신: 니케 라피 트라이이글스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 75,
+   "before": "모더니아 퍼스트어펙션",
+   "after": "승리의 여신: 니케 모더니아 퍼스트어펙션 스네일쉘",
+   "full_name": "승리의 여신: 니케 모더니아 퍼스트어펙션 스네일쉘",
+   "basis": "real_name"
+  },
+  {
+   "uid": 76,
+   "before": "프리바티 트라이이글스",
+   "after": "승리의 여신: 니케 프리바티 트라이이글스",
+   "full_name": "승리의 여신: 니케 프리바티 트라이이글스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 77,
+   "before": "아니스 스파클링 서머",
+   "after": "승리의 여신: 니케 아니스 스파클링 서머 굿스마일",
+   "full_name": "승리의 여신: 니케 아니스 스파클링 서머 굿스마일",
+   "basis": "real_name"
+  },
+  {
+   "uid": 78,
+   "before": "루피 럭셔리 래빗",
+   "after": "승리의 여신: 니케 루피 럭셔리 래빗 프링",
+   "full_name": "승리의 여신: 니케 루피 럭셔리 래빗 프링",
+   "basis": "real_name"
+  },
+  {
+   "uid": 79,
+   "before": "디럭스판 도로시",
+   "after": "디럭스판 승리의 여신: 니케 도로시 하비사쿠라",
+   "full_name": "디럭스판 승리의 여신: 니케 도로시 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 80,
+   "before": "헬름 아쿠아마린",
+   "after": "승리의 여신: 니케 헬름 아쿠아마린 프링",
+   "full_name": "승리의 여신: 니케 헬름 아쿠아마린 프링",
+   "basis": "real_name"
+  },
+  {
+   "uid": 81,
+   "before": "디럭스판 루피",
+   "after": "디럭스판 승리의 여신: 니케 루피 하비사쿠라",
+   "full_name": "디럭스판 승리의 여신: 니케 루피 하비사쿠라",
+   "basis": "real_name"
+  },
+  {
+   "uid": 82,
+   "before": "볼륨",
+   "after": "승리의 여신: 니케 볼륨 맥스팩토리",
+   "full_name": "승리의 여신: 니케 볼륨 맥스팩토리",
+   "basis": "real_name"
+  },
+  {
+   "uid": 83,
+   "before": "프리바티 언카인드메이드",
+   "after": "승리의 여신: 니케 프리바티 언카인드메이드 후류",
+   "full_name": "승리의 여신: 니케 프리바티 언카인드메이드 후류",
+   "basis": "real_name"
+  },
+  {
+   "uid": 84,
+   "before": "신데렐라 유리공주 데칼안구 ver.",
+   "after": "승리의 여신: 니케 신데렐라 유리공주 유리안구 ver.",
+   "full_name": "승리의 여신: 니케 신데렐라 유리공주 유리안구 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 85,
+   "before": "홍련 흑영 연화 ver",
+   "after": "승리의 여신: 니케 홍련 흑영 연화 ver.",
+   "full_name": "승리의 여신: 니케 홍련 흑영 연화 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 86,
+   "before": "레드후드",
+   "after": "승리의 여신: 니케 레드후드 플레어",
+   "full_name": "승리의 여신: 니케 레드후드 플레어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 87,
+   "before": "모더니아 세컨드어펙션",
+   "after": "승리의 여신: 니케 모더니아 세컨드어펙션 트라이이글스",
+   "full_name": "승리의 여신: 니케 모더니아 세컨드어펙션 트라이이글스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 88,
+   "before": "레드후드 넌센스레드",
+   "after": "후류 누들스토퍼 승리의 여신: 니케 레드후드 넌센스레드",
+   "full_name": "후류 누들스토퍼 승리의 여신: 니케 레드후드 넌센스레드",
+   "basis": "real_name"
+  },
+  {
+   "uid": 89,
+   "before": "헬름 샹들리에 라이트",
+   "after": "승리의 여신: 니케 헬름 샹들리에 라이트 트라이이글스",
+   "full_name": "승리의 여신: 니케 헬름 샹들리에 라이트 트라이이글스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 90,
+   "before": "유니",
+   "after": "후류 누들스토퍼 승리의 여신: 니케 유니",
+   "full_name": "후류 누들스토퍼 승리의 여신: 니케 유니",
+   "basis": "real_name"
+  },
+  {
+   "uid": 91,
+   "before": "도로시 노스텔지어 ver",
+   "after": "후류 누들스토퍼 승리의 여신: 니케 도로시 노스텔지어 ver.",
+   "full_name": "후류 누들스토퍼 승리의 여신: 니케 도로시 노스텔지어 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 92,
+   "before": "모더니아 퍼스트 어펙션 ver",
+   "after": "후류 누들스토퍼 승리의 여신: 니케 모더니아 퍼스트 어펙션 ver.",
+   "full_name": "후류 누들스토퍼 승리의 여신: 니케 모더니아 퍼스트 어펙션 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 93,
+   "before": "앨리스 스위트홈",
+   "after": "승리의 여신: 니케 앨리스 스위트홈 아마쿠니",
+   "full_name": "승리의 여신: 니케 앨리스 스위트홈 아마쿠니",
+   "basis": "real_name"
+  },
+  {
+   "uid": 94,
+   "before": "유메미라이즈 네로",
+   "after": "유메미라이즈 승리의 여신: 니케 네로",
+   "full_name": "유메미라이즈 승리의 여신: 니케 네로",
+   "basis": "real_name"
+  },
+  {
+   "uid": 95,
+   "before": "유메미라이즈 바이퍼",
+   "after": "유메미라이즈 승리의 여신: 니케 바이퍼",
+   "full_name": "유메미라이즈 승리의 여신: 니케 바이퍼",
+   "basis": "real_name"
+  },
+  {
+   "uid": 96,
+   "before": "크라운",
+   "after": "승리의 여신: 니케 크라운 티토이스튜디오",
+   "full_name": "승리의 여신: 니케 크라운 티토이스튜디오",
+   "basis": "real_name"
+  },
+  {
+   "uid": 97,
+   "before": "바이퍼 톡신 래빗",
+   "after": "승리의 여신: 니케 바이퍼 톡신 래빗 알터",
+   "full_name": "승리의 여신: 니케 바이퍼 톡신 래빗 알터",
+   "basis": "real_name"
+  },
+  {
+   "uid": 98,
+   "before": "라피 클래식 바캉스 ver",
+   "after": "승리의 여신: 니케 라피 클래식 바캉스 ver.",
+   "full_name": "승리의 여신: 니케 라피 클래식 바캉스 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 99,
+   "before": "디럭스판 사쿠라 흑야암행 ver",
+   "after": "디럭스판 승리의 여신: 니케 사쿠라 흑야암행 ver.",
+   "full_name": "디럭스판 승리의 여신: 니케 사쿠라 흑야암행 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 100,
+   "before": "테니톨 앨리스",
+   "after": "테니톨 승리의 여신: 니케 앨리스",
+   "full_name": "테니톨 승리의 여신: 니케 앨리스",
+   "basis": "real_name"
+  },
+  {
+   "uid": 101,
+   "before": "마리안",
+   "after": "승리의 여신: 니케 마리안 프링",
+   "full_name": "승리의 여신: 니케 마리안 프링",
+   "basis": "real_name"
+  },
+  {
+   "uid": 102,
+   "before": "시프티",
+   "after": "승리의 여신: 니케 시프티 HEARTSUM",
+   "full_name": "승리의 여신: 니케 시프티 HEARTSUM",
+   "basis": "real_name"
+  },
+  {
+   "uid": 103,
+   "before": "하이퍼바디모더니아",
+   "after": "승리의 여신: 니케 하이퍼 바디 모더니아",
+   "full_name": "승리의 여신: 니케 하이퍼 바디 모더니아",
+   "basis": "real_name"
+  },
+  {
+   "uid": 104,
+   "before": "아니스",
+   "after": "승리의 여신: 니케 아니스 프링",
+   "full_name": "승리의 여신: 니케 아니스 프링",
+   "basis": "real_name"
+  },
+  {
+   "uid": 105,
+   "before": "길로틴",
+   "after": "승리의 여신: 니케 길로틴 후류",
+   "full_name": "승리의 여신: 니케 길로틴 후류",
+   "basis": "character+series"
+  },
+  {
+   "uid": 106,
+   "before": "엠마",
+   "after": "승리의 여신: 니케 엠마 후류",
+   "full_name": "승리의 여신: 니케 엠마 후류",
+   "basis": "character+series"
+  },
+  {
+   "uid": 107,
+   "before": "앨리스 쿼터스케일",
+   "after": "승리의 여신: 니케 앨리스 쿼터스케일 트라이이글스",
+   "full_name": "승리의 여신: 니케 앨리스 쿼터스케일 트라이이글스",
+   "basis": "character+series"
+  },
+  {
+   "uid": 108,
+   "before": "마스트 로망틱메이드",
+   "after": "승리의 여신: 니케 마스트 로망틱메이드 하비사쿠라",
+   "full_name": "승리의 여신: 니케 마스트 로망틱메이드 하비사쿠라",
+   "basis": "character+series"
+  },
+  {
+   "uid": 109,
+   "before": "일레그 붐앤쇼크",
+   "after": "승리의 여신: 니케 일레그 붐앤쇼크 하비사쿠라",
+   "full_name": "승리의 여신: 니케 일레그 붐앤쇼크 하비사쿠라",
+   "basis": "character+series"
+  },
+  {
+   "uid": 110,
+   "before": "바이퍼",
+   "after": "승리의 여신: 니케 바이퍼 디자인코코",
+   "full_name": "승리의 여신: 니케 바이퍼 디자인코코",
+   "basis": "character+series"
+  },
+  {
+   "uid": 111,
+   "before": "길티 디스빌리프 웨이브",
+   "after": "승리의 여신: 니케 길티 디스빌리프 웨이브 GNF토이즈",
+   "full_name": "승리의 여신: 니케 길티 디스빌리프 웨이브 GNF토이즈",
+   "basis": "character+series"
+  },
+  {
+   "uid": 112,
+   "before": "루피 윈터쇼퍼",
+   "after": "승리의 여신: 니케 루피 윈터쇼퍼 맥스팩토리",
+   "full_name": "승리의 여신: 니케 루피 윈터쇼퍼 맥스팩토리",
+   "basis": "character+series"
+  },
+  {
+   "uid": 113,
+   "before": "MIKU WITH YOU",
+   "after": "보컬로이드 하츠네미쿠 MIKU WITH YOU 2025 후류",
+   "full_name": "보컬로이드 하츠네미쿠 MIKU WITH YOU 2025 후류",
+   "basis": "real_name"
+  },
+  {
+   "uid": 114,
+   "before": "패션 아웃도어 ver",
+   "after": "타이토 보컬로이드 하츠네미쿠 패션 (아웃도어 ver.)",
+   "full_name": "타이토 보컬로이드 하츠네미쿠 패션 (아웃도어 ver.)",
+   "basis": "real_name"
+  },
+  {
+   "uid": 115,
+   "before": "사쿠라미쿠 벚꽃드레스 ver",
+   "after": "타이토 AMP+ 보컬로이드 하츠네미쿠 사쿠라미쿠 (벚꽃드레스 ver.)",
+   "full_name": "타이토 AMP+ 보컬로이드 하츠네미쿠 사쿠라미쿠 (벚꽃드레스 ver.)",
+   "basis": "real_name"
+  },
+  {
+   "uid": 116,
+   "before": "17주년 ver",
+   "after": "보컬로이드 하츠네미쿠 17주년 ver. 카이요도",
+   "full_name": "보컬로이드 하츠네미쿠 17주년 ver. 카이요도",
+   "basis": "real_name"
+  },
+  {
+   "uid": 117,
+   "before": "레이싱미쿠 2025 ver",
+   "after": "피그마 SP174 보컬로이드 하츠네미쿠 레이싱미쿠 2025 ver.",
+   "full_name": "피그마 SP174 보컬로이드 하츠네미쿠 레이싱미쿠 2025 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 118,
+   "before": "100번째의 모험 Ver",
+   "after": "보컬로이드 하츠네미쿠 100번째의 모험 Ver. 굿스마일",
+   "full_name": "보컬로이드 하츠네미쿠 100번째의 모험 Ver. 굿스마일",
+   "basis": "real_name"
+  },
+  {
+   "uid": 119,
+   "before": "사쿠라미쿠 Newley Written 일본 카페 ver",
+   "after": "타이토 보컬로이드 하츠네미쿠 사쿠라미쿠 Newley Written 일본 카페 ver.",
+   "full_name": "타이토 보컬로이드 하츠네미쿠 사쿠라미쿠 Newley Written 일본 카페 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 121,
+   "before": "외출 드레스 레드 ver",
+   "after": "보컬로이드 하츠네미쿠 외출 드레스 레드 ver. 후류",
+   "full_name": "보컬로이드 하츠네미쿠 외출 드레스 레드 ver. 후류",
+   "basis": "character+series"
+  },
+  {
+   "uid": 2751,
+   "before": "붕괴스타레일 모데이 Springy 치비 피규어",
+   "after": "붕괴스타레일 모데이 Springy 치비 피규어",
+   "full_name": "붕괴스타레일 모데이 Springy 치비 피규어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2752,
+   "before": "몬스터헌터 아이루 \"키트 T.\" & 가루크 \"퍼프 R.\" 미니 트레이딩 피규어",
+   "after": "몬스터헌터 아이루 \"키트 T.\" & 가루크 \"퍼프 R.\" 미니 트레이딩 피규어",
+   "full_name": "몬스터헌터 아이루 \"키트 T.\" & 가루크 \"퍼프 R.\" 미니 트레이딩 피규어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2753,
+   "before": "아주르 프로밀리아 심포리아 1/7",
+   "after": "아주르 프로밀리아 심포리아 1/7",
+   "full_name": "아주르 프로밀리아 심포리아 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2754,
+   "before": "붕괴스타레일 아낙사고라스 Springy 치비 피규어",
+   "after": "붕괴스타레일 아낙사고라스 Springy 치비 피규어",
+   "full_name": "붕괴스타레일 아낙사고라스 Springy 치비 피규어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2755,
+   "before": "벽람항로 차파예프 「백기병의 선율」Ver. 1/7",
+   "after": "벽람항로 차파예프 「백기병의 선율」Ver. 1/7",
+   "full_name": "벽람항로 차파예프 「백기병의 선율」Ver. 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2756,
+   "before": "붕괴스타레일 파이논 1/7",
+   "after": "붕괴스타레일 파이논 1/7",
+   "full_name": "붕괴스타레일 파이논 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2757,
+   "before": "벽람항로 폴라 & 자라 1/7",
+   "after": "벽람항로 폴라 & 자라 1/7",
+   "full_name": "벽람항로 폴라 & 자라 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2758,
+   "before": "요스가노소라 카스가노소라 -Elegant China Style- 1/7",
+   "after": "요스가노소라 카스가노소라 -Elegant China Style- 1/7",
+   "full_name": "요스가노소라 카스가노소라 -Elegant China Style- 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2759,
+   "before": "우마무스메 오르페브르 1/7",
+   "after": "우마무스메 오르페브르 1/7",
+   "full_name": "우마무스메 오르페브르 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2760,
+   "before": "우마무스메 젠틸돈나 1/7",
+   "after": "우마무스메 젠틸돈나 1/7",
+   "full_name": "우마무스메 젠틸돈나 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2761,
+   "before": "타코피의원죄 쿠제시즈카 & 키라라자카마리나 1/7",
+   "after": "타코피의원죄 쿠제시즈카 & 키라라자카마리나 1/7",
+   "full_name": "타코피의원죄 쿠제시즈카 & 키라라자카마리나 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2762,
+   "before": "4.5짱 메구리네루카 바다의 마녀 ver.",
+   "after": "4.5짱 메구리네루카 바다의 마녀 ver.",
+   "full_name": "4.5짱 메구리네루카 바다의 마녀 ver.",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2763,
+   "before": "nazoQ 누들스토퍼 사쿠라미쿠",
+   "after": "nazoQ 누들스토퍼 사쿠라미쿠 (후류)",
+   "full_name": "nazoQ 누들스토퍼 사쿠라미쿠",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2764,
+   "before": "명일방주 미즈키 1/7",
+   "after": "명일방주 미즈키 1/7",
+   "full_name": "명일방주 미즈키 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2765,
+   "before": "붕괴스타레일 히아킨시아 Springy 치비 피규어",
+   "after": "붕괴스타레일 히아킨시아 Springy 치비 피규어",
+   "full_name": "붕괴스타레일 히아킨시아 Springy 치비 피규어",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2766,
+   "before": "젠레스존제로 우키나미유즈하 1/7",
+   "after": "젠레스존제로 우키나미유즈하 1/7",
+   "full_name": "젠레스존제로 우키나미유즈하 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2767,
+   "before": "명일방주: 엔드필드 페리카 Cuties 시리즈",
+   "after": "명일방주: 엔드필드 페리카 Cuties 시리즈",
+   "full_name": "명일방주: 엔드필드 페리카 Cuties 시리즈",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2768,
+   "before": "명일방주 슈바르츠 Gala Night Ver. 1/7",
+   "after": "명일방주 슈바르츠 Gala Night Ver. 1/7",
+   "full_name": "명일방주 슈바르츠 Gala Night Ver. 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2769,
+   "before": "명일방주 W Gala Night Ver. 1/7",
+   "after": "명일방주 W Gala Night Ver. 1/7",
+   "full_name": "명일방주 W Gala Night Ver. 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2770,
+   "before": "nazoQ 누들스토퍼 사쿠라미쿠",
+   "after": "nazoQ 누들스토퍼 사쿠라미쿠 (후류)",
+   "full_name": "nazoQ 누들스토퍼 사쿠라미쿠",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2771,
+   "before": "스즈미야하루히의우울 스즈미야하루히 1/7",
+   "after": "스즈미야하루히의우울 스즈미야하루히 1/7",
+   "full_name": "스즈미야하루히의우울 스즈미야하루히 1/7",
+   "basis": "real_name"
+  },
+  {
+   "uid": 2772,
+   "before": "마녀의여행 일레이나 블룸 ver. 1/7",
+   "after": "마녀의여행 일레이나 블룸 ver. 1/7",
+   "full_name": "마녀의여행 일레이나 블룸 ver. 1/7",
+   "basis": "real_name"
+  }
+ ],
+ "review": [
+  {
+   "uid": 21,
+   "issue": "사용자가 말한 [MH특전] 표기는 출처에서 확인되지 않아 풀 이름에 넣지 않음. 일반판은 판매가 183,000원 일치로 확인",
+   "display_name": "하나비 1/6 승리의 여신: 니케 트리나 (일반판)"
+  },
+  {
+   "uids": [
+    54,
+    58
+   ],
+   "issue": "베이/배이 표기 혼재. 어느 쪽이 공식인지 확인 필요해 원본 유지, 별칭으로 둘 다 검색 가능"
+  },
+  {
+   "uid": 84,
+   "issue": "캐릭터명 데칼안구 vs 풀 이름 유리안구 표기 충돌. 풀 이름 기준으로 표시, 데칼안구는 별칭 유지"
+  },
+  {
+   "uids": [
+    47,
+    50,
+    44
+   ],
+   "issue": "신데렐라4193/홍련7450/628앨리스처럼 숫자가 붙은 이상 표기를 풀 이름으로 대체함"
+  },
+  {
+   "issue": "표시 이름이 완전히 같은 중복 행 후보. 제목에 번호를 붙이지 않고 No.로 구분, 병합 여부는 별도 검수",
+   "groups": [
+    {
+     "display_name": "넨도로이드 2374 5등분의신부 나카노미쿠 웨딩드레스 ver.",
+     "uids": [
+      210,
+      1032
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 보컬로이드 하츠네미쿠",
+     "uids": [
+      225,
+      287,
+      1183,
+      1974
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2193 보컬로이드 하츠네미쿠 스쿨 세카이 ver.",
+     "uids": [
+      227,
+      1200
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2100 보컬로이드 하츠네미쿠 돌아보는 미인도 ver.",
+     "uids": [
+      229,
+      1216
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2089 보컬로이드 하츠네미쿠 스트리트의 세카이",
+     "uids": [
+      231,
+      1245
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2045 보컬로이드 하츠네미쿠 원더랜드의 세계 ver.",
+     "uids": [
+      233,
+      1293
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2039 보컬로이드 하츠네미쿠 MIKU WITH YOU 2021 ver.",
+     "uids": [
+      235,
+      1297
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1151 보컬로이드 하츠네미쿠 매지컬 미라이 2018 ver.",
+     "uids": [
+      241,
+      1378
+     ]
+    },
+    {
+     "display_name": "넨도로이드 스왓챠오 5등분의신부 나카노미쿠",
+     "uids": [
+      246,
+      1422
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1839 보컬로이드 레이싱미쿠 2022 ver 하츠네미쿠",
+     "uids": [
+      254,
+      1498
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1799 보컬로이드 하츠네미쿠 MIKU EXPO 2021Ver 미쿠엑스포",
+     "uids": [
+      257,
+      1538
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1777 보컬로이드 하츠네미쿠 마네키미쿠 ver.",
+     "uids": [
+      258,
+      1547
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1714 보컬로이드 미쿠다요 10th Anniversary ver.",
+     "uids": [
+      262,
+      1612
+     ]
+    },
+    {
+     "display_name": "넨도로이드 스왓챠오 보컬로이드 하츠네미쿠",
+     "uids": [
+      268,
+      1686
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1578 보컬로이드 레이싱미쿠 2021 ver.",
+     "uids": [
+      271,
+      1750
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1465 보컬로이드 하츠네미쿠 MIKU WITH YOU 2019Ver.",
+     "uids": [
+      279,
+      1871
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1427 하츠네미쿠 후유키코소데Ver.",
+     "uids": [
+      282,
+      1902
+     ]
+    },
+    {
+     "display_name": "넨도로이드 하츠네미쿠GT프로젝트 레이싱미쿠 2020 ver.",
+     "uids": [
+      288,
+      2002
+     ]
+    },
+    {
+     "display_name": "넨도로이드 하츠네미쿠 GT프로젝트 레이싱미쿠 2019 ver.",
+     "uids": [
+      300,
+      2215
+     ]
+    },
+    {
+     "display_name": "넨도로이드 하츠네 미쿠 심포니 2018-2019 ver.",
+     "uids": [
+      302,
+      2295
+     ]
+    },
+    {
+     "display_name": "넨도로이드 하츠네미쿠 GT프로젝트 레이싱미쿠 2013 세팡 ver.",
+     "uids": [
+      303,
+      2330
+     ]
+    },
+    {
+     "display_name": "넨도로이드 하츠네 미쿠 레이싱미쿠 2018 ver.",
+     "uids": [
+      308,
+      2433
+     ]
+    },
+    {
+     "display_name": "넨도로이드 보컬로이드 하츠네 미쿠 V4 CHINESE",
+     "uids": [
+      311,
+      2489
+     ]
+    },
+    {
+     "display_name": "넨도로이드 레이싱 미쿠",
+     "uids": [
+      318,
+      2578
+     ]
+    },
+    {
+     "display_name": "넨도로이드 하츠네 미쿠 사자탈 ver.",
+     "uids": [
+      321,
+      2645
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2014 체인소맨 코베니",
+     "uids": [
+      401,
+      1311
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1560 체인소맨 덴지",
+     "uids": [
+      408,
+      1341,
+      1767
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2104 오란고교호스트부 스오우타마키 (Orange Rouge)",
+     "uids": [
+      418,
+      1221
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2190 페이트그랜드오더 랜서 멜뤼진",
+     "uids": [
+      423,
+      1165
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1861 홀로라이브 이누가미코로네",
+     "uids": [
+      451,
+      1455
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1860 홀로라이브 네코마타오카유",
+     "uids": [
+      452,
+      1464
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2238 드래곤길들이기 투슬리스",
+     "uids": [
+      462,
+      1120
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2112 귀멸의칼날 아카자",
+     "uids": [
+      463,
+      1217
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1334 귀멸의칼날 아가츠마젠이츠",
+     "uids": [
+      464,
+      1694
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1193 귀멸의칼날 카마도탄지로",
+     "uids": [
+      465,
+      1724,
+      1831
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2069 봇치더락 고토히토리",
+     "uids": [
+      468,
+      1017
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1817 두근두근문예부 모니카",
+     "uids": [
+      469,
+      1518
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1955 리코리스리코일 니시키기치사토",
+     "uids": [
+      485,
+      1364
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2102 페이트그랜드오더 오베론 (Orange Rouge)",
+     "uids": [
+      497,
+      1230
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1809 디그레이맨 칸다유우 (Orange Rouge)",
+     "uids": [
+      532,
+      1526
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 원신 벤티 청람의 유가 ver.",
+     "uids": [
+      553,
+      2678
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 귀멸의칼날 아가츠마젠이츠",
+     "uids": [
+      624,
+      1591
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2874 원신 케이아",
+     "uids": [
+      649,
+      2693
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1655 귀멸의칼날 코쵸우시노부",
+     "uids": [
+      657,
+      1654
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1408 귀멸의칼날 토미오카기유",
+     "uids": [
+      658,
+      1725,
+      1916
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1194 귀멸의칼날 카마도네즈코",
+     "uids": [
+      659,
+      1695,
+      1774
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1970 VA-11_HALL-A 질스팅레이",
+     "uids": [
+      689,
+      1349
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2243 봇치더락 야마다료",
+     "uids": [
+      696,
+      1084
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2536 뱅드림 타카마츠토모리",
+     "uids": [
+      717,
+      875
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1656 니어오토마타 A2 요르하A형2호",
+     "uids": [
+      737,
+      1642
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1614 디그레이맨 알렌워커",
+     "uids": [
+      744,
+      1704
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1398 단간론파 에노시마준코",
+     "uids": [
+      770,
+      1385
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2368 장송의프리렌 페른",
+     "uids": [
+      775,
+      1037
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2678 리그오브레전드 징크스 아케인 ver.",
+     "uids": [
+      792,
+      2728
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2660 원신 라이덴쇼군",
+     "uids": [
+      799,
+      2696
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2582 원신 종려",
+     "uids": [
+      812,
+      2698
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2206 주술회전 게토스구루 주술고전 ver.",
+     "uids": [
+      928,
+      1153
+     ]
+    },
+    {
+     "display_name": "넨도로이드 2205 주술회전 고죠사토루 주술고전 ver.",
+     "uids": [
+      929,
+      1152
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1967 시구레우이",
+     "uids": [
+      1104,
+      1355
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1722 홀로라이브 사쿠라미코",
+     "uids": [
+      1254,
+      1572
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1333 나의히어로아카데미아 토가히미코",
+     "uids": [
+      1258,
+      1716
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1580 체인소맨 파워",
+     "uids": [
+      1340,
+      1752
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1795 원신 벤티",
+     "uids": [
+      1499,
+      2714
+     ]
+    },
+    {
+     "display_name": "넨도로이드모어 페이스스왑 귀멸의칼날",
+     "uids": [
+      1508,
+      1550
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1754 리그오브레전드 미스포츈",
+     "uids": [
+      1576,
+      2742
+     ]
+    },
+    {
+     "display_name": "넨도로이드 원신 여행자 소라 & 호타루 아이테르 & 루미네",
+     "uids": [
+      1577,
+      2716
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1541 귀멸의칼날 렌고쿠쿄쥬로 (GOODSMILE컴퍼니)",
+     "uids": [
+      1625,
+      1791
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1698 리그오브레전드 애쉬",
+     "uids": [
+      1630,
+      2746
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1651 리그오브레전드 소나",
+     "uids": [
+      1676,
+      2747
+     ]
+    },
+    {
+     "display_name": "넨도로이드 넨도로이드용 이젤스탠드",
+     "uids": [
+      1687,
+      1889
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 넨도로이드돌용 이젤스탠드",
+     "uids": [
+      1688,
+      1890
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1606 리그오브레전드 카이=사 카이사 롤 LOL (GOODSMILE아츠상하이)",
+     "uids": [
+      1702,
+      2748
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 키구루미파자마 곰",
+     "uids": [
+      1717,
+      1718
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 키구루미파자마 토끼",
+     "uids": [
+      1719,
+      1720
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 의상세트 간호사복",
+     "uids": [
+      1729,
+      1730
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 의상세트 화풍메이드",
+     "uids": [
+      1769,
+      1770
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1535 리그오브레전드 징크스 (GOODSMILE 아츠 상하이)",
+     "uids": [
+      1787,
+      2749
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1479 주술회전 이타도리유우지",
+     "uids": [
+      1788,
+      1859
+     ]
+    },
+    {
+     "display_name": "넨도로이드 1458 리그오브레전드 럭스 (GOODSMILE아츠상하이)",
+     "uids": [
+      1867,
+      2750
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 의상셋트",
+     "uids": [
+      1949,
+      1950
+     ]
+    },
+    {
+     "display_name": "넨도로이드 귀멸의칼날 카마도탄지로",
+     "uids": [
+      2003,
+      2099
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 슈즈세트",
+     "uids": [
+      2004,
+      2005
+     ]
+    },
+    {
+     "display_name": "넨도로이드 모어 바꾸는 페이스",
+     "uids": [
+      2006,
+      2376
+     ]
+    },
+    {
+     "display_name": "넨도로이드 강철의연금술사 알폰스 엘릭",
+     "uids": [
+      2031,
+      2548
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 아키타입 여자",
+     "uids": [
+      2102,
+      2279,
+      2280
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 아키타입 남자",
+     "uids": [
+      2103,
+      2277,
+      2278
+     ]
+    },
+    {
+     "display_name": "넨도로이드 유루캠 카가미하라 나데시코 (맥스팩토리)",
+     "uids": [
+      2151,
+      2435
+     ]
+    },
+    {
+     "display_name": "넨도로이드 늑대와 향신료 호로",
+     "uids": [
+      2154,
+      2630
+     ]
+    },
+    {
+     "display_name": "넨도로이드 Bang Dream! 우시고메 리미",
+     "uids": [
+      2159,
+      2587
+     ]
+    },
+    {
+     "display_name": "넨도로이드 나의 히어로 아카데미아 바쿠고 카츠키 히어로즈 에디션",
+     "uids": [
+      2186,
+      2350,
+      2649
+     ]
+    },
+    {
+     "display_name": "넨도로이드 나루토 하타케 카카시",
+     "uids": [
+      2194,
+      2633
+     ]
+    },
+    {
+     "display_name": "넨도로이드 BanG Dream! 토야마 카스미",
+     "uids": [
+      2207,
+      2619
+     ]
+    },
+    {
+     "display_name": "넨도로이드 너의 이름은 타치바나 타키",
+     "uids": [
+      2217,
+      2544
+     ]
+    },
+    {
+     "display_name": "넨도로이드 너의 이름은 미야미즈 미츠하",
+     "uids": [
+      2218,
+      2545
+     ]
+    },
+    {
+     "display_name": "넨도로이드돌 핸드파츠 세트",
+     "uids": [
+      2270,
+      2271,
+      2272
+     ]
+    },
+    {
+     "display_name": "넨도로이드 이 멋진 세계에 축복을 메구밍",
+     "uids": [
+      2309,
+      2632
+     ]
+    },
+    {
+     "display_name": "넨도로이드 증기선 윌리 미키 마우스 1928 ver.",
+     "uids": [
+      2318,
+      2319
+     ]
+    },
+    {
+     "display_name": "넨도로이드 FateGrand Order 어벤져 잔다르크 오르타",
+     "uids": [
+      2348,
+      2577
+     ]
+    },
+    {
+     "display_name": "넨도로이드 명탐정 코난 아카이 슈이치",
+     "uids": [
+      2392,
+      2520
+     ]
+    },
+    {
+     "display_name": "넨도로이드 명탐정 코난 아무로 토오루",
+     "uids": [
+      2393,
+      2510
+     ]
+    },
+    {
+     "display_name": "넨도로이드 러브라이브 선샤인 사쿠라우치 리코",
+     "uids": [
+      2491,
+      2642
+     ]
+    },
+    {
+     "display_name": "넨도로이드 모어 러브라이브 선샤인 옷갈아 입히기 월드 이미지 걸 vol.",
+     "uids": [
+      2493,
+      2499
+     ]
+    },
+    {
+     "display_name": "넨도로이드 시원찮은 그녀를 위한 육성방법 카토 메구미 히로인복 ver. (KADOKAWA)",
+     "uids": [
+      2512,
+      2529
+     ]
+    },
+    {
+     "display_name": "넨도로이드 오버워치 메이 클래식 스킨 에디션",
+     "uids": [
+      2571,
+      2592
+     ]
+    },
+    {
+     "display_name": "넨도로이드 모어 페이스 파츠 케이스",
+     "uids": [
+      2574,
+      2607
+     ]
+    },
+    {
+     "display_name": "원신 아크릴액자 호요버스 (HoYoverse · 굿즈)",
+     "uids": [
+      2682,
+      2683
+     ]
+    },
+    {
+     "display_name": "원신 장패드 호요버스 (HoYoverse · 굿즈)",
+     "uids": [
+      2687,
+      2702
+     ]
+    },
+    {
+     "display_name": "PP984 원신 바바라 (Kotobukiya · 스케일)",
+     "uids": [
+      2713,
+      2715
+     ]
+    },
+    {
+     "display_name": "nazoQ 누들스토퍼 사쿠라미쿠 (후류)",
+     "uids": [
+      2763,
+      2770
+     ]
+    }
+   ]
+  }
+ ]
+}

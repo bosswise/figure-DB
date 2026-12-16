@@ -137,10 +137,11 @@ function filtered(){
     if (state.position && i.position !== state.position) return false;
     if (state.year && String(i.year) !== state.year) return false;
     if (state.q){
-      const hay = [i.character, i.real_name, i.series, i.manufacturer, i.english_name,
+      const hay = [i.character, i.display_name, i.full_name, ...(i.aliases || []),
+                   i.real_name, i.series, i.manufacturer, i.english_name,
                    i.search_keyword, posLabel(i.position), catLabel(i.category),
                    "no." + i.uid, String(i.uid)].join(" ").toLowerCase();
-      if (!hay.includes(state.q)) return false;
+      if (!hay.includes(state.q) && !hay.replace(/\s+/g, "").includes(state.q.replace(/\s+/g, ""))) return false;
     }
     return true;
   });
@@ -150,7 +151,7 @@ function filtered(){
     "price-desc": (x,y) => (y.original_price ?? -1) - (x.original_price ?? -1),
     "date-desc": (x,y) => String(y.release_date || "").localeCompare(String(x.release_date || "")),
     "date-asc": (x,y) => String(x.release_date || "9999").localeCompare(String(y.release_date || "9999")),
-    "name": (x,y) => String(x.character).localeCompare(String(y.character), "ko")
+    "name": (x,y) => String(x.display_name || x.character).localeCompare(String(y.display_name || y.character), "ko")
   };
   return a.sort(by[state.sort] || by.uid);
 }
@@ -178,7 +179,7 @@ function cardHTML(i){
   const imgs = i.available_images || i.images || [];
   const ext = i.external_images || [];
   const thumb = imgs.length
-    ? `<img loading="lazy" src="${window.IMAGE_BASE}${encodeURI(imgs[0].replace(/\.jpe?g$/i, ".webp"))}" alt="${esc(i.character)}">`
+    ? `<img loading="lazy" src="${window.IMAGE_BASE}${encodeURI(imgs[0].replace(/\.jpe?g$/i, ".webp"))}" alt="${esc(i.display_name || i.character)}">`
     : (ext.length
       ? `<img loading="lazy" src="${esc(ext[0])}" alt="${esc(i.character)}" referrerpolicy="no-referrer">`
       : `<span class="noimg">이미지 준비 중</span>`);
@@ -188,7 +189,7 @@ function cardHTML(i){
     <span class="matte"><span class="pos">${esc(posLabel(i.position))}</span>${newBadge}${adultBadge}${thumb}</span>
     <span class="body">
       <span class="meta-row"><span class="no">No.${i.uid}</span><span>${esc(i.series)}</span></span>
-      <h4>${esc(i.character)}</h4>
+      <h4>${esc(i.display_name || i.character)}</h4>
       <span class="maker">${esc(i.manufacturer)} · ${esc(catLabel(i.category))}</span>
       <span class="price-row"><span class="price">${fmtPrice(i.original_price)}<small>기록가</small></span>
       <span class="year">${i.year ? i.year : "연도 미기록"}</span></span>
