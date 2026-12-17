@@ -15,8 +15,7 @@
 - `app.html` — 앱 설치 안내 페이지(푸터 링크, sitemap 포함)
 - 전 페이지 head에 manifest·theme-color·아이콘 연결(build.py `pwa_head`)
 
-주의: 사이트가 `bosswise.github.io/figure-DB/` 하위 경로라 manifest의
-start_url/scope는 상대 경로(`.`)로 둔다. 커스텀 도메인으로 옮겨도 그대로 동작한다.
+manifest의 start_url/scope는 상대 경로(`.`)라 커스텀 도메인 루트에서도 그대로 동작한다.
 
 ## 2. 플레이스토어 방식: TWA
 
@@ -25,7 +24,7 @@ TWA(Trusted Web Activity)는 사이트를 전체 화면으로 여는 얇은 안�
 패키지(.aab) 생성 방법은 두 가지:
 
 - **PWABuilder(권장, 설치 없음)**: pwabuilder.com에서
-  `https://bosswise.github.io/figure-DB/` 입력 → Android 패키지 다운로드.
+  `https://salamanderfigure.co.kr/` 입력 → Android 패키지 다운로드.
   .aab, assetlinks.json, 서명 키스토어가 함께 나온다.
 - **Bubblewrap(CLI)**: Node 필요. 준비된 `playstore/twa-manifest.json` 사용.
   `bubblewrap build`가 .aab와 서명 키를 만든다.
@@ -37,15 +36,16 @@ TWA(Trusted Web Activity)는 사이트를 전체 화면으로 여는 얇은 안�
 
 ## 3. Digital Asset Links (주소창 제거에 필수)
 
-파일 위치는 반드시 호스트 루트다:
+파일 위치는 반드시 새 도메인 루트다 (2026-12-17 도메인 연결 후):
 
 ```
-https://bosswise.github.io/.well-known/assetlinks.json
+https://salamanderfigure.co.kr/.well-known/assetlinks.json
 ```
 
-`/figure-DB/` 아래에 두면 인정되지 않는다. 루트 저장소
-`bosswise/bosswise.github.io`에 `.well-known/assetlinks.json`으로 올린다
-(Muse가 토큰 커넥터로 업로드 가능). 템플릿: `playstore/assetlinks.template.json`.
+figure-DB 저장소의 `static/.well-known/assetlinks.json`에 넣으면 빌드가
+dist 루트로 복사한다 (build.py 정적 폴더 복사). 지문 수령 후 Muse가 올린다.
+템플릿: `playstore/assetlinks.template.json`. 앱은 새 도메인 기준으로 재포장 필요
+(twa-manifest.json은 새 도메인으로 갱신됨, 패키지·서명 키 동일).
 
 지문은 두 개를 함께 넣는다:
 
@@ -61,13 +61,13 @@ https://bosswise.github.io/.well-known/assetlinks.json
 3. 스토어 등록정보: `playstore/listing.md` 문구 복사, 아이콘·피처 그래픽·
    스크린샷 4장 업로드(playstore/ 폴더)
 4. 앱 콘텐츠 설문:
-   - 개인정보처리방침: https://bosswise.github.io/figure-DB/privacy.html
+   - 개인정보처리방침: https://salamanderfigure.co.kr/privacy.html
    - 광고 포함: 아니요 (현재 자체 배너만. AdSense 붙이면 갱신)
    - 콘텐츠 등급 설문: 사용자 생성 콘텐츠(게시판·댓글) 있음, 신고·차단 있음으로 답함
    - 타겟층: 만 13세 이상 (아동 대상 아님)
    - 데이터 보안: 회원가입 시 이메일·닉네임 수집, 게시글·댓글·제보 등 사용자 콘텐츠,
      보유·위시리스트 기록. 전송 중 암호화 예, 삭제 요청 가능으로 답함
-   - 계정 삭제 URL: https://bosswise.github.io/figure-DB/delete-account.html
+   - 계정 삭제 URL: https://salamanderfigure.co.kr/delete-account.html
      (로그인 없이 가입 이메일로 요청 가능, feedback의 account_delete 유형으로 접수)
 5. .aab 업로드 (내부 테스트 → 비공개 테스트 → 프로덕션 순 권장)
 6. 앱 서명 키 지문을 Muse에게 전달 → assetlinks.json을 루트 저장소에 업로드
