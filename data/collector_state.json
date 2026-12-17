@@ -74,6 +74,31 @@
    "candidate_id": "2913b4e14db4c070",
    "first_seen_at": "2026-12-15T15:05:17.003153+00:00",
    "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1145328/Nendoroid+Beatrice": {
+   "candidate_id": "c8d9572a4aa59474",
+   "first_seen_at": "2026-12-17T07:24:13.000216+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1144481/POP+UP+PARADE+Shimizu+Hinako+L+Size": {
+   "candidate_id": "e0dc2b23eb9d4881",
+   "first_seen_at": "2026-12-17T07:24:15.833129+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1143765/MODEROID+Striker+Eureka": {
+   "candidate_id": "5200c5d98a81347f",
+   "first_seen_at": "2026-12-17T07:24:18.718197+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1138763/figma+Rei+Ayanami+Long+Hair+Ver.": {
+   "candidate_id": "f33eb085d7f584af",
+   "first_seen_at": "2026-12-17T07:24:21.723692+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1139581/figma+Atsu": {
+   "candidate_id": "8aa47ca54dc569fa",
+   "first_seen_at": "2026-12-17T07:24:25.138287+00:00",
+   "verdict": "new"
   }
  },
  "apex": {
@@ -234,6 +259,16 @@
   "https://www.medicos-e.net/gallery/%e8%b6%85%e5%83%8fart%e3%82%b3%e3%83%ac%e3%82%af%e3%82%b7%e3%83%a7%e3%83%b3-%e3%82%a2%e3%83%8b%e3%83%a1%e3%80%8e%e3%82%b9%e3%83%86%e3%82%a3%e3%83%bc%e3%83%ab%e3%83%bb%e3%83%9c%e3%83%bc%e3%83%ab/": {
    "candidate_id": "260c5650d3298575",
    "first_seen_at": "2026-12-15T15:06:17.141435+00:00",
+   "verdict": "new"
+  },
+  "https://www.medicos-e.net/gallery/%e8%b6%85%e5%83%8f%e5%8f%af%e5%8b%95%e3%80%8e%e5%8c%97%e6%96%97%e3%81%ae%e6%8b%b3%e3%80%8f%e3%80%8c%e3%82%b7%e3%83%a5%e3%82%a6%e3%80%8d%e3%80%90%e7%89%b9%e5%85%b8%e4%bb%98%e3%81%8d%e3%80%91/": {
+   "candidate_id": "bf5dc1fd10b002fe",
+   "first_seen_at": "2026-12-17T07:24:40.130388+00:00",
+   "verdict": "new"
+  },
+  "https://www.medicos-e.net/gallery/%e3%80%8e%e3%83%90%e3%83%8b%e3%83%bc%e3%82%ac%e3%83%bc%e3%83%87%e3%83%b3%e3%80%8f%e3%80%8c%e7%be%8e%e7%be%bd%e9%a6%99-1-4-%e9%80%86%e3%83%90%e3%83%8b%e3%83%bcver-%e3%80%8d/": {
+   "candidate_id": "5e99fd281c746969",
+   "first_seen_at": "2026-12-17T07:24:43.156101+00:00",
    "verdict": "new"
   }
  },
