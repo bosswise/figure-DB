@@ -5,7 +5,7 @@
 #   원본 JPG(1.23GB)는 저장소에 넣지 않는다. 원본은 Drive 아카이브에 보관한다.
 # - 시트 DB 탭 게시 CSV 주소는 저장소 시크릿 SHEET_CSV_URL 에 넣는다.
 #   시크릿이 없으면 data/sheet_snapshot_raw.json 스냅샷으로 빌드한다.
-# - 도메인 figure-museum.co.kr 은 만료 상태다. 재등록 전까지 canonical 기본값은
+# - 커스텀 도메인 salamanderfigure.co.kr (2026-12-17 구매·연결). canonical은
 #   config/site_config.json 의 canonical_base 한 곳에서만 바꾼다.
 name: Build and deploy Salamander to GitHub Pages
 
@@ -26,6 +26,7 @@ on:
       - "data/candidates.jsonl"
       - "data/price_history.jsonl"
       - "static/**"
+      - "CNAME"
       - "optimized_images/**"
       - ".github/workflows/deploy.yml"
 

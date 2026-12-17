@@ -92,7 +92,7 @@ check("공식 스토어 자리+정품 안내", "공식 스토어" in shiro and "
 cfg = json.loads((ROOT / "config" / "site_config.json").read_text(encoding="utf-8"))
 check("분석 코드 비어 있으면 스크립트 없음",
       bool(cfg.get("goatcounter_code")) == ("goatcounter" in shiro))
-check("canonical 도메인 통일", "https://bosswise.github.io/figure-DB/figures/1401.html" in shiro
+check("canonical 도메인 통일", "https://salamanderfigure.co.kr/figures/1401.html" in shiro
       and "figure-museum.co.kr" not in shiro)
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
       and "삭제·수정 요청" in shiro)
@@ -104,7 +104,7 @@ css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
 check("테마 토큰/그라데이션 없음", "--paper:#F3EFE6" in css and "gradient" not in css)
 check("ads.txt 존재", (DIST / "ads.txt").exists() and "google.com" in (DIST / "ads.txt").read_text(encoding="utf-8"))
 check("구글 검증 파일 존재", (DIST / "google6642eb860c2098e8.html").exists())
-check("CNAME 없음", not (DIST / "CNAME").exists())
+check("CNAME 커스텀 도메인", (DIST / "CNAME").exists() and (DIST / "CNAME").read_text().strip() == "salamanderfigure.co.kr")
 
 dist_bytes = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
 check("게시본 1GB 이하 (GitHub Pages 제한)", dist_bytes < 1_000_000_000,
@@ -137,7 +137,7 @@ try:
         (f"/{ROOT.name}/dist/figures/1401.html", "시로"),
         (f"/{ROOT.name}/dist/figures/2750.html", "럭스"),
         (f"/{ROOT.name}/dist/items/1400.html", "../figures/1401.html"),
-        (f"/{ROOT.name}/dist/sitemap.xml", "bosswise.github.io/figure-DB/figures/2750.html"),
+        (f"/{ROOT.name}/dist/sitemap.xml", "salamanderfigure.co.kr/figures/2750.html"),
         (f"/{ROOT.name}/dist/ads.txt", "google.com"),
         (f"/{ROOT.name}/dist/data/items.json", '"uid": 1401'),
     ]:

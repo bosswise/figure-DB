@@ -158,5 +158,5 @@
  "default_min_interval_sec": 3,
  "max_images_per_candidate": 6,
  "note": "제조사 공식 페이지 감시 설정. 수집 결과는 data/candidates.jsonl 검수 대기열(pending_review)에만 쌓이고 자동 게시되지 않는다. 사진은 내려받지 않고 URL+출처만 기록한다.",
- "user_agent": "figure-museum-candidate-collector/0.2 (+https://bosswise.github.io/figure-DB/; review-queue only; contact via site)"
+ "user_agent": "figure-museum-candidate-collector/0.2 (+https://salamanderfigure.co.kr/; review-queue only; contact via site)"
 }

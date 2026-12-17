@@ -1770,12 +1770,14 @@ def main():
     (out / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nDisallow: /mypage.html\nDisallow: /post.html\n"
         f"Sitemap: {base}/sitemap.xml\n", encoding="utf-8")
-    # ads.txt, 구글 검증 파일 등 루트 정적 파일 보존 (CNAME은 넣지 않는다)
+    # ads.txt, 구글 검증 파일, CNAME(커스텀 도메인) 등 루트 정적 파일 보존
     static_dir = ROOT / "static"
     if static_dir.is_dir():
         for f in static_dir.iterdir():
-            if f.is_file() and f.name != "CNAME":
+            if f.is_file():
                 shutil.copyfile(f, out / f.name)
+            elif f.is_dir():
+                shutil.copytree(f, out / f.name, dirs_exist_ok=True)
 
     print(json.dumps({
         "items": len(items), "detail_pages": len(list((out/'figures').glob('*.html'))),
