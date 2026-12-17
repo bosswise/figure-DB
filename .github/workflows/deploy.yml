@@ -26,6 +26,7 @@ on:
       - "data/candidates.jsonl"
       - "data/price_history.jsonl"
       - "static/**"
+      - "static/.well-known/**"
       - "CNAME"
       - "optimized_images/**"
       - ".github/workflows/deploy.yml"
