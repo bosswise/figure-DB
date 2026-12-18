@@ -1,9 +1,18 @@
 {
  "affiliate_link_mismatch_count": 0,
  "affiliate_link_mismatches": [],
- "duplicate_row_excess": 81,
- "duplicate_row_groups": 74,
+ "duplicate_row_excess": 82,
+ "duplicate_row_groups": 75,
  "duplicate_rows": [
+  {
+   "count": 2,
+   "key": [
+    "FuRyu",
+    "하츠네미쿠",
+    "nazoQ 누들스토퍼 사쿠라미쿠",
+    "90"
+   ]
+  },
   {
    "count": 2,
    "key": [
@@ -675,7 +684,7 @@
   "category": 0,
   "character": 0,
   "manufacturer": 0,
-  "real_name": 2639,
+  "real_name": 2630,
   "release_date": 498,
   "series": 0
  },
@@ -886,10 +895,10 @@
  "photo_credit_warnings": [],
  "referenced_images": 7884,
  "referenced_unique_images": 7808,
- "total_items": 2750,
+ "total_items": 2807,
  "uid_duplicates": [],
  "uid_gaps": [],
- "uid_max": 2750,
+ "uid_max": 2807,
  "uid_min": 1,
  "uid_missing_values": []
 }

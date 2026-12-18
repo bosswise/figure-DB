@@ -14,13 +14,14 @@ items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8"))
 report = json.loads((ROOT / "data" / "validation_report.json").read_text(encoding="utf-8"))
 legacy = json.loads((ROOT / "data" / "legacy_id_map.json").read_text(encoding="utf-8"))
 by_uid = {it["uid"]: it for it in items}
+N = len(items)  # 카탈로그는 매일 자라므로 개수는 동적으로 검증한다
 
-check("uid 유일성", len(by_uid) == len(items) == 2772, f"{len(items)}개")
-check("uid 범위 1~2772, 누락 없음", sorted(by_uid) == list(range(1, 2773)))
+check("uid 유일성", len(by_uid) == len(items) == N, f"{len(items)}개")
+check("uid 범위 1~N, 누락 없음", sorted(by_uid) == list(range(1, N + 1)))
 details = list((DIST / "figures").glob("*.html"))
-check("/figures/ 상세 페이지 2,772개", len(details) == 2772, f"{len(details)}개")
+check("/figures/ 상세 페이지 전 항목", len(details) == N, f"{len(details)}개")
 redirects = list((DIST / "items").glob("*.html"))
-check("옛 items/ 리다이렉트 2,772개", len(redirects) == 2772, f"{len(redirects)}개")
+check("옛 items/ 리다이렉트 전 항목", len(redirects) == N, f"{len(redirects)}개")
 
 shiro = (DIST / "figures" / "1401.html").read_text(encoding="utf-8")
 check("uid 1401이 시로를 염", "시로" in by_uid[1401]["character"] and "시로" in shiro,
@@ -43,7 +44,7 @@ sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
 adult_items = [it for it in items if it.get("adult")]
 check("sitemap URL = 홈+신제품+게시판+제보+계정삭제+프리미엄+앱설치+가이드2+갈래+상세(성인 제외)",
-      sitemap.count("<url>") == 9 + len(browse_pages) + 2772 - len(adult_items),
+      sitemap.count("<url>") == 9 + len(browse_pages) + N - len(adult_items),
       f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
 check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
@@ -72,7 +73,7 @@ check("개인정보처리방침·푸터 계정 삭제 링크",
       and 'href="delete-account.html"' in (DIST / "index.html").read_text(encoding="utf-8"))
 price_hist = [json.loads(l) for l in
               (ROOT / "data" / "price_history.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-check("가격 이력 초기 포인트 전 항목", len({r["uid"] for r in price_hist}) == 2772
+check("가격 이력 포인트 전 항목", len({r["uid"] for r in price_hist}) == N
       and all(r["price"] > 0 and r["source"] for r in price_hist),
       f"{len(price_hist)}개 포인트")
 check("상세 가격 그래프 섹션", "가격 변동" in shiro and "data-price-chart" in shiro
@@ -99,7 +100,7 @@ check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODS
 check("디자인 테마 반영", "소장품 기록" in shiro and "Noto+Serif+KR" in shiro)
 index = (DIST / "index.html").read_text(encoding="utf-8")
 check("목록 히어로/전시실 인덱스", "오늘의 소장품" in index and "전시실 안내" in index
-      and "2,350점" in index and 'id="fCategory"' in index and 'id="pager"' in index)
+      and f"{N:,}점" in index and 'id="fCategory"' in index and 'id="pager"' in index)
 css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
 check("테마 토큰/그라데이션 없음", "--paper:#F3EFE6" in css and "gradient" not in css)
 check("ads.txt 존재", (DIST / "ads.txt").exists() and "google.com" in (DIST / "ads.txt").read_text(encoding="utf-8"))
@@ -154,7 +155,7 @@ finally:
 
 
 # 성인 피규어 이중 보호 (docs/adult_policy.md)
-check("성인 항목은 확실한 것만 (현재 0건)", len(adult_items) == 0, f"{len(adult_items)}건")
+check("성인 항목은 확실한 것만 (명시 키워드 사유 필수)", all(it.get("adult_reason") for it in adult_items), f"{len(adult_items)}건")
 check("성인 상세 sitemap 제외",
       all(f"/figures/{it['uid']}.html" not in sitemap for it in adult_items))
 check("성인 게이트 코드 존재", "adultGate" in (ROOT / "build.py").read_text(encoding="utf-8"))
