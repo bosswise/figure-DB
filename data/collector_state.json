@@ -99,6 +99,31 @@
    "candidate_id": "8aa47ca54dc569fa",
    "first_seen_at": "2026-12-17T07:24:25.138287+00:00",
    "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1144438/Nendoroid+Otori+Emu": {
+   "candidate_id": "f11c147ca96e1c76",
+   "first_seen_at": "2026-12-18T05:37:31.295361+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1148099/Nendoroid+Choso+Basic+": {
+   "candidate_id": "61b41e0dd2afac34",
+   "first_seen_at": "2026-12-18T05:37:34.437554+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/54787/POP+UP+PARADE+Yuri": {
+   "candidate_id": "9a16bb9e0d2c52eb",
+   "first_seen_at": "2026-12-18T05:37:37.058380+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/54786/POP+UP+PARADE+Natsuki": {
+   "candidate_id": "dc9ec28c66e853c5",
+   "first_seen_at": "2026-12-18T05:37:40.067084+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1142840/MODEROID+M.O.G.E.R.A.": {
+   "candidate_id": "085f3c65c567862a",
+   "first_seen_at": "2026-12-18T05:37:43.333213+00:00",
+   "verdict": "new"
   }
  },
  "apex": {
@@ -471,6 +496,16 @@
   "https://furyu-hm.com/products/fnx-ycppgzdc3": {
    "candidate_id": "6e66697a4864a098",
    "first_seen_at": "2026-12-17T00:58:43.905097+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-azozie3h": {
+   "candidate_id": "723d50e72b82a3ea",
+   "first_seen_at": "2026-12-18T05:38:02.157391+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-nsif54iq": {
+   "candidate_id": "e57235e4a157c59e",
+   "first_seen_at": "2026-12-18T05:38:05.222136+00:00",
    "verdict": "new"
   }
  }
