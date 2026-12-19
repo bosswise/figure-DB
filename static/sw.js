@@ -4,7 +4,7 @@
    - 정적 자산(css/js/아이콘): 캐시 우선 + 뒤에서 갱신(stale-while-revalidate)
    - 피규어 사진: 캐시 우선, 개수 상한을 두고 오래된 것부터 정리
    - 다른 출처(Supabase 등)와 GET이 아닌 요청은 건드리지 않는다. */
-var VERSION = "salamander-v1";
+var VERSION = "salamander-v2";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var IMAGES = VERSION + "-images";

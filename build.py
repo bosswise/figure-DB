@@ -13,6 +13,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+def _asset_version():
+    h = hashlib.sha256()
+    for name in ["style.css","app.js","member.js","community.js","feedback.js","delete-account.js","price-chart.js","pwa.js"]:
+        f = ROOT / "assets" / name
+        if f.exists(): h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+ASSET_V = _asset_version()  # CSS/JS 변경 시 URL이 바뀌어 브라우저·서비스워커 캐시를 우회한다
 ORIG_IMAGES = ROOT.parent / "extracted" / "figure-DB-main" / "images"
 
 FIELDS = ["uid","manufacturer","series","character","scale","original_price","limited",
@@ -396,9 +404,9 @@ def member_scripts(prefix="", community=False):
     if not SUPABASE:
         return ""
     out = (f'<script src="{prefix}assets/member-config.js"></script>\n'
-           f'<script src="{prefix}assets/member.js" data-prefix="{prefix}"></script>')
+           f'<script src="{prefix}assets/member.js?v={ASSET_V}" data-prefix="{prefix}"></script>')
     if community:
-        out += f'\n<script src="{prefix}assets/community.js"></script>'
+        out += f'\n<script src="{prefix}assets/community.js?v={ASSET_V}"></script>'
     return out
 
 def pwa_head(prefix=""):
@@ -414,7 +422,7 @@ def pwa_head(prefix=""):
             f'<link rel="apple-touch-icon" href="{prefix}assets/icons/apple-touch-icon.png">')
 
 def pwa_script(prefix=""):
-    return f'<script src="{prefix}assets/pwa.js" defer></script>'
+    return f'<script src="{prefix}assets/pwa.js?v={ASSET_V}" defer></script>'
 
 def esc(s): return html.escape(str(s if s is not None else ""), quote=True)
 def clean(s): return str(s if s is not None else "").strip()
@@ -995,7 +1003,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
      "item": base + "/browse/series/" + browse_slug("series", it["series"]) + ".html" if ("series", it["series"]) in browse_keys else base + "/browse/index.html"},
     {"@type": "ListItem", "position": 3, "name": title, "item": canonical}]})}
 {FONT_LINKS}
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v={ASSET_V}">
 {pwa_head("../")}
 {THEME_SCRIPT}
 </head><body>
@@ -1047,7 +1055,7 @@ try{{var r=JSON.parse(localStorage.getItem('recentUids')||'[]').filter(function(
 r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(0,20)))}}catch(e){{}}
 </script>
 {member_scripts('../', community=True)}
-<script src="../assets/price-chart.js"></script>
+<script src="../assets/price-chart.js?v={ASSET_V}"></script>
 {pwa_script("../")}
 {analytics_snippet(cfg)}
 </body></html>
@@ -1075,7 +1083,7 @@ def index_page(cfg, items):
 {seo_head(cfg, "샐러맨더 — 피규어 아카이브", f"넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·기록가를 모아 둔 아카이브. 오늘 발표된 신제품 정보도 함께 봅니다.", cfg["canonical_base"].rstrip("/") + "/", "website", (cfg["canonical_base"].rstrip("/") + "/" + hero_img) if hero_img else "", (hero.get("display_name") or hero["character"]) if hero else "샐러맨더 — 피규어 아카이브")}
 {json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": "샐러맨더 — 피규어 아카이브", "url": cfg["canonical_base"].rstrip("/") + "/", "inLanguage": "ko-KR"})}
 {FONT_LINKS}
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
 {pwa_head()}
 {THEME_SCRIPT}
 </head><body>
@@ -1173,7 +1181,7 @@ def index_page(cfg, items):
 </main>
 {site_footer(cfg, total)}
 <script>window.IMAGE_BASE={json.dumps(cfg['image_base_index'])}</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v={ASSET_V}"></script>
 {member_scripts()}
 {pwa_script()}
 {analytics_snippet(cfg)}
@@ -1189,7 +1197,7 @@ def simple_page(cfg, total, title, body_html, noindex=False, community=False, pa
 {'<meta name="robots" content="noindex">' if noindex else ''}
 {seo_head(cfg, title + " - 샐러맨더", description or (title + " — 샐러맨더 피규어 아카이브"), base + "/" + path)}
 {FONT_LINKS}
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_V}">
 {pwa_head(prefix)}
 {THEME_SCRIPT}
 </head><body>
@@ -1211,7 +1219,7 @@ def report_page(cfg, total):
     body = '<div id="feedbackRoot"><p class="cm-loading">제보 창구를 불러오는 중…</p></div>'
     return simple_page(cfg, total, "제보하기", body, path="report.html",
         description="피규어 정보 오류, 사진 문제, 신규 피규어를 샐러맨더 피규어 아카이브에 제보하는 페이지",
-        extra_scripts='<script src="assets/feedback.js"></script>')
+        extra_scripts=f'<script src="assets/feedback.js?v={ASSET_V}"></script>')
 
 def delete_account_page(cfg, total):
     """Google Play 데이터 보안용 계정 삭제 요청 페이지.
@@ -1244,7 +1252,7 @@ def delete_account_page(cfg, total):
 </article>"""
     return simple_page(cfg, total, "계정 삭제 요청", body, path="delete-account.html",
         description="샐러맨더 피규어 아카이브 앱과 웹사이트 계정 및 연결된 데이터의 삭제를 요청하는 페이지",
-        extra_scripts='<script src="assets/delete-account.js"></script>')
+        extra_scripts=f'<script src="assets/delete-account.js?v={ASSET_V}"></script>')
 
 # --- 갈래 페이지 (browse/) ---
 # 제조사·시리즈·카테고리·연도·종류별 목록 페이지를 만들어 내부 링크와
