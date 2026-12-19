@@ -513,6 +513,18 @@ def load_rows(args):
         for u in reg.get("images") or []:
             if u not in external_images:
                 external_images.append(u)
+        photo_source_url = reg.get("source_url", "")
+        photo_attribution = reg.get("attribution", "")
+        if not images and not external_images:
+            # 사진이 비어 있는 기존 항목은 검수 확정된 도감 보강 공식 사진을
+            # 목록 썸네일·상세 메인에도 쓴다(상세 보강 갤러리와 같은 사진·출처).
+            enr = ENRICHMENT.get(to_int(d["uid"])) or {}
+            enr_imgs = [i for i in (enr.get("images") or [])
+                        if clean(i.get("source_url")).startswith(("http://", "https://"))]
+            if enr_imgs:
+                external_images = [clean(i["source_url"]) for i in enr_imgs[:3]]
+                photo_source_url = clean(enr.get("source_url")) or clean(enr_imgs[0].get("page_url"))
+                photo_attribution = clean(enr_imgs[0].get("attribution"))
         year = clean(d["release_date"])[:4]
         items.append({
             "uid": to_int(d["uid"]),
@@ -524,8 +536,8 @@ def load_rows(args):
             "external_images": external_images,
             "registered_at": reg.get("registered_at", ""),
             "is_new": is_new_item(reg.get("registered_at", "")),
-            "photo_source_url": reg.get("source_url", ""),
-            "photo_attribution": reg.get("attribution", ""),
+            "photo_source_url": photo_source_url,
+            "photo_attribution": photo_attribution,
             "memo": clean(d["memo"]), "category": canonical_category(d["category"]),
             "image_page": to_int(d["image_page"]), "real_name": clean(d["real_name"]),
             "release_date": clean(d["release_date"]),

@@ -36,9 +36,13 @@ check("마지막 uid 2750 열림", "럭스" in by_uid[2750]["character"] and "�
       by_uid[2750]["character"])
 
 no_img = report["items_without_image"]
-check("이미지 없는 39개 페이지 존재",
-      len(no_img) == 39 and all((DIST / "figures" / f"{u}.html").exists() for u in no_img)
-      and all("이미지 준비 중" in (DIST / "figures" / f"{u}.html").read_text(encoding="utf-8") for u in no_img))
+check("이미지 없는 항목 페이지 존재 (보강 사진 폴백으로 감소 중)",
+      len(no_img) <= 39 and all((DIST / "figures" / f"{u}.html").exists() for u in no_img)
+      and all("이미지 준비 중" in (DIST / "figures" / f"{u}.html").read_text(encoding="utf-8") for u in no_img),
+      f"{len(no_img)}개")
+check("보강 확정 사진 폴백 썸네일 (uid 1312)",
+      bool(by_uid[1312].get("external_images"))
+      and by_uid[1312]["external_images"][0] in (DIST / "figures" / "1312.html").read_text(encoding="utf-8"))
 
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
