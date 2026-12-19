@@ -18,6 +18,39 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+
+  /* 본문 렌더: 이미지 URL·유튜브 링크를 임베드로, 그 외 URL은 링크로.
+     모든 텍스트는 esc()로 이스케이프하고 URL은 https만 허용한다. */
+  function youtubeId(url) {
+    var m = url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
+    return m ? m[1] : null;
+  }
+  function richBody(body) {
+    var text = String(body == null ? '' : body);
+    var parts = text.split(/(https?:\/\/[^\s<>"']+)/g);
+    var out = '';
+    parts.forEach(function (part) {
+      if (!/^https?:\/\//.test(part)) { out += esc(part).replace(/\n/g, '<br>'); return; }
+      var url = part.replace(/[)\].,!?]+$/, '');
+      var tail = part.slice(url.length);
+      var yt = youtubeId(url);
+      if (yt) {
+        out += '<span class="cm-embed"><iframe src="https://www.youtube-nocookie.com/embed/' + yt +
+          '" title="YouTube 동영상" loading="lazy" allowfullscreen ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+          'referrerpolicy="strict-origin-when-cross-origin"></iframe></span>' +
+          '<a class="cm-embed-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>';
+      } else if (/\.(jpe?g|png|webp|gif|avif)(\?[^\s]*)?$/i.test(url)) {
+        out += '<span class="cm-embed cm-embed-img"><img src="' + esc(url) +
+          '" alt="첨부 이미지" loading="lazy" referrerpolicy="no-referrer"></span>';
+      } else {
+        out += '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url) + '</a>';
+      }
+      out += esc(tail);
+    });
+    return out;
+  }
+
   function nick(row) {
     return (row.profiles && row.profiles.nickname) || '이름 없는 회원';
   }
@@ -153,7 +186,7 @@
       '<div class="cm-meta"><b>' + esc(nick(c)) + '</b>' +
       '<span>' + fmtDate(c.created_at) + '</span>' +
       (c.is_hidden ? '<span class="cm-hidden-badge">숨김 처리됨</span>' : '') + '</div>' +
-      '<p class="cm-body">' + esc(c.body).replace(/\n/g, '<br>') + '</p>' +
+      '<p class="cm-body">' + richBody(c.body) + '</p>' +
       actionBtns(c, targetType, likes.counts[c.id] || 0, !!likes.mine[c.id]);
     if (!c.parent_id) {
       h += ' <button type="button" class="cm-act" data-cm-reply="' + c.id + '">답글</button>' +
@@ -313,7 +346,7 @@
         return '<option value="' + c + '"' + (boardCat === c ? ' selected' : '') + '>' + CATS[c] + '</option>';
       }).join('') + '</select>' +
       '<input name="title" type="text" maxlength="120" placeholder="제목을 적어 주세요"></div>' +
-      '<textarea name="body" rows="8" maxlength="10000" placeholder="내용을 적어 주세요. 인증샷 글은 사진 링크를 함께 남겨 주세요."></textarea>' +
+      '<textarea name="body" rows="8" maxlength="10000" placeholder="내용을 적어 주세요. 이미지 주소나 유튜브 링크를 붙여넣으면 글 안에 바로 표시됩니다."></textarea>' +
       '<div class="cm-form-row"><span class="cm-hint">욕설·도배·불법 복제 거래·개인정보 노출은 숨김 처리될 수 있습니다.</span>' +
       '<button type="submit" class="btn primary">등록</button></div></form>' +
       '<div class="cm-tabs">' + tabs + '</div>' +
@@ -374,7 +407,7 @@
       '<h1>' + esc(post.title) + (post.is_hidden ? ' <span class="cm-hidden-badge">숨김 처리됨</span>' : '') + '</h1>' +
       '<div class="cm-meta"><b>' + esc(nick(post)) + '</b><span>' + fmtDate(post.created_at) +
       '</span><span>조회 ' + post.view_count + '</span></div>' +
-      '<div class="cm-post-body">' + esc(post.body).replace(/\n/g, '<br>') + '</div>' +
+      '<div class="cm-post-body">' + richBody(post.body) + '</div>' +
       actionBtns(post, 'post', postLikes.counts[post.id] || 0, !!postLikes.mine[post.id]) +
       '</article>' +
       '<section class="cm-post-comments"><h3>댓글 <span class="cm-count">' + comments.length + '개</span></h3>' +
