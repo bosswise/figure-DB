@@ -38,8 +38,11 @@
   (롱테일 검색 "넨도로이드 653 시로" 대응), canonical, OG 전체 세트
   (site_name/locale/title/description/type/url/image/image:alt),
   Twitter 카드(summary_large_image), Product 구조화 데이터(JSON-LD).
-  - 기록가는 판매가가 아니므로 구조화 데이터에 `offers`(가격·재고)는 넣지 않았다.
-    넣으면 검색 결과에 판매 중인 상품처럼 보여 오해를 부른다.
+  - Search Console 제품 스니펫 오류(offers/review/aggregateRating 중 하나 필요)를
+    해소하기 위해, 기록가가 있는 항목은 페이지에 보이는 기록가를
+    `offers.price`(KRW)로 명시한다. 실제 판매 재고는 알 수 없어
+    `availability`는 임의로 넣지 않는다. 기록가가 없는 항목은 `Product`가 아닌
+    `Thing`으로 선언해 같은 오류가 생기지 않게 한다.
 - 홈: OG 이미지(오늘의 소장품 사진), WebSite 구조화 데이터.
 - 게시판/신제품/약관 등 단순 페이지: 페이지별 canonical·설명 분리
   (기존에는 전부 홈 주소로 canonical이 걸려 있었다).

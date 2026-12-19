@@ -99,6 +99,25 @@ check("분석 코드 비어 있으면 스크립트 없음",
       bool(cfg.get("goatcounter_code")) == ("goatcounter" in shiro))
 check("canonical 도메인 통일", "https://salamanderfigure.co.kr/figures/1401.html" in shiro
       and "figure-museum.co.kr" not in shiro)
+# Search Console 제품 스니펫: Product에는 offers/review/aggregateRating 중 하나가 필수다.
+ld_blocks = [json.loads(m) for m in re.findall(
+    r'<script type="application/ld\+json">(.*?)</script>', shiro, re.S)]
+shiro_product = next((b for b in ld_blocks if b.get("@type") == "Product"), {})
+check("상세 Product 구조화 데이터 offers 기록가",
+      shiro_product.get("offers", {}).get("price") == by_uid[1401]["original_price"]
+      and shiro_product.get("offers", {}).get("priceCurrency") == "KRW"
+      and "availability" not in shiro_product.get("offers", {}),
+      str(shiro_product.get("offers")))
+bad_product_pages = []
+for detail_path in details:
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',
+                            detail_path.read_text(encoding="utf-8"), re.S):
+        data = json.loads(block)
+        if data.get("@type") == "Product" and not any(
+                data.get(k) for k in ("offers", "review", "aggregateRating")):
+            bad_product_pages.append(detail_path.name)
+check("전 상세 Product 스니펫 필수 필드", not bad_product_pages,
+      f"누락 {len(bad_product_pages)}개")
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
       and "삭제·수정 요청" in shiro)
 check("디자인 테마 반영", "소장품 기록" in shiro and "Noto+Serif+KR" in shiro)

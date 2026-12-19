@@ -963,18 +963,26 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     if it["release_date"]: description += f" · 발매 {it['release_date']}"
     if it["original_price"] is not None: description += f" · 기록가 {it['original_price']:,}원"
     description += " 가격 변동 그래프와 공식 사진 — 샐러맨더 피규어 아카이브 소장품 기록"
-    product_ld = {"@context": "https://schema.org", "@type": "Product",
-                  "name": title, "sku": f"figure-{it['uid']}",
-                  "description": description, "url": canonical,
-                  "category": pos or it["category"]}
-    if it["manufacturer"]:
+    # Google 제품 스니펫은 Product에 offers/review/aggregateRating 중 하나를 요구한다.
+    # 기록가가 있는 항목은 페이지에 보이는 기록가를 offers.price로 명시한다.
+    # 실제 판매 재고는 알 수 없으므로 availability는 임의로 넣지 않는다.
+    # 기록가가 없으면 Product로 선언하지 않아 같은 오류가 재발하지 않게 한다.
+    has_recorded_price = isinstance(it["original_price"], (int, float)) and it["original_price"] > 0
+    product_ld = {"@context": "https://schema.org",
+                  "@type": "Product" if has_recorded_price else "Thing",
+                  "name": title, "description": description, "url": canonical}
+    if has_recorded_price:
+        product_ld["sku"] = f"figure-{it['uid']}"
+        product_ld["category"] = pos or it["category"]
+        product_ld["offers"] = {"@type": "Offer", "url": canonical,
+                                "priceCurrency": "KRW", "price": it["original_price"]}
+    if has_recorded_price and it["manufacturer"]:
         product_ld["brand"] = {"@type": "Brand", "name": it["manufacturer"]}
     if og_img and not it.get("adult"): product_ld["image"] = og_img
     alt_names = [a for a in it.get("aliases", []) if a != title]
     if alt_names: product_ld["alternateName"] = alt_names[:8]
-    if re.match(r"^\d{4}-\d{2}-\d{2}$", it["release_date"] or ""):
+    if has_recorded_price and re.match(r"^\d{4}-\d{2}-\d{2}$", it["release_date"] or ""):
         product_ld["releaseDate"] = it["release_date"]
-    # 기록가는 판매가가 아니므로 offers(가격·재고)는 넣지 않는다.
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
