@@ -1478,14 +1478,19 @@ def mypage_page(cfg, total):
         noindex=True, path="mypage.html")
 
 LEGAL_DATE = "2026년 12월 15일"
-OPERATOR_BLANK = '<span class="blank">운영자 이름/상호 입력</span>'
-CONTACT_BLANK = '<span class="blank">문의 이메일 입력</span>'
+OPERATOR_NAME = "샐러맨더 운영자"
+
+def legal_contact(cfg):
+    email = html.escape(str(cfg.get("contact_email") or "").strip(), quote=True)
+    return f'<a href="mailto:{email}">{email}</a>'
 
 def privacy_page(cfg, total):
+    operator = OPERATOR_NAME
+    contact = legal_contact(cfg)
     body = f"""<article class="legal">
 <span class="eyebrow">Privacy Policy</span>
 <h1>개인정보처리방침</h1>
-<p class="legal-date">시행일: {LEGAL_DATE} · 운영자: {OPERATOR_BLANK}</p>
+<p class="legal-date">시행일: {LEGAL_DATE} · 운영자: {operator}</p>
 <p>샐러맨더 — 피규어 아카이브(이하 “사이트”)는 회원의 개인정보를 아래와 같이 처리합니다. 수집 항목을 최소로 유지하는 것을 원칙으로 합니다.</p>
 <h2>1. 수집하는 개인정보 항목</h2>
 <ul>
@@ -1507,21 +1512,23 @@ def privacy_page(cfg, total):
 <h2>5. 처리 위탁과 국외 이전</h2>
 <p>회원 인증과 데이터 저장은 Supabase(Supabase Inc.)의 클라우드 서비스를 이용합니다. 이에 따라 이메일, 닉네임, 컬렉션 기록이 Supabase 서버가 위치한 국외(미국 등)로 이전·저장될 수 있습니다. 사이트 호스팅은 GitHub Pages를 이용합니다.</p>
 <h2>6. 회원의 권리</h2>
-<p>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있고, 탈퇴를 통해 삭제를 요청할 수 있습니다. 계정 삭제는 앱을 삭제한 뒤에도 <a href="delete-account.html">계정 삭제 요청 페이지</a>에서 가입 이메일로 요청할 수 있습니다. 알림 수신 동의는 언제든지 철회할 수 있습니다. 그 밖의 요청은 {CONTACT_BLANK} 으로 보내 주세요.</p>
+<p>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있고, 탈퇴를 통해 삭제를 요청할 수 있습니다. 계정 삭제는 앱을 삭제한 뒤에도 <a href="delete-account.html">계정 삭제 요청 페이지</a>에서 가입 이메일로 요청할 수 있습니다. 알림 수신 동의는 언제든지 철회할 수 있습니다. 그 밖의 요청은 {contact} 으로 보내 주세요.</p>
 <h2>7. 쿠키와 로컬 저장소</h2>
 <p>로그인 상태 유지와 화면 테마(다크 모드) 설정을 위해 브라우저 저장소를 사용합니다. 광고가 게재되는 경우 광고 사업자가 쿠키를 사용할 수 있으며, 이는 브라우저 설정에서 차단할 수 있습니다.</p>
 <h2>8. 개인정보 보호책임자</h2>
-<p>{OPERATOR_BLANK} · 문의: {CONTACT_BLANK}</p>
+<p>{operator} · 문의: {contact}</p>
 <h2>9. 방침 변경</h2>
 <p>이 방침이 바뀌면 시행일과 변경 내용을 사이트에 공지합니다.</p>
 </article>"""
     return simple_page(cfg, total, "개인정보처리방침", body, path="privacy.html")
 
 def terms_page(cfg, total):
+    operator = OPERATOR_NAME
+    contact = legal_contact(cfg)
     body = f"""<article class="legal">
 <span class="eyebrow">Terms of Service</span>
 <h1>이용약관</h1>
-<p class="legal-date">시행일: {LEGAL_DATE} · 운영자: {OPERATOR_BLANK}</p>
+<p class="legal-date">시행일: {LEGAL_DATE} · 운영자: {operator}</p>
 <h2>1. 목적</h2>
 <p>이 약관은 샐러맨더 — 피규어 아카이브(이하 “사이트”)가 제공하는 피규어 정보 아카이브와 회원 서비스(내 컬렉션, 위시리스트 등)의 이용 조건을 정합니다.</p>
 <h2>2. 서비스 내용</h2>
@@ -1552,7 +1559,7 @@ def terms_page(cfg, total):
 <h2>8. 약관 변경</h2>
 <p>약관이 바뀌면 시행일과 변경 내용을 사이트에 공지합니다. 변경 후에도 서비스를 계속 이용하면 변경된 약관에 동의한 것으로 봅니다.</p>
 <h2>9. 문의</h2>
-<p>{OPERATOR_BLANK} · {CONTACT_BLANK}</p>
+<p>{operator} · {contact}</p>
 </article>"""
     return simple_page(cfg, total, "이용약관", body, path="terms.html")
 

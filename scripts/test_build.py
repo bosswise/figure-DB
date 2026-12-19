@@ -75,6 +75,17 @@ check("계정 삭제 요청 feedback 연결",
 check("개인정보처리방침·푸터 계정 삭제 링크",
       'href="delete-account.html"' in (DIST / "privacy.html").read_text(encoding="utf-8")
       and 'href="delete-account.html"' in (DIST / "index.html").read_text(encoding="utf-8"))
+_legal_cfg = json.loads((ROOT / "config" / "site_config.json").read_text(encoding="utf-8"))
+_privacy = (DIST / "privacy.html").read_text(encoding="utf-8")
+_terms = (DIST / "terms.html").read_text(encoding="utf-8")
+check("약관 운영자·문의 이메일 빈칸 없음",
+      _legal_cfg.get("contact_email") == "salamanderfigure@gmail.com"
+      and all("샐러맨더 운영자" in page
+              and 'href="mailto:salamanderfigure@gmail.com"' in page
+              and "salamanderfigure@gmail.com" in page
+              and "운영자 이름/상호 입력" not in page
+              and "문의 이메일 입력" not in page
+              for page in (_privacy, _terms)))
 price_hist = [json.loads(l) for l in
               (ROOT / "data" / "price_history.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 check("가격 이력 포인트 전 항목", len({r["uid"] for r in price_hist}) == N
