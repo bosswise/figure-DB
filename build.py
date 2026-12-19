@@ -55,8 +55,9 @@ CATEGORY_CANONICAL = {"anime": "Anime", "game": "Game", "vocaloid": "VOCALOID",
 def canonical_category(value):
     v = clean(value)
     return CATEGORY_CANONICAL.get(v.casefold(), v)
-FONT_LINKS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
-              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
+FONT_LINKS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquareRound@master/nanumsquareround.min.css">\n'
+              '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
+              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
 THEME_SCRIPT = ("<script>document.documentElement.dataset.theme=localStorage.getItem('theme')"
                 "||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>")
 
