@@ -109,6 +109,19 @@ def load_registered_new():
     return {int(k): v for k, v in data.items()}
 REGISTERED_NEW = load_registered_new()
 
+# 삭제 uid 등록부: 피규어가 아닌 항목 등을 지울 때 data/deleted_uids.json에 남긴다.
+# 삭제된 uid는 재사용하지 않고, 시트/CSV에 행이 되살아나도 빌드에서 항상 제외한다.
+def load_deleted_uids():
+    p = ROOT / "data" / "deleted_uids.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    return {int(it["uid"]): it for it in data.get("items", [])}
+DELETED_UIDS = load_deleted_uids()
+
 # 사진 순서 교정: 메인 사진이 받침대/박스/부품/특전인 항목은
 # data/photo_order_overrides.json에 본체 전신 사진이 1번이 되는 순서를 기록한다.
 # 시트 원본 순서와 무관하게 빌드에서 적용되며, 규칙은 docs/photo_policy.md 참고.
@@ -524,6 +537,8 @@ def load_rows(args):
         d = dict(zip(FIELDS, r[:len(FIELDS)]))
         if not clean(d["uid"]) and not clean(d["character"]):
             continue
+        if to_int(d["uid"]) in DELETED_UIDS:
+            continue
         raw_images = [x.strip() for x in clean(d["image"]).split(",") if x.strip()]
         external_images = [x for x in raw_images if x.startswith(("http://", "https://"))]
         images = [x + ".jpg" for x in raw_images if not x.startswith(("http://", "https://"))]
@@ -651,10 +666,26 @@ def validate(items, images_dir):
     return report
 
 def legacy_maps(items):
-    # 옛 items/N.html (원본 행 순서 0부터) -> uid (행 순서 기준 N+1번째 항목)
-    old_items = {str(i): it["uid"] for i, it in enumerate(items)}
-    # 옛 ?id=N (이미지 있는 행만 남긴 뒤 재번호) -> uid
-    old_query = {str(i): it["uid"] for i, it in enumerate([x for x in items if x["images"]])}
+    # 옛 주소 매핑은 삭제·추가로 다시 번호를 매기면 안 된다(공유 링크가 다른
+    # 피규어를 열게 됨). 기존 data/legacy_id_map.json을 동결본으로 쓰고,
+    # 삭제된 uid로 가는 매핑만 빼고, 동결본에 없는 새 uid만 uid-1로 추가한다.
+    live = {it["uid"] for it in items}
+    frozen = {}
+    p = ROOT / "data" / "legacy_id_map.json"
+    if p.exists():
+        try:
+            frozen = json.loads(p.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            frozen = {}
+    old_items = {k: v for k, v in (frozen.get("old_items") or {}).items() if v in live}
+    old_query = {k: v for k, v in (frozen.get("old_query_id") or {}).items() if v in live}
+    if not old_items:
+        old_items = {str(it["uid"] - 1): it["uid"] for it in items}
+    else:
+        known = set(old_items.values())
+        for it in items:
+            if it["uid"] not in known and str(it["uid"] - 1) not in old_items:
+                old_items[str(it["uid"] - 1)] = it["uid"]
     return {"old_items": old_items, "old_query_id": old_query}
 
 # --- 사진 출처 표기 (docs/photo_policy.md) ---
@@ -1856,6 +1887,9 @@ def main():
     # 삭제(removed) 지정 사진은 파일도 게시본에서 뺀다. 다른 항목이 같은 파일을 쓰면 유지.
     keep_stems = {Path(im).stem for it in items for im in it["available_images"]}
     removed_stems = {Path(im).stem for it in items for im in it.get("removed_images", [])} - keep_stems
+    # 삭제된 항목 전용 사진도 게시본에서 뺀다(다른 항목이 쓰는 파일은 유지).
+    removed_stems |= {Path(im).stem for it in DELETED_UIDS.values()
+                      for im in it.get("images", [])} - keep_stems
     if opt.is_dir():
         for kind in ("thumb", "full"):
             src_dir = opt / kind

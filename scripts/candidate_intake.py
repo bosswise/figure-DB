@@ -123,7 +123,10 @@ def main():
         "dedupe": dedupe(fields, items),
         # 대기열에 이미 있는 후보 수만큼 밀어 예상 uid 충돌을 피한다.
         # 실제 uid는 승인 시점에 순차 부여한다.
-        "proposed_uid": max(it["uid"] for it in items) + 1 + (
+        # 삭제된 uid는 재사용하지 않으므로 삭제 등록부까지 포함해 최대값을 잡는다.
+        "proposed_uid": max([it["uid"] for it in items] + [int(it["uid"]) for it in
+            json.loads((ROOT / "data" / "deleted_uids.json").read_text(encoding="utf-8")).get("items", [])
+            ] if (ROOT / "data" / "deleted_uids.json").exists() else [it["uid"] for it in items]) + 1 + (
             sum(1 for _ in open(args.staging, encoding="utf-8"))
             if Path(args.staging).exists() and not args.dry_run else 0),
          "extraction_warnings": extracted["warnings"] + args.warning + (

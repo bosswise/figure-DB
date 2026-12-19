@@ -17,11 +17,15 @@ by_uid = {it["uid"]: it for it in items}
 N = len(items)  # 카탈로그는 매일 자라므로 개수는 동적으로 검증한다
 
 check("uid 유일성", len(by_uid) == len(items) == N, f"{len(items)}개")
-check("uid 범위 1~N, 누락 없음", sorted(by_uid) == list(range(1, N + 1)))
+_deleted = {it["uid"] for it in json.loads((ROOT / "data" / "deleted_uids.json").read_text(encoding="utf-8")).get("items", [])} if (ROOT / "data" / "deleted_uids.json").exists() else set()
+check("삭제 uid는 카탈로그에 없고 재사용되지 않음", not (_deleted & set(by_uid))
+      and all(not (DIST / "figures" / f"{u}.html").exists() for u in _deleted),
+      f"삭제 {len(_deleted)}건")
+check("uid 누락은 삭제분뿐", sorted(set(range(1, max(by_uid) + 1)) - set(by_uid)) == sorted(_deleted))
 details = list((DIST / "figures").glob("*.html"))
 check("/figures/ 상세 페이지 전 항목", len(details) == N, f"{len(details)}개")
 redirects = list((DIST / "items").glob("*.html"))
-check("옛 items/ 리다이렉트 전 항목", len(redirects) == N, f"{len(redirects)}개")
+check("옛 items/ 리다이렉트 전 항목", len(redirects) == len(legacy["old_items"]), f"{len(redirects)}개")
 
 shiro = (DIST / "figures" / "1401.html").read_text(encoding="utf-8")
 check("uid 1401이 시로를 염", "시로" in by_uid[1401]["character"] and "시로" in shiro,
@@ -241,7 +245,10 @@ check("갈래 카드 성인 블러 CSS 준비", "card.adult" in (DIST / "assets"
 check("목록 JS 성인 블러+배지",
       "adultBadge" in (DIST / "assets" / "app.js").read_text(encoding="utf-8"))
 check("성인 CSS 블러", "blur(18px)" in (DIST / "assets" / "style.css").read_text(encoding="utf-8"))
-check("성인식 오탐 제외", not by_uid[1782].get("adult") and not by_uid[1783].get("adult"))
+sys.path.insert(0, str(ROOT))
+from build import adult_reason as _adult_reason
+check("성인식 오탐 제외", not _adult_reason({"character": "넨도로이드모어 드레스업 성인식 후리소데"})
+      and not _adult_reason({"character": "넨도로이드모어 드레스업 성인식 하카마"}))
 
 # 이름 풀네임/별칭 (docs/name_policy.md)
 check("전 항목 display_name·aliases 존재",
