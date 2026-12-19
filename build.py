@@ -400,6 +400,17 @@ def analytics_snippet(cfg):
     return (f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
             f'async src="//gc.zgo.at/count.js"></script>')
 
+def adsense_head(cfg):
+    """AdSense 소유권 확인·광고 로더. config의 adsense_client가 있으면
+    전 페이지 <head>에 넣는다(2026-12-19 salamanderfigure.co.kr 신청).
+    자동 광고는 AdSense 콘솔에서 꺼 둔 상태이고, 슬롯 광고는
+    adsense_enabled+슬롯 ID가 생길 때 ad_slot이 같은 로더를 쓴다."""
+    client = clean(cfg.get("adsense_client"))
+    if not re.match(r"^ca-pub-\d+$", client):
+        return ""
+    return (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/'
+            f'adsbygoogle.js?client={esc(client)}" crossorigin="anonymous"></script>')
+
 def member_scripts(prefix="", community=False):
     if not SUPABASE:
         return ""
@@ -811,8 +822,6 @@ def ad_slot(cfg, slot="detail", prefix="", variant=0):
                 f'<ins class="adsbygoogle" style="display:block" data-ad-client="{esc(client)}" '
                 f'data-ad-slot="{esc(slot_id)}" data-ad-format="auto" '
                 f'data-full-width-responsive="true"></ins></aside>'
-                f'<script async src="https://pagead2.googlesyndication.com/pagead/js/'
-                f'adsbygoogle.js?client={esc(client)}" crossorigin="anonymous"></script>'
                 f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}})</script>')
     eyebrow, title, body, href, cta = HOUSE_BANNERS[variant % len(HOUSE_BANNERS)]
     return (f'<aside class="ad-slot house" data-ad-slot="{esc(slot)}" aria-label="광고">'
@@ -1009,6 +1018,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 <link rel="stylesheet" href="../assets/style.css?v={ASSET_V}">
 {pwa_head("../")}
 {THEME_SCRIPT}
+{adsense_head(cfg)}
 </head><body>
 {site_header(cfg, total, prefix="../")}
 <main class="wrap">
@@ -1089,6 +1099,7 @@ def index_page(cfg, items):
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
 {pwa_head()}
 {THEME_SCRIPT}
+{adsense_head(cfg)}
 </head><body>
 {site_header(cfg, total, inline_theme=False)}
 <main class="wrap">
@@ -1203,6 +1214,7 @@ def simple_page(cfg, total, title, body_html, noindex=False, community=False, pa
 <link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_V}">
 {pwa_head(prefix)}
 {THEME_SCRIPT}
+{adsense_head(cfg)}
 </head><body>
 {site_header(cfg, total, prefix=prefix)}
 <main class="wrap">

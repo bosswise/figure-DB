@@ -119,6 +119,16 @@ check("공식 스토어 자리+정품 안내", "공식 스토어" in shiro and "
 cfg = json.loads((ROOT / "config" / "site_config.json").read_text(encoding="utf-8"))
 check("분석 코드 비어 있으면 스크립트 없음",
       bool(cfg.get("goatcounter_code")) == ("goatcounter" in shiro))
+_ads_client = cfg.get("adsense_client", "")
+_ads_snippet = ("https://pagead2.googlesyndication.com/pagead/js/"
+                f"adsbygoogle.js?client={_ads_client}")
+_home_html = (DIST / "index.html").read_text(encoding="utf-8")
+check("AdSense 코드 head 삽입 (홈·상세)",
+      bool(_ads_client) and _ads_snippet in _home_html.split("</head>")[0]
+      and _ads_snippet in shiro.split("</head>")[0])
+check("ads.txt pub ID 일치",
+      f"google.com, {_ads_client.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0"
+      in (DIST / "ads.txt").read_text(encoding="utf-8"))
 check("canonical 도메인 통일", "https://salamanderfigure.co.kr/figures/1401.html" in shiro
       and "figure-museum.co.kr" not in shiro)
 # Search Console 제품 스니펫: Product에는 offers/review/aggregateRating 중 하나가 필수다.

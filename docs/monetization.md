@@ -20,8 +20,13 @@
 
 ## 3. 수익 자리
 - 광고 슬롯(목록 24개마다, 상세, 갈래, 가이드): 지금은 자체 배너
-  (신제품·커뮤니티·프리미엄 베타). 도메인 구매 + AdSense 승인 후
+  (신제품·커뮤니티·프리미엄 베타). AdSense 승인 후
   `adsense_enabled: true`와 슬롯 ID를 넣으면 같은 자리가 광고로 교체된다.
+- AdSense: 2026-12-19 `salamanderfigure.co.kr`로 신청해 소유권 확인용
+  코드 스니펫을 전 페이지 `<head>`에 삽입했다(`config/site_config.json`의
+  `adsense_client`, `build.py`의 `adsense_head`). `static/ads.txt`도 같은
+  pub ID다. 자동 광고는 콘솔에서 꺼 둔 상태라 승인돼도 슬롯을 켜기 전에는
+  광고가 뜨지 않는다.
 - 공식 스토어 링크: 상세 페이지에 제조사 공식 제품 페이지를 연결한다.
   제휴 계약이 생기면 `official_stores`에 제조사별 공식 스토어 검색 주소를
   등록한다. 정품 취급이 확인된 곳만 넣고, 제휴 고지 문구를 유지한다.
