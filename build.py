@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 
 def _asset_version():
     h = hashlib.sha256()
-    for name in ["style.css","app.js","member.js","community.js","feedback.js","delete-account.js","price-chart.js","pwa.js","events.js"]:
+    for name in ["style.css","app.js","member.js","community.js","feedback.js","delete-account.js","price-chart.js","pwa.js","events.js","lightbox.js"]:
         f = ROOT / "assets" / name
         if f.exists(): h.update(f.read_bytes())
     return h.hexdigest()[:10]
@@ -433,7 +433,8 @@ def pwa_head(prefix=""):
             f'<link rel="apple-touch-icon" href="{prefix}assets/icons/apple-touch-icon.png">')
 
 def pwa_script(prefix=""):
-    return f'<script src="{prefix}assets/pwa.js?v={ASSET_V}" defer></script>'
+    return (f'<script src="{prefix}assets/pwa.js?v={ASSET_V}" defer></script>\n'
+            f'<script src="{prefix}assets/lightbox.js?v={ASSET_V}" defer></script>')
 
 def esc(s): return html.escape(str(s if s is not None else ""), quote=True)
 def clean(s): return str(s if s is not None else "").strip()
@@ -1041,7 +1042,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 </div>
 <h2 class="shops-title">공식 스토어 · 쇼핑 검색</h2>
 {official_store_html(it, cfg)}
-<div class="shops">{shops}</div>
+<div class="shops">{shops}<a class="shop" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query={q}+%ED%94%BC%EA%B7%9C%EC%96%B4">유튜브에서 관련 영상 검색</a></div>
 <p class="sample-note affiliate-note">위 쇼핑 검색 링크는 제휴 링크로, 링크를 통해 구매하시면 운영자에게 수수료가 지급될 수 있습니다. 검색 결과와 가격은 각 쇼핑몰에서 확인해 주세요. 이 페이지의 기록가는 실시간 시세가 아닙니다.</p>
 </div></div>
 {enrichment_section(it)}
@@ -1492,7 +1493,7 @@ def mypage_page(cfg, total):
         '<div id="myPage" data-prefix=""><p class="my-loading">불러오는 중…</p></div>',
         noindex=True, path="mypage.html")
 
-LEGAL_DATE = "2026년 12월 15일"
+LEGAL_DATE = "2026년 12월 20일"
 OPERATOR_NAME = "샐러맨더 운영자"
 
 def legal_contact(cfg):
@@ -1510,22 +1511,24 @@ def privacy_page(cfg, total):
 <h2>1. 수집하는 개인정보 항목</h2>
 <ul>
 <li>회원가입 시(필수): 이메일 주소, 비밀번호(암호화되어 저장되며 운영자도 원본을 볼 수 없습니다), 닉네임</li>
+<li>회원가입 시(선택): 성별, 생년월일 — 입력하지 않아도 가입과 서비스 이용에 불이익이 없습니다</li>
 <li>선택: 신제품·발매 알림 메일 수신 동의 여부, 프로필 소개·아바타</li>
 <li>서비스 이용 중 생성: 보유/위시리스트 표시 기록, 평점·댓글·게시글, 접속 로그(보안·장애 대응 목적)</li>
 </ul>
-<p>실명, 전화번호, 주소, 결제 정보는 수집하지 않습니다.</p>
+<p>성별과 생년월일은 공개 프로필에 표시하지 않습니다. 실명, 전화번호, 주소, 결제 정보는 수집하지 않습니다.</p>
 <h2>2. 수집·이용 목적</h2>
 <ul>
 <li>회원 식별과 로그인, 내 컬렉션·위시리스트 저장</li>
 <li>동의한 회원에게 신제품·발매 알림 발송(선택 동의 시에만)</li>
+<li>선택 입력한 성별·생년월일은 연령대·성별 분포 등 개인을 식별하지 않는 통계 산출과, 그에 기반한 콘텐츠·행사 기획 및 서비스 개선</li>
 <li>부정 이용 방지와 서비스 안정성 확보</li>
 </ul>
 <h2>3. 보유·이용 기간과 파기</h2>
-<p>회원 탈퇴 시 프로필, 컬렉션, 위시리스트 기록과 본인이 쓴 평점·댓글·게시글을 지체 없이 삭제합니다. 법령상 보존 의무가 있는 경우 해당 기간 동안만 분리 보관 후 파기합니다.</p>
+<p>성별·생년월일은 마이페이지에서 언제든 수정하거나 비워 삭제할 수 있습니다. 회원 탈퇴 시 성별·생년월일을 포함한 프로필, 컬렉션, 위시리스트 기록과 본인이 쓴 평점·댓글·게시글을 지체 없이 삭제합니다. 법령상 보존 의무가 있는 경우 해당 기간 동안만 분리 보관 후 파기합니다.</p>
 <h2>4. 제3자 제공</h2>
 <p>회원의 개인정보를 제3자에게 제공하거나 판매하지 않습니다. 법령에 근거한 요청이 있는 경우에만 예외로 합니다.</p>
 <h2>5. 처리 위탁과 국외 이전</h2>
-<p>회원 인증과 데이터 저장은 Supabase(Supabase Inc.)의 클라우드 서비스를 이용합니다. 이에 따라 이메일, 닉네임, 컬렉션 기록이 Supabase 서버가 위치한 국외(미국 등)로 이전·저장될 수 있습니다. 사이트 호스팅은 GitHub Pages를 이용합니다.</p>
+<p>회원 인증과 데이터 저장은 Supabase(Supabase Inc.)의 클라우드 서비스를 이용합니다. 이에 따라 이메일, 닉네임, 선택 입력한 성별·생년월일, 컬렉션 기록이 Supabase 서버가 위치한 국외(미국 등)로 이전·저장될 수 있습니다. 사이트 호스팅은 GitHub Pages를 이용합니다.</p>
 <h2>6. 회원의 권리</h2>
 <p>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있고, 탈퇴를 통해 삭제를 요청할 수 있습니다. 계정 삭제는 앱을 삭제한 뒤에도 <a href="delete-account.html">계정 삭제 요청 페이지</a>에서 가입 이메일로 요청할 수 있습니다. 알림 수신 동의는 언제든지 철회할 수 있습니다. 그 밖의 요청은 {contact} 으로 보내 주세요.</p>
 <h2>7. 쿠키와 로컬 저장소</h2>
@@ -1556,7 +1559,7 @@ def terms_page(cfg, total):
 <p>사이트의 기록가는 발매·기록 가격이며 실시간 시세가 아닙니다. 정보와 사진의 권리는 각 제조사와 원작 권리자에게 있으며, 사진 출처는 상세 페이지에 표기합니다. 삭제·수정 요청은 제보 창구로 등록 번호와 함께 보내 주세요.</p>
 <h2>4. 회원가입과 계정</h2>
 <ul>
-<li>회원가입은 이메일과 닉네임으로 하며, 타인의 정보를 도용해서는 안 됩니다.</li>
+<li>회원가입은 이메일과 닉네임으로 하며, 성별·생년월일은 선택 입력입니다. 타인의 정보를 도용해서는 안 됩니다.</li>
 <li>계정과 비밀번호 관리 책임은 회원 본인에게 있습니다.</li>
 <li>회원은 언제든지 탈퇴할 수 있으며, 탈퇴 시 회원 데이터는 개인정보처리방침에 따라 삭제됩니다.</li>
 </ul>
@@ -1772,7 +1775,7 @@ def main():
     (out / "items").mkdir(parents=True)
     (out / "data").mkdir(parents=True)
     (out / "assets").mkdir(parents=True)
-    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "delete-account.js", "price-chart.js", "pwa.js", "events.js"]:
+    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "delete-account.js", "price-chart.js", "pwa.js", "events.js", "lightbox.js"]:
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     if SUPABASE:
         (out / "assets" / "member-config.js").write_text(

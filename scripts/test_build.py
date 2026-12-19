@@ -64,6 +64,28 @@ check("행사 캘린더 페이지 (목록+달력+필터+공식 링크+재고 문
       and (DIST / "assets" / "events.js").exists()
       and all(e.get("source_url") and e["source_url"] in _events_html for e in _events_data),
       f"{len(_events_data)}건")
+_member_js = (DIST / "assets" / "member.js").read_text(encoding="utf-8")
+check("마이페이지 개인정보 수정+비밀번호 변경",
+      "data-profile-form" in _member_js and "data-password-form" in _member_js
+      and "updateProfile" in _member_js and "changePassword" in _member_js
+      and "auth.updateUser" in _member_js and "resetPasswordForEmail" in _member_js
+      and "현재 비밀번호가 맞지 않습니다" in _member_js
+      and (DIST / "mypage.html").exists())
+_schema6 = (ROOT / "supabase" / "schema6.sql").read_text(encoding="utf-8")
+check("가입 성별·생년월일 선택 입력+비공개 저장",
+      'name="gender"' in _member_js and 'name="birth_date"' in _member_js
+      and "data-field=\"demographics\"" in _member_js
+      and "get_my_profile" in _member_js and "cleanBirthDate" in _member_js
+      and "입력하지 않아도 가입" in _member_js
+      and "add column if not exists gender" in _schema6
+      and "add column if not exists birth_date" in _schema6
+      and "revoke select on table public.profiles from anon, authenticated" in _schema6
+      and "grant select (id, nickname, avatar_url, bio, role, plan" in _schema6)
+check("개인정보처리방침 성별·생년월일 선택 수집 목적",
+      "회원가입 시(선택): 성별, 생년월일" in (DIST / "privacy.html").read_text(encoding="utf-8")
+      and "개인을 식별하지 않는 통계" in (DIST / "privacy.html").read_text(encoding="utf-8")
+      and "마이페이지에서 언제든 수정하거나 비워 삭제" in (DIST / "privacy.html").read_text(encoding="utf-8")
+      and "공개 프로필에 표시하지 않습니다" in (DIST / "privacy.html").read_text(encoding="utf-8"))
 check("헤더 행사 캘린더 링크", 'href="events.html"' in (DIST / "index.html").read_text(encoding="utf-8"))
 report = (DIST / "report.html").read_text(encoding="utf-8")
 check("자체 제보 페이지 (구글 설문지 없음)", "feedbackRoot" in report and "assets/feedback.js" in report

@@ -25,9 +25,16 @@ create table if not exists public.profiles (
   role        text not null default 'user' check (role in ('user', 'admin')),
   -- 마케팅(신제품 알림 등) 수신 동의는 가입 동의와 분리한 선택 항목
   marketing_opt_in boolean not null default false,
+  -- 선택 입력·비공개 (schema6.sql). 공개 조회 컬럼에서 제외합니다.
+  gender      text check (gender is null or gender in ('female', 'male', 'other', 'prefer_not_to_say')),
+  birth_date  date check (birth_date is null or (birth_date >= date '1900-01-01' and birth_date <= current_date)),
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
+
+alter table public.profiles
+  add column if not exists gender text,
+  add column if not exists birth_date date;
 
 -- 내 컬렉션(보유): 회원 1명 × 피규어 1점은 한 행. 기본값 비공개.
 create table if not exists public.collections (
@@ -69,19 +76,42 @@ set search_path = public
 as $$
 declare
   v_nickname text := nullif(trim(new.raw_user_meta_data ->> 'nickname'), '');
+  v_gender text := nullif(trim(new.raw_user_meta_data ->> 'gender'), '');
+  v_birth_date date := null;
 begin
+  if v_gender not in ('female', 'male', 'other', 'prefer_not_to_say') then
+    v_gender := null;
+  end if;
   begin
-    insert into public.profiles (id, nickname, marketing_opt_in)
+    if coalesce(new.raw_user_meta_data ->> 'birth_date', '') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
+      v_birth_date := (new.raw_user_meta_data ->> 'birth_date')::date;
+      if v_birth_date < date '1900-01-01' or v_birth_date > current_date then
+        v_birth_date := null;
+      end if;
+    end if;
+  exception when others then
+    v_birth_date := null;
+  end;
+
+  begin
+    insert into public.profiles (id, nickname, marketing_opt_in, gender, birth_date)
     values (
       new.id,
       v_nickname,
-      coalesce((new.raw_user_meta_data ->> 'marketing_opt_in')::boolean, false)
+      coalesce((new.raw_user_meta_data ->> 'marketing_opt_in')::boolean, false),
+      v_gender,
+      v_birth_date
     )
     on conflict (id) do nothing;
   exception when unique_violation then
-    -- 닉네임 중복: 프로필은 만들되 닉네임은 비워 두고 마이페이지에서 다시 정하게 함
-    insert into public.profiles (id, nickname, marketing_opt_in)
-    values (new.id, null, coalesce((new.raw_user_meta_data ->> 'marketing_opt_in')::boolean, false))
+    insert into public.profiles (id, nickname, marketing_opt_in, gender, birth_date)
+    values (
+      new.id,
+      null,
+      coalesce((new.raw_user_meta_data ->> 'marketing_opt_in')::boolean, false),
+      v_gender,
+      v_birth_date
+    )
     on conflict (id) do nothing;
   end;
   return new;
@@ -193,9 +223,15 @@ create policy "wishlist_delete_own"
 -- 4. 권한(grants): RLS가 최종 관문이지만, 테이블 접근 권한 자체도 최소로.
 --    anon(비로그인)은 공개 프로필/공개 컬렉션 읽기만, 쓰기는 로그인 회원만.
 -- ---------------------------------------------------------------------
-grant select on public.profiles, public.collections, public.wishlist to anon;
+-- profiles는 공개 컬럼만 직접 조회 허용합니다(gender/birth_date/marketing_opt_in 제외).
+-- 본인 전체 프로필은 schema6.sql의 get_my_profile() RPC로 조회합니다.
+revoke select on table public.profiles from anon, authenticated;
+grant select (id, nickname, avatar_url, bio, role, created_at, updated_at)
+  on table public.profiles to anon, authenticated;
+grant insert, update, delete on table public.profiles to authenticated;
+grant select on public.collections, public.wishlist to anon;
 grant select, insert, update, delete
-  on public.profiles, public.collections, public.wishlist to authenticated;
+  on public.collections, public.wishlist to authenticated;
 
 -- =====================================================================
 -- 끝. 실행 후 확인할 것:
