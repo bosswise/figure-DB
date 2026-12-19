@@ -1,0 +1,188 @@
+{
+ "checked_at": "2026-12-19",
+ "events": [
+  {
+   "address": "서울 마포구 양화로 188",
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울·수원",
+   "end": "2026-12-27",
+   "id": "evt-2026-001",
+   "note": "12월 7일부터 예약 없이 현장 입장",
+   "reservation": "none",
+   "series": [
+    "주술회전"
+   ],
+   "source_name": "MAPPA×SMG 공식 MD·재고 안내",
+   "source_url": "https://thecullinggame.notion.site/MD-9d33e648e4ae83459b5481a881a7eda8",
+   "start": "2026-12-05",
+   "status": "published",
+   "title": "주술회전 사멸회유 팝업스토어",
+   "type": "popup",
+   "venue": "AK PLAZA 홍대 4F 리밋션 / AK PLAZA 수원 5F 팝토피아"
+  },
+  {
+   "address": "서울 마포구 양화로 188",
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울",
+   "end": "2027-01-13",
+   "id": "evt-2026-002",
+   "note": "MD 구매는 사전 예약 없이 가능, 하이큐 MD 3만 원 이상 구매 시 랜덤 포스트카드",
+   "reservation": "none",
+   "series": [
+    "리락쿠마",
+    "하이큐!!"
+   ],
+   "source_name": "공식 보도자료(마피온 게재)",
+   "source_url": "https://www.mapion.co.jp/news/release/000000046.000026161-all/",
+   "start": "2026-12-03",
+   "status": "published",
+   "title": "리락쿠마 × 하이큐!! 팝업스토어",
+   "type": "popup",
+   "venue": "AK PLAZA 홍대 3F SMG CAFE MD ZONE"
+  },
+  {
+   "address": "서울 마포구 양화로 188",
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울",
+   "end": "2027-01-10",
+   "id": "evt-2026-003",
+   "note": "입장 무료",
+   "reservation": "none",
+   "series": [
+    "리락쿠마",
+    "스밋코구라시"
+   ],
+   "source_name": "San-X 공식 보도자료",
+   "source_url": "https://www.san-x.co.jp/release/26.11-17_POPUP_Happiness_to_you_1.pdf",
+   "start": "2026-12-11",
+   "status": "published",
+   "title": "San-X Universe ~Happiness to you~ POP-UP SHOP",
+   "type": "popup",
+   "venue": "AK PLAZA 홍대 2F"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울·부산·수원",
+   "end": "2026-12-20",
+   "id": "evt-2026-004",
+   "note": "구매 금액별 한정 특전, 12월 20일 종료",
+   "reservation": "none",
+   "series": [
+    "단간론파"
+   ],
+   "source_name": "아르마비앙카 공식 보도자료(PR TIMES)",
+   "source_url": "https://prtimes.jp/a/?c=16064&r=9355&f=d16064-9355-70a3f6c07685e57603d548f67dd24d21.pdf",
+   "start": "2026-12-05",
+   "status": "published",
+   "title": "단간론파 시리즈 × animate 페어",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울·부산·수원",
+   "end": "2027-01-03",
+   "id": "evt-2026-005",
+   "note": "관련 상품 15,000원당 포스트카드(전 5종) 랜덤 1장, 소진 시 종료",
+   "reservation": "none",
+   "series": [
+    "괴수 8호"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://www.animate-onlineshop.co.kr/board/view.php?bdId=event&sno=528",
+   "start": "2026-12-19",
+   "status": "published",
+   "title": "괴수8호 나루미의 평일 공개 기념 페어 in animate",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울·부산·수원",
+   "end": "2027-01-03",
+   "id": "evt-2026-006",
+   "note": "관련 상품 15,000원당 비주얼 카드(전 5종) 랜덤 1장, 소진 시 종료",
+   "reservation": "none",
+   "series": [
+    "주술회전"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://www.animate-onlineshop.co.kr/board/view.php?bdId=event&sno=529",
+   "start": "2026-12-19",
+   "status": "published",
+   "title": "주술회전 3기「사멸회유」복습 페어 Part1 in animate",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울·부산·수원",
+   "end": "2026-12-27",
+   "id": "evt-2026-007",
+   "note": "관련 상품 구매·예약 15,000원당 일러스트 카드(전 6종) 랜덤 1장, 소진 시 종료",
+   "reservation": "none",
+   "series": [
+    "체인소 맨"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://www.animate-onlineshop.co.kr/board/view.php?bdId=event&sno=530",
+   "start": "2026-12-12",
+   "status": "published",
+   "title": "체인소맨 레제편 공개 1주년 기념 페어 in animate",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울·부산·수원",
+   "end": "2027-01-03",
+   "id": "evt-2026-008",
+   "note": "관련 상품 구매·예약 15,000원당 포토풍 카드(전 4종) 랜덤 1장, 소진 시 종료",
+   "reservation": "none",
+   "series": [
+    "히카루가 죽은 여름"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://animate-onlineshop.co.kr/board/view.php?bdId=event&sno=531",
+   "start": "2026-12-12",
+   "status": "published",
+   "title": "『히카루가 죽은 여름』 굿즈 페어",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-19",
+   "city": "서울·부산·수원",
+   "end": "2027-01-03",
+   "id": "evt-2026-009",
+   "note": "관련 상품 구매·예약 15,000원당 브로마이드(전 6종) 랜덤 1장, 소진 시 종료",
+   "reservation": "none",
+   "series": [
+    "마법소녀 마도카☆마기카"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://www.animate-onlineshop.co.kr/board/view.php?bdId=event&sno=533",
+   "start": "2026-12-19",
+   "status": "published",
+   "title": "마법소녀 마도카 마기카 벌룬 페어",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
+  }
+ ],
+ "note": "행사 캘린더 1단계 초기 데이터. 모든 행사에 공식 출처 링크와 마지막 확인일을 표시한다. 재고는 보장하지 않으며, 방문 전 공식 안내를 확인해야 한다."
+}

@@ -47,13 +47,24 @@ check("보강 확정 사진 폴백 썸네일 (uid 1312)",
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
 adult_items = [it for it in items if it.get("adult")]
-check("sitemap URL = 홈+신제품+게시판+제보+계정삭제+프리미엄+앱설치+가이드2+갈래+상세(성인 제외)",
-      sitemap.count("<url>") == 9 + len(browse_pages) + N - len(adult_items),
+check("sitemap URL = 홈+신제품+행사+게시판+제보+계정삭제+프리미엄+앱설치+가이드2+갈래+상세(성인 제외)",
+      sitemap.count("<url>") == 10 + len(browse_pages) + N - len(adult_items),
       f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
 check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
       and "갈래보기" in (DIST / "browse" / "index.html").read_text(encoding="utf-8"))
 check("sitemap에 갈래·제보 포함", "/browse/index.html" in sitemap and "/report.html" in sitemap)
+
+_events_data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))["events"]
+_events_html = (DIST / "events.html").read_text(encoding="utf-8")
+check("행사 캘린더 페이지 (목록+달력+필터+공식 링크+재고 문구)",
+      "피규어 행사 캘린더" in _events_html and "재고는 보장하지 않습니다" in _events_html
+      and 'id="calGrid"' in _events_html and 'id="eventList"' in _events_html
+      and "data-ev-filter" in _events_html and "/events.html" in sitemap
+      and (DIST / "assets" / "events.js").exists()
+      and all(e.get("source_url") and e["source_url"] in _events_html for e in _events_data),
+      f"{len(_events_data)}건")
+check("헤더 행사 캘린더 링크", 'href="events.html"' in (DIST / "index.html").read_text(encoding="utf-8"))
 report = (DIST / "report.html").read_text(encoding="utf-8")
 check("자체 제보 페이지 (구글 설문지 없음)", "feedbackRoot" in report and "assets/feedback.js" in report
       and "docs.google.com/forms" not in report and "docs.google.com/forms" not in shiro)

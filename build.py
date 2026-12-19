@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 
 def _asset_version():
     h = hashlib.sha256()
-    for name in ["style.css","app.js","member.js","community.js","feedback.js","delete-account.js","price-chart.js","pwa.js"]:
+    for name in ["style.css","app.js","member.js","community.js","feedback.js","delete-account.js","price-chart.js","pwa.js","events.js"]:
         f = ROOT / "assets" / name
         if f.exists(): h.update(f.read_bytes())
     return h.hexdigest()[:10]
@@ -762,6 +762,7 @@ def site_header(cfg, total, prefix="", inline_theme=True):
 <a href="{prefix}index.html#collection">소장품</a>
 <a href="{prefix}index.html#index">전시실</a>
 <a href="{prefix}new.html">신제품</a>
+<a href="{prefix}events.html">행사 캘린더</a>
 <a href="{prefix}browse/index.html">갈래보기</a>
 <a href="{prefix}board.html">커뮤니티</a>
 <a href="{prefix}premium.html">프리미엄</a>
@@ -794,6 +795,8 @@ HOUSE_BANNERS = [
      "매시간 수집되는 제조사 발표 정보를 검수 전 단계로 먼저 공개합니다.", "new.html", "신제품 보러 가기"),
     ("커뮤니티 안내", "내 컬렉션을 기록하고 자랑하세요",
      "회원가입 후 보유·위시리스트를 기록하고, 게시판에서 수집 이야기를 나눌 수 있습니다.", "board.html", "커뮤니티 가기"),
+    ("행사 캘린더", "지금 열리는 팝업·페어 한눈에",
+     "국내 피규어·굿즈 팝업스토어와 페어 일정을 공식 출처와 함께 모았습니다.", "events.html", "행사 보러 가기"),
     ("프리미엄 베타", "가격 변동 그래프 전체 기간, 지금 무료 베타",
      "기록가 이력과 발매·가격 알림을 베타 기간 동안 결제 없이 열어 둡니다.", "premium.html", "프리미엄 베타 보기"),
 ]
@@ -1636,6 +1639,75 @@ def new_page(cfg, total, candidates):
                        description=f"제조사 공식 발표 기준 신제품 피규어 {len(candidates)}건 — 넨도로이드·피그마·스케일 신작 발표 정보를 매시간 수집해 공개합니다.")
 
 
+# --- 행사 캘린더 (1단계: 목록+달력+필터+공식 링크) ---
+# 데이터는 data/events.json. 공식 출처 링크가 있는 행사만 싣고,
+# 재고는 보장하지 않는다. 수집·검수 규칙은 docs/events.md 참고.
+def load_events():
+    p = ROOT / "data" / "events.json"
+    if not p.exists():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return []
+    events = [e for e in data.get("events", []) if safe_url(e.get("source_url"))]
+    events.sort(key=lambda e: (e.get("end") or "", e.get("start") or ""))
+    return events
+
+def events_page(cfg, total, events):
+    base = cfg["canonical_base"].rstrip("/")
+    cities = []
+    for e in events:
+        for c in re.split(r"[·,]", e.get("city") or ""):
+            c = c.strip()
+            if c and c not in cities:
+                cities.append(c)
+    city_btns = "".join(
+        f'<button type="button" data-ev-filter="city" data-value="{esc(c)}">{esc(c)}</button>'
+        for c in cities)
+    body = f"""<section class="events">
+<span class="eyebrow">Event Calendar</span>
+<h1>피규어 행사 캘린더</h1>
+<p class="new-lead">국내 피규어·굿즈 팝업스토어, 페어, 콜라보 카페 일정을 공식 출처와 함께 모았습니다.
+날짜를 누르면 그날 열리는 행사만 볼 수 있습니다.</p>
+<p class="event-disclaimer">행사 일정과 판매 상품은 주최 측 사정으로 바뀔 수 있고, <b>재고는 보장하지 않습니다.</b>
+방문 전에 각 행사의 공식 안내를 꼭 확인해 주세요. 특전은 소진 시 종료될 수 있습니다.</p>
+<div class="event-layout">
+<div class="event-cal">
+<div class="cal-head"><button type="button" id="calPrev" aria-label="이전 달">←</button>
+<strong id="calTitle"></strong>
+<button type="button" id="calNext" aria-label="다음 달">→</button></div>
+<div class="cal-grid" id="calGrid"></div>
+<p class="cal-note">숫자는 그날 열리는 행사 수입니다. 날짜를 다시 누르면 전체를 봅니다.</p>
+</div>
+<div class="event-main">
+<div class="event-filters">
+<div class="event-filter-row" role="group" aria-label="유형">
+<button type="button" class="on" data-ev-filter="type" data-value="all">전체</button>
+<button type="button" data-ev-filter="type" data-value="popup">팝업스토어</button>
+<button type="button" data-ev-filter="type" data-value="fair">페어</button>
+</div>
+<div class="event-filter-row" role="group" aria-label="지역">
+<button type="button" class="on" data-ev-filter="city" data-value="all">전 지역</button>
+{city_btns}
+</div>
+<input id="eventSearch" type="search" placeholder="작품·장소 검색 (예: 주술회전, 홍대)" aria-label="행사 검색">
+<label class="event-ended"><input type="checkbox" id="eventEnded"> 종료된 행사도 보기</label>
+<span class="event-count" id="eventCount"></span>
+</div>
+<div class="event-list" id="eventList"></div>
+<p class="event-report">빠진 행사가 있나요? 공식 안내 링크와 함께
+<a href="report.html">제보하기</a>로 알려 주세요. 확인 후 반영합니다.</p>
+{ad_slot(cfg, "list", variant=3)}
+</div>
+</div>
+<script type="application/json" id="eventsData">{json.dumps(events, ensure_ascii=False).replace("</", "<\\/")}</script>
+</section>"""
+    return simple_page(cfg, total, "피규어 행사 캘린더", body, path="events.html",
+        description=f"국내 피규어·굿즈 팝업스토어와 페어 일정 {len(events)}건 — 기간, 장소, 공식 안내 링크를 한곳에서 확인하세요. 재고는 보장하지 않습니다.",
+        extra_scripts=f'<script src="assets/events.js?v={ASSET_V}"></script>')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshot", default=str(ROOT / "data" / "sheet_snapshot_raw.json"))
@@ -1688,7 +1760,7 @@ def main():
     (out / "items").mkdir(parents=True)
     (out / "data").mkdir(parents=True)
     (out / "assets").mkdir(parents=True)
-    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "delete-account.js", "price-chart.js", "pwa.js"]:
+    for name in ["style.css", "app.js", "member.js", "community.js", "feedback.js", "delete-account.js", "price-chart.js", "pwa.js", "events.js"]:
         shutil.copyfile(ROOT / "assets" / name, out / "assets" / name)
     if SUPABASE:
         (out / "assets" / "member-config.js").write_text(
@@ -1703,6 +1775,8 @@ def main():
     (out / "index.html").write_text(index_page(cfg, items), encoding="utf-8")
     candidates = load_candidates()
     (out / "new.html").write_text(new_page(cfg, len(items), candidates), encoding="utf-8")
+    events = load_events()
+    (out / "events.html").write_text(events_page(cfg, len(items), events), encoding="utf-8")
     (out / "board.html").write_text(board_page(cfg, len(items)), encoding="utf-8")
     (out / "post.html").write_text(post_page(cfg, len(items)), encoding="utf-8")
     (out / "mypage.html").write_text(mypage_page(cfg, len(items)), encoding="utf-8")
@@ -1790,7 +1864,7 @@ def main():
         shutil.copyfile(mascot, out / "images" / "mascot.png")
 
     base = cfg["canonical_base"].rstrip("/")
-    urls = ([f"{base}/", f"{base}/new.html", f"{base}/board.html", f"{base}/report.html",
+    urls = ([f"{base}/", f"{base}/new.html", f"{base}/events.html", f"{base}/board.html", f"{base}/report.html",
              f"{base}/delete-account.html", f"{base}/premium.html", f"{base}/app.html"]
             + [f"{base}/guide/{slug}.html" for slug, _t, _d, _b in GUIDE_PAGES]
             + [f"{base}/{p}" for p in browse_paths]
@@ -1817,7 +1891,7 @@ def main():
     print(json.dumps({
         "items": len(items), "detail_pages": len(list((out/'figures').glob('*.html'))),
         "legacy_pages": len(list((out/'items').glob('*.html'))),
-        "sitemap_urls": len(urls), "browse_pages": len(browse_paths), "new_candidates": len(candidates),
+        "sitemap_urls": len(urls), "browse_pages": len(browse_paths), "new_candidates": len(candidates), "events": len(events),
         "without_image": len(report["items_without_image"]),
         "missing_image_files": len(report["missing_image_files"]),
         "orphan_image_files": len(report["orphan_image_files"]),
