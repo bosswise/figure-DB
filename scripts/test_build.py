@@ -174,7 +174,7 @@ check("전 상세 Product 스니펫 필수 필드", not bad_product_pages,
       f"누락 {len(bad_product_pages)}개")
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
       and "삭제·수정 요청" in shiro)
-check("디자인 테마 반영", "소장품 기록" in shiro and "Noto+Serif+KR" in shiro)
+check("디자인 테마 반영", "소장품 기록" in shiro and "nanumsquareround" in shiro)
 index = (DIST / "index.html").read_text(encoding="utf-8")
 check("목록 히어로/전시실 인덱스", "오늘의 소장품" in index and "전시실 안내" in index
       and f"{N:,}점" in index and 'id="fCategory"' in index and 'id="pager"' in index)
