@@ -611,7 +611,7 @@ max-width:640px;margin:0 auto;box-shadow:0 10px 28px rgba(27,23,16,.28);font-siz
 .events{padding:44px 0 10px}
 .events h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(28px,3.4vw,42px);margin:10px 0 12px}
 .event-disclaimer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:12px 16px;color:var(--ink-2);line-height:1.7;max-width:52em}
-.event-layout{display:grid;grid-template-columns:320px 1fr;gap:28px;margin-top:24px;align-items:start}
+.event-layout{display:grid;grid-template-columns:minmax(540px,1.25fr) minmax(340px,1fr);gap:28px;margin-top:24px;align-items:start;max-width:1280px;margin-left:auto;margin-right:auto}
 .event-cal{border:1px solid var(--line);background:var(--surface);padding:16px;position:sticky;top:16px}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .cal-head strong{font-family:var(--font-serif);font-size:18px}
@@ -658,3 +658,19 @@ button.cal-cell.today{outline:2px solid var(--accent);outline-offset:-2px}
   .events h1{font-size:27px}
   #eventSearch{font-size:16px}
 }
+
+/* 행사 캘린더 확대 + 이미지 + 툴팁 */
+.event-cal{padding:22px}
+.cal-grid{gap:6px}
+.cal-cell{display:flex;min-height:92px;align-items:flex-start;justify-content:flex-start;text-align:left;padding:8px;flex-direction:column;gap:4px}
+.cal-day{font-weight:800;display:flex;gap:6px;align-items:center}
+.cal-chip{display:block;width:100%;box-sizing:border-box;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);padding:3px 6px;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-chip.more{border-left-color:var(--muted);color:var(--muted)}
+.event-img{margin:-18px -20px 14px}
+.event-img img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;background:var(--paper)}
+.event-img figcaption{font-size:11.5px;color:var(--muted);padding:6px 20px 0}
+.event-tip{position:fixed;z-index:90;max-width:340px;background:var(--ink);color:var(--paper);padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .15s;display:grid;gap:5px;font-size:13px;line-height:1.55}
+.event-tip.on{opacity:1}
+.event-tip img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.event-tip b{font-size:14.5px}
+@media(max-width:980px){.event-layout{grid-template-columns:1fr}.cal-cell{min-height:64px}.cal-chip{font-size:10.5px}}

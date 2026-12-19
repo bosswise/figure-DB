@@ -5,6 +5,12 @@
   var today=new Date(); today.setHours(0,0,0,0);
   function d(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
   function fmt(s){return s.replace(/-/g,'.');}
+  function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var tip=document.createElement('div');tip.className='event-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+  function showTip(html,x,y){tip.innerHTML=html;tip.classList.add('on');moveTip(x,y);}
+  function moveTip(x,y){var w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(x+16,innerWidth-w-12)+'px';tip.style.top=Math.max(12,Math.min(y+16,innerHeight-h-12))+'px';}
+  function hideTip(){tip.classList.remove('on');}
+  function tipHtml(e){var st=status(e);return (e.image?'<img src="'+esc(e.image)+'" alt="">':'')+'<b>'+esc(e.title)+'</b><span>'+st[0]+' · '+fmt(e.start)+' – '+fmt(e.end)+'</span><span>'+esc(e.venue)+'</span>'+(e.note?'<span>'+esc(e.note)+'</span>':'');}
   var state={type:'all',city:'all',q:'',date:null,showEnded:false};
   var list=document.getElementById('eventList');
   var count=document.getElementById('eventCount');
@@ -38,7 +44,7 @@
     list.innerHTML=rows.map(function(e){
       var st=status(e);
       var type=e.type==='popup'?'팝업스토어':(e.type==='fair'?'페어':e.type);
-      return '<article class="event-card'+(st[1]==='ended'?' ended':'')+'">'
+      return '<article class="event-card'+(st[1]==='ended'?' ended':'')+'" data-ev-id="'+e.id+'">'+(e.image?'<figure class="event-img"><img src="'+esc(e.image)+'" alt="'+esc(e.title)+' 공식 이미지" loading="lazy" referrerpolicy="no-referrer"><figcaption>'+esc(e.image_credit||'공식 이미지')+'</figcaption></figure>':'')
         +'<div class="event-top"><span class="event-badge '+st[1]+'">'+st[0]+'</span>'
         +'<span class="event-type">'+type+'</span><span class="event-city">'+e.city+'</span></div>'
         +'<h3>'+e.title+'</h3>'
@@ -60,11 +66,14 @@
     for(var i=0;i<startDay;i++) html+='<span class="cal-cell empty"></span>';
     for(var day=1;day<=days;day++){
       var ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
-      var n=events.filter(function(e){return e.start<=ds&&ds<=e.end;}).length;
+      var dayEvents=events.filter(function(e){return e.start<=ds&&ds<=e.end;});
+      var n=dayEvents.length;
       var cls='cal-cell'+(n?' has':'')+(state.date===ds?' on':'')
         +(ds===(today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0'))?' today':'');
-      html+='<button type="button" class="'+cls+'" data-date="'+ds+'" '+(n?'':'disabled')+'>'
-        +day+(n?'<small>'+n+'</small>':'')+'</button>';
+      var chips=dayEvents.slice(0,3).map(function(e){return '<span class="cal-chip" data-ev-id="'+e.id+'">'+esc((e.series&&e.series[0])||e.title)+'</span>';}).join('')
+        +(n>3?'<span class="cal-chip more">+'+(n-3)+'건</span>':'');
+      html+='<button type="button" class="'+cls+'" data-date="'+ds+'" '+(n?'':'disabled')+' aria-label="'+ds+' 행사 '+n+'건">'
+        +'<span class="cal-day">'+day+(n?'<small>'+n+'</small>':'')+'</span>'+chips+'</button>';
     }
     calGrid.innerHTML=html;
     calGrid.querySelectorAll('.cal-cell.has').forEach(function(b){
@@ -77,6 +86,15 @@
     document.getElementById('calPrev').disabled=ym<=months[0];
     document.getElementById('calNext').disabled=ym>=months[months.length-1];
   }
+  document.addEventListener('mousemove',function(ev){
+    var chip=ev.target.closest&&ev.target.closest('[data-ev-id]');
+    var cell=ev.target.closest&&ev.target.closest('.cal-cell.has');
+    if(chip){var e=events.find(function(x){return x.id===chip.dataset.evId;});if(e){showTip(tipHtml(e),ev.clientX,ev.clientY);return;}}
+    if(cell){var ds=cell.dataset.date;var list2=events.filter(function(e){return e.start<=ds&&ds<=e.end;});
+      showTip('<b>'+ds.replace(/-/g,'.')+' 행사 '+list2.length+'건</b>'+list2.map(function(e){return '<span>'+esc(e.title)+' · '+esc(e.venue)+'</span>';}).join(''),ev.clientX,ev.clientY);return;}
+    hideTip();
+  });
+  document.addEventListener('mouseleave',hideTip);
   document.querySelectorAll('[data-ev-filter]').forEach(function(b){
     b.addEventListener('click',function(){
       var k=b.dataset.evFilter;

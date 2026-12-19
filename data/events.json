@@ -28,6 +28,8 @@
    "city": "서울",
    "end": "2027-01-13",
    "id": "evt-2026-002",
+   "image": "https://prtimes.jp/img/26161/46/resize/d26161-46-72edc7441980d83b3b58-8.jpg",
+   "image_credit": "공식 보도자료 이미지 · PR TIMES",
    "note": "MD 구매는 사전 예약 없이 가능, 하이큐 MD 3만 원 이상 구매 시 랜덤 포스트카드",
    "reservation": "none",
    "series": [
@@ -49,6 +51,8 @@
    "city": "서울",
    "end": "2027-01-10",
    "id": "evt-2026-003",
+   "image": "https://www.san-x.co.jp/uploads/1794872346778-ht1orush56c/gazo01.webp",
+   "image_credit": "San-X 공식 이미지",
    "note": "입장 무료",
    "reservation": "none",
    "series": [
@@ -70,6 +74,8 @@
    "city": "서울·부산·수원",
    "end": "2026-12-20",
    "id": "evt-2026-004",
+   "image": "https://img.event.amnibus.com/wp-content/uploads/57acb578b3ec6d73423a37180e9679a4-1.jpg",
+   "image_credit": "AMNIBUS 공식 행사 이미지",
    "note": "구매 금액별 한정 특전, 12월 20일 종료",
    "reservation": "none",
    "series": [
@@ -90,6 +96,8 @@
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-005",
+   "image": "https://cdn-pro-web-250-117.cdn-nhncommerce.com/animatete13_godomall_com/data/editor/board/event/d260806bb3afaf31c9849cedc2d34ce5_145825.jpg",
+   "image_credit": "애니메이트코리아 공식 이미지",
    "note": "관련 상품 15,000원당 포스트카드(전 5종) 랜덤 1장, 소진 시 종료",
    "reservation": "none",
    "series": [
@@ -110,6 +118,8 @@
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-006",
+   "image": "https://cdn-pro-web-250-117.cdn-nhncommerce.com/animatete13_godomall_com/data/editor/board/event/fe199ec295bd9199ea7b126ce1e26a48_145950.jpg",
+   "image_credit": "애니메이트코리아 공식 이미지",
    "note": "관련 상품 15,000원당 비주얼 카드(전 5종) 랜덤 1장, 소진 시 종료",
    "reservation": "none",
    "series": [
@@ -130,6 +140,8 @@
    "city": "서울·부산·수원",
    "end": "2026-12-27",
    "id": "evt-2026-007",
+   "image": "https://cdn-pro-web-250-117.cdn-nhncommerce.com/animatete13_godomall_com/data/editor/board/event/0694cf196a60e3f415588243bbfe64e6_144513.jpeg",
+   "image_credit": "애니메이트코리아 공식 이미지",
    "note": "관련 상품 구매·예약 15,000원당 일러스트 카드(전 6종) 랜덤 1장, 소진 시 종료",
    "reservation": "none",
    "series": [
@@ -150,6 +162,8 @@
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-008",
+   "image": "https://cdn-pro-web-250-117.cdn-nhncommerce.com/animatete13_godomall_com/data/editor/board/event/caccc134a3418a20aeb031343163536f_144906.jpeg",
+   "image_credit": "애니메이트코리아 공식 이미지",
    "note": "관련 상품 구매·예약 15,000원당 포토풍 카드(전 4종) 랜덤 1장, 소진 시 종료",
    "reservation": "none",
    "series": [
@@ -170,6 +184,8 @@
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-009",
+   "image": "https://cdn-pro-web-250-117.cdn-nhncommerce.com/animatete13_godomall_com/data/editor/board/event/f6b2a3557393ec6ae47bdc44103e058b_175935.jpeg",
+   "image_credit": "애니메이트코리아 공식 이미지",
    "note": "관련 상품 구매·예약 15,000원당 브로마이드(전 6종) 랜덤 1장, 소진 시 종료",
    "reservation": "none",
    "series": [
