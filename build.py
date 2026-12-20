@@ -41,7 +41,7 @@ SHOPS = [
 POS_LABEL = {"Nendoroid": "넨도로이드", "Scale": "스케일", "figma": "피그마", "Mini": "미니",
              "plastic model": "프라모델", "Goods": "굿즈", "Noodle Stopper": "누들 스토퍼",
              "Action": "액션", "Hyper Body": "하이퍼 바디", "Look-up": "룩업",
-             "Action figure": "액션 피규어"}
+             "Action figure": "액션 피규어", "Statue": "스태츄"}
 CAT_LABEL = {"Anime": "애니메이션", "ANIME": "애니메이션", "Game": "게임",
              "VOCALOID": "보컬로이드", "Vocaloid": "보컬로이드", "Original": "오리지널",
              "ETC": "기타", "VTuber": "버튜버"}
