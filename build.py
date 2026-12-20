@@ -443,7 +443,9 @@ def pwa_head(prefix=""):
             f'<meta name="apple-mobile-web-app-capable" content="yes">\n'
             f'<meta name="apple-mobile-web-app-title" content="샐러맨더">\n'
             f'<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
-            f'<link rel="icon" type="image/png" href="{prefix}assets/icons/favicon.png">\n'
+            f'<link rel="icon" href="{prefix}favicon.ico" sizes="any">\n'
+            f'<link rel="icon" type="image/png" sizes="96x96" href="{prefix}favicon.png">\n'
+            f'<link rel="icon" type="image/png" sizes="192x192" href="{prefix}assets/icons/favicon-192.png">\n'
             f'<link rel="apple-touch-icon" href="{prefix}assets/icons/apple-touch-icon.png">')
 
 def pwa_script(prefix=""):
