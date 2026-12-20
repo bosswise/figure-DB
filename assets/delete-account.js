@@ -102,7 +102,7 @@
         root.innerHTML =
           '<div class="fb-target"><strong>계정 삭제 요청이 접수됐습니다.</strong><br>' +
           '본인 확인이 끝나면 계정과 연결된 데이터를 삭제하고, 입력하신 이메일로 처리 결과를 안내합니다.</div>' +
-          '<p><a class="btn" href="index.html">소장품 목록으로</a> ' +
+          '<p><a class="btn" href="index.html">피규어 목록으로</a> ' +
           '<a class="btn" href="privacy.html">개인정보처리방침</a></p>';
       } else {
         fail('전송에 실패했습니다. 잠시 후 다시 시도해 주세요. (' + res.status + ')');

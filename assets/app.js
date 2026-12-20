@@ -72,9 +72,11 @@ function buildFacet(sel, key, labelFn){
   });
 }
 
-/* 오늘의 소장품: 날짜(로컬) 기준 결정적 순환. 정적 HTML의 대표 소장품이 폴백 */
+/* 오늘의 피규어: 날짜(로컬) 기준 결정적 순환. 정적 HTML의 대표 피규어가 폴백 */
 function rotateHero(){
-  const pool = state.items.filter(i => (i.available_images || []).length);
+  const nowMonth = new Date().toISOString().slice(0, 7);
+  const pool = state.items.filter(i => (i.available_images || []).length &&
+    (!i.release_date || i.release_date <= nowMonth));
   if (!pool.length || !$("#heroFigure")) return;
   const d = new Date();
   const seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
@@ -164,7 +166,7 @@ const HOUSE_BANNERS = [
    body:"회원가입 후 보유·위시리스트를 기록하고, 게시판에서 수집 이야기를 나눌 수 있습니다.",
    href:"board.html", cta:"커뮤니티 가기"},
   {eyebrow:"프리미엄 베타", title:"가격 변동 그래프 전체 기간, 지금 무료 베타",
-   body:"기록가 이력과 발매·가격 알림을 베타 기간 동안 결제 없이 열어 둡니다.",
+   body:"발매가 이력과 발매·가격 알림을 베타 기간 동안 결제 없이 열어 둡니다.",
    href:"premium.html", cta:"프리미엄 베타 보기"},
 ];
 function adCardHTML(page){
@@ -191,7 +193,7 @@ function cardHTML(i){
       <span class="meta-row"><span class="no">No.${i.uid}</span><span>${esc(i.series)}</span></span>
       <h4>${esc(i.display_name || i.character)}</h4>
       <span class="maker">${esc(i.manufacturer)} · ${esc(catLabel(i.category))}</span>
-      <span class="price-row"><span class="price">${fmtPrice(i.original_price)}<small>기록가</small></span>
+      <span class="price-row"><span class="price">${fmtPrice(i.original_price)}<small>발매가</small></span>
       <span class="year">${i.year ? i.year : "연도 미기록"}</span></span>
     </span></a>`;
 }

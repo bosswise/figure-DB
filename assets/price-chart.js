@@ -38,7 +38,7 @@
       el.innerHTML = head +
         '<div class="pc-collecting"><span class="pc-dot"></span>' +
         '<p><b>가격 이력 수집이 시작됐습니다.</b><br>' +
-        '오늘 기록가를 첫 포인트로 남겼고, 매일 스냅샷이 쌓이면 주식 차트처럼 변동 그래프가 그려집니다. ' +
+        '오늘 발매가를 첫 포인트로 남겼고, 매일 스냅샷이 쌓이면 주식 차트처럼 변동 그래프가 그려집니다. ' +
         '없는 과거 가격은 만들지 않습니다.</p></div>' + (opts.foot || '');
       return;
     }
@@ -98,7 +98,7 @@
       if (res.error || !res.data || res.data.length <= freePoints.length) return;
       renderChart(el, res.data.map(function (r) {
         return { date: r.observed_on, price: r.price, source: r.source };
-      }), { foot: '<p class="pc-note">프리미엄 전체 이력입니다. 기록가는 발매·기록 가격이며 실시간 시세가 아닙니다.</p>' });
+      }), { foot: '<p class="pc-note">프리미엄 전체 이력입니다. 발매가는 발매 당시 가격(일부 환산 참고가)이며 실시간 시세가 아닙니다.</p>' });
     } catch (e) { /* 테이블 미준비 등: 무료 구간 그래프 유지 */ }
   }
 
@@ -111,7 +111,7 @@
         '<a href="../premium.html">프리미엄 베타 안내</a></p></div>'
       : (data.total > data.points.length
         ? premiumFoot(data.total, data.from)
-        : '<p class="pc-note">기록가 기준 이력입니다. 실시간 시세가 아니며, 시세 수집이 붙으면 시장가도 함께 표시됩니다.</p>');
+        : '<p class="pc-note">발매가 기준 이력입니다. 실시간 시세가 아니며, 시세 수집이 붙으면 시장가도 함께 표시됩니다.</p>');
     renderChart(el, data.points, { foot: foot });
     upgradeIfPremium(el, data.uid, data.points);
   });

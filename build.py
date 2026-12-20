@@ -346,7 +346,7 @@ def price_history_section(it):
                "from": pts[0]["date"], "beta": PREMIUM_BETA}
     return f"""<section class="price-history">
 <h3>가격 변동 · Price History</h3>
-<p class="pc-lead">기록가 관측 이력입니다. 매일 스냅샷을 쌓아 주식 차트처럼 보여 줍니다.</p>
+<p class="pc-lead">발매가 관측 이력입니다. 매일 스냅샷을 쌓아 주식 차트처럼 보여 줍니다.</p>
 <div class="pc-box" data-price-chart="{esc(json.dumps(payload, ensure_ascii=False))}"></div>
 </section>"""
 def is_new_item(registered_at):
@@ -800,19 +800,16 @@ def site_header(cfg, total, prefix="", inline_theme=True):
     theme_btn = f'<button class="theme-btn" id="darkBtn" type="button"{onclick}>다크 모드</button>'
     return f"""<div class="topbar"><div class="wrap">
 <span>SALAMANDER <span class="dot">●</span> Figure Archive</span>
-<span>소장품 {total:,}점 · 기록가 기준</span>
+<span>등록 피규어 {total:,}점 · 발매가 기준</span>
 </div></div>
 <header><div class="wrap masthead">
 <a class="logo" href="{prefix}index.html">샐러맨더<small>피규어 아카이브 · Nendoroid · Figma · Scale</small></a>
 <nav class="main">
-<a href="{prefix}index.html#collection">소장품</a>
-<a href="{prefix}index.html#index">전시실</a>
+<a href="{prefix}index.html#collection">피규어 목록</a>
 <a href="{prefix}new.html">신제품</a>
-<a href="{prefix}events.html">행사 캘린더</a>
-<a href="{prefix}browse/index.html">갈래보기</a>
+<a href="{prefix}events.html">행사</a>
+<a href="{prefix}browse/index.html">카테고리</a>
 <a href="{prefix}board.html">커뮤니티</a>
-<a href="{prefix}premium.html">프리미엄</a>
-<a href="{prefix}report.html">제보하기</a>
 </nav>
 <span class="auth-slot" data-auth-slot data-prefix="{prefix}"></span>
 {theme_btn}
@@ -822,7 +819,7 @@ def site_footer(cfg, total, prefix=""):
     form_link = f'<a href="{prefix}report.html">제보하기</a>'
     return f"""<footer><div class="wrap">
 <span class="flogo">샐러맨더 <small>피규어 아카이브</small></span>
-<span>넨도로이드·피그마·스케일 피규어 {total:,}점 아카이브<br>기록가는 발매/기록 가격이며 실시간 시세가 아닙니다.</span>
+<span>넨도로이드·피그마·스케일 피규어 {total:,}점 아카이브<br>발매가는 발매 당시 가격(일부 환산 참고가)이며 현재 중고 시세는 아닙니다.</span>
 <span class="spacer"></span>
 <span>사진은 각 제조사 공식 제품 사진이며 출처는 상세 페이지에 표기합니다.<br>
 이미지와 정보의 권리는 각 제조사와 원작 권리자에게 있습니다.<br>
@@ -844,7 +841,7 @@ HOUSE_BANNERS = [
     ("행사 캘린더", "지금 열리는 팝업·페어 한눈에",
      "국내 피규어·굿즈 팝업스토어와 페어 일정을 공식 출처와 함께 모았습니다.", "events.html", "행사 보러 가기"),
     ("프리미엄 베타", "가격 변동 그래프 전체 기간, 지금 무료 베타",
-     "기록가 이력과 발매·가격 알림을 베타 기간 동안 결제 없이 열어 둡니다.", "premium.html", "프리미엄 베타 보기"),
+     "발매가 이력과 발매·가격 알림을 베타 기간 동안 결제 없이 열어 둡니다.", "premium.html", "프리미엄 베타 보기"),
 ]
 
 def ad_slot(cfg, slot="detail", prefix="", variant=0):
@@ -968,7 +965,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
             ("카테고리", browse_link("category", it["category"], CAT_LABEL.get(it["category"], it["category"]))),
             ("종류", browse_link("position", it["position"], pos)),
             ("크기", esc(it["scale"])),
-            ("기록가", f'{esc(price)} <span class="note">(발매/기록 가격이며 실시간 시세가 아닙니다)</span>'),
+            ("발매가", f'{esc(price)} <span class="note">(발매 당시 가격(일부 환산 참고가)이며 실시간 시세가 아닙니다)</span>'),
             ("발매일", esc(it["release_date"] or "미기록")),
             ("영문명", esc(it["english_name"]))]
     if it.get("full_name") and it["full_name"] != title:
@@ -999,7 +996,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
           f'<span>{esc(x["series"])}</span></span><h4>{esc(x.get("display_name") or x["character"])}</h4>'
           f'<span class="maker">{esc(x["manufacturer"])} · {esc(CAT_LABEL.get(x["category"], x["category"]))}</span>'
           f'<span class="price-row"><span class="price">'
-          f'{f"{x["original_price"]:,}원" if x["original_price"] is not None else "미기록"}<small>기록가</small></span>'
+          f'{f"{x["original_price"]:,}원" if x["original_price"] is not None else "미기록"}<small>발매가</small></span>'
           f'<span class="year">{x["year"] or "연도 미기록"}</span></span></span></a>'
         for x in same[:8])
     nav = []
@@ -1016,12 +1013,12 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     if it["scale"]: desc_bits.append(it["scale"])
     description = " ".join(x for x in desc_bits if x) + " 정보"
     if it["release_date"]: description += f" · 발매 {it['release_date']}"
-    if it["original_price"] is not None: description += f" · 기록가 {it['original_price']:,}원"
-    description += " 가격 변동 그래프와 공식 사진 — 샐러맨더 피규어 아카이브 소장품 기록"
+    if it["original_price"] is not None: description += f" · 발매가 {it['original_price']:,}원"
+    description += " 가격 변동 그래프와 공식 사진 — 샐러맨더 피규어 아카이브 피규어 정보"
     # Google 제품 스니펫은 Product에 offers/review/aggregateRating 중 하나를 요구한다.
-    # 기록가가 있는 항목은 페이지에 보이는 기록가를 offers.price로 명시한다.
+    # 발매가가 있는 항목은 페이지에 보이는 발매가를 offers.price로 명시한다.
     # 실제 판매 재고는 알 수 없으므로 availability는 임의로 넣지 않는다.
-    # 기록가가 없으면 Product로 선언하지 않아 같은 오류가 재발하지 않게 한다.
+    # 발매가가 없으면 Product로 선언하지 않아 같은 오류가 재발하지 않게 한다.
     has_recorded_price = isinstance(it["original_price"], (int, float)) and it["original_price"] > 0
     product_ld = {"@context": "https://schema.org",
                   "@type": "Product" if has_recorded_price else "Thing",
@@ -1046,7 +1043,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 {json_ld(product_ld)}
 {json_ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "홈", "item": base + "/"},
-    {"@type": "ListItem", "position": 2, "name": it["series"] or "소장품",
+    {"@type": "ListItem", "position": 2, "name": it["series"] or "피규어",
      "item": base + "/browse/series/" + browse_slug("series", it["series"]) + ".html" if ("series", it["series"]) in browse_keys else base + "/browse/index.html"},
     {"@type": "ListItem", "position": 3, "name": title, "item": canonical}]})}
 {FONT_LINKS}
@@ -1058,7 +1055,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 {site_header(cfg, total, prefix="../")}
 <main class="wrap">
 <section class="detail detail-page">
-<p class="crumb"><a href="../index.html">홈</a> / 소장품 / <a href="../index.html?series={q_series}">{esc(it['series'])}</a> / <b>No.{it['uid']}</b></p>
+<p class="crumb"><a href="../index.html">홈</a> / 피규어 목록 / <a href="../index.html?series={q_series}">{esc(it['series'])}</a> / <b>No.{it['uid']}</b></p>
 <div class="detail-head"><h1>{esc(title)}{new_badge_html(it)}{adult_badge_html(it)}</h1>
 {f'<span class="en">{esc(it["english_name"])}</span>' if it["english_name"] else ''}</div>
 <div class="detail-grid">
@@ -1066,7 +1063,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 {photo_credit_html(it, cfg)}
 </figure>
 <div class="record">
-<h3>소장품 기록 · Object Record</h3>
+<h3>피규어 정보 · Object Record</h3>
 <dl class="spec">{info}</dl>
 {memo}
 <div class="figure-actions" data-figure-actions="{it['uid']}"></div>
@@ -1077,12 +1074,12 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 <h2 class="shops-title">공식 스토어 · 쇼핑 검색</h2>
 {official_store_html(it, cfg)}
 <div class="shops">{shops}<a class="shop" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query={q}+%ED%94%BC%EA%B7%9C%EC%96%B4">유튜브에서 관련 영상 검색</a></div>
-<p class="sample-note affiliate-note">위 쇼핑 검색 링크는 제휴 링크로, 링크를 통해 구매하시면 운영자에게 수수료가 지급될 수 있습니다. 검색 결과와 가격은 각 쇼핑몰에서 확인해 주세요. 이 페이지의 기록가는 실시간 시세가 아닙니다.</p>
+<p class="sample-note affiliate-note">위 쇼핑 검색 링크는 제휴 링크로, 링크를 통해 구매하시면 운영자에게 수수료가 지급될 수 있습니다. 검색 결과와 가격은 각 쇼핑몰에서 확인해 주세요. 이 페이지의 발매가는 현재 중고 시세가 아닙니다.</p>
 </div></div>
 {enrichment_section(it)}
 {price_history_section(it)}
 {ad_slot(cfg, "detail", prefix="../", variant=it["uid"])}
-{f'<div class="related"><h3>같은 시리즈의 소장품</h3><p>{esc(it["series"])} 시리즈로 묶인 다른 기록입니다.</p><div class="related-row">{related}</div></div>' if related else ''}
+{f'<div class="related"><h3>같은 시리즈의 피규어</h3><p>{esc(it["series"])} 시리즈로 묶인 다른 기록입니다.</p><div class="related-row">{related}</div></div>' if related else ''}
 <div class="figure-community" data-figure-community="{it['uid']}"></div>
 <div class="prevnext">{''.join(nav)}</div>
 </section>
@@ -1124,11 +1121,18 @@ def index_page(cfg, items):
                 if hero and hero.get("available_images") else "")
     hero_price = (f"{hero['original_price']:,}원"
                   if hero and hero["original_price"] is not None else "미기록")
+    nendo = pos_counts.get("Nendoroid", 0)
+    composition = (f"현재 넨도로이드 {nendo:,}점({nendo / total:.0%})을 중심으로 "
+                   f"스케일 {pos_counts.get('Scale', 0):,}점, 피그마 {pos_counts.get('figma', 0):,}점, "
+                   f"스태츄 {pos_counts.get('Statue', 0):,}점 등을 기록하고 있습니다.")
+    # 크롤러/JS 비활성 환경에서도 메인 목록이 비어 보이지 않게 첫 페이지를 정적 HTML로 넣는다.
+    # JS가 로드되면 app.js가 같은 그리드를 검색·필터 결과로 교체한다.
+    static_cards = "".join(card_html(it, "") for it in sorted(items, key=lambda x: x["uid"])[:24])
     return f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>샐러맨더 — 피규어 아카이브 | 넨도로이드·피그마·스케일 피규어 정보</title>
-{seo_head(cfg, "샐러맨더 — 피규어 아카이브", f"넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·기록가를 모아 둔 아카이브. 오늘 발표된 신제품 정보도 함께 봅니다.", cfg["canonical_base"].rstrip("/") + "/", "website", (cfg["canonical_base"].rstrip("/") + "/" + hero_img) if hero_img else "", (hero.get("display_name") or hero["character"]) if hero else "샐러맨더 — 피규어 아카이브")}
+{seo_head(cfg, "샐러맨더 — 피규어 아카이브", f"넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·발매가를 모아 둔 아카이브. 오늘 발표된 신제품 정보도 함께 봅니다.", cfg["canonical_base"].rstrip("/") + "/", "website", (cfg["canonical_base"].rstrip("/") + "/" + hero_img) if hero_img else "", (hero.get("display_name") or hero["character"]) if hero else "샐러맨더 — 피규어 아카이브")}
 {json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": "샐러맨더 — 피규어 아카이브", "url": cfg["canonical_base"].rstrip("/") + "/", "inLanguage": "ko-KR"})}
 {FONT_LINKS}
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">
@@ -1140,12 +1144,12 @@ def index_page(cfg, items):
 <main class="wrap">
 <section class="hero">
 <div class="hero-copy">
-<span class="eyebrow">전시실 01 — 소장품 도감</span>
+<span class="eyebrow">피규어 도감</span>
 <h1>선반 위에 있던 피규어들을<br>기록으로 남기는 아카이브</h1>
-<p>넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·기록가를 한곳에 모았습니다. 이름이나 번호로 찾거나, 전시실별로 둘러보세요.</p>
+<p>넨도로이드, 피그마, 스케일 피규어 {total:,}점의 제조사·시리즈·발매일·발매가를 한곳에 모았습니다. {composition} 이름이나 번호로 찾거나, 종류별로 둘러보세요.</p>
 <div class="searchline">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-<input id="q" type="search" placeholder="이름, 시리즈, 제조사, 등록 번호로 검색" aria-label="소장품 검색">
+<input id="q" type="search" placeholder="이름, 시리즈, 제조사, 등록 번호로 검색" aria-label="피규어 검색">
 </div>
 <p class="search-hint">자주 찾는 검색어 —
 <button type="button" data-q="하츠네미쿠">하츠네미쿠</button> ·
@@ -1157,22 +1161,22 @@ def index_page(cfg, items):
 <div class="hero-figure" id="heroFigure">
 <div class="frame"><img id="heroImg" src="{esc(hero_img)}" alt="{esc((hero.get('display_name') or hero['character']) if hero else '')}"></div>
 <div class="caption">
-<span class="eyebrow">오늘의 소장품</span>
+<span class="eyebrow">오늘의 피규어</span>
 <h2 id="heroName">{esc((hero.get('display_name') or hero['character']) if hero else '')}</h2>
 <span class="no" id="heroNo">No.{hero['uid'] if hero else ''}</span> · <span id="heroSeries">{esc(hero['series'] if hero else '')}</span>
 <dl>
 <dt>제조사</dt><dd id="heroMaker">{esc(hero['manufacturer'] if hero else '')}</dd>
 <dt>종류</dt><dd id="heroPos">{esc(POS_LABEL.get(hero['position'], hero['position']) if hero else '')}</dd>
-<dt>기록가</dt><dd id="heroPrice">{esc(hero_price)}</dd>
+<dt>발매가</dt><dd id="heroPrice">{esc(hero_price)}</dd>
 <dt>발매</dt><dd id="heroDate">{esc(hero['release_date'] or '미기록' if hero else '')}</dd>
 </dl>
 <p class="credit" id="heroCredit">사진: {esc(hero['manufacturer'] if hero and hero['manufacturer'] else '제조사')} 공식 제품 사진</p>
-<a class="more" id="heroMore" href="figures/{hero['uid'] if hero else ''}.html">소장품 기록 보기 →</a>
+<a class="more" id="heroMore" href="figures/{hero['uid'] if hero else ''}.html">피규어 정보 보기 →</a>
 </div></div>
 </section>
 
 <section class="index" id="index">
-<div class="index-head"><h2>전시실 안내</h2><span>종류별 소장품 수 — 누르면 아래 목록이 좁혀집니다</span></div>
+<div class="index-head"><h2>종류별 보기</h2><span>종류별 등록 수 — 누르면 아래 목록이 좁혀집니다</span></div>
 <div class="index-grid" id="indexGrid">{index_rows}</div>
 </section>
 
@@ -1193,11 +1197,11 @@ def index_page(cfg, items):
 <div class="facet" id="fPosition"></div>
 </div>
 <button class="reset" id="resetBtn" type="button">필터 초기화</button>
-<p class="rail-note">기록가는 발매·기록 가격이며 실시간 시세가 아닙니다. 사진은 각 제조사 공식 제품 사진으로, 출처는 상세 페이지에 표기합니다.</p>
+<p class="rail-note">발매가는 발매 당시 가격(일부 환산 참고가)이며 현재 중고 시세는 아닙니다. 사진은 각 제조사 공식 제품 사진으로, 출처는 상세 페이지에 표기합니다.</p>
 </aside>
 <div>
 <div class="toolbar">
-<span class="count"><b id="resultCount">0</b>점</span>
+<span class="count"><b id="resultCount">{total:,}</b>점</span>
 <span class="sub" id="resultSub"></span>
 <span class="spacer"></span>
 <button class="shop" id="randomBtn" type="button">랜덤 보기</button>
@@ -1207,8 +1211,8 @@ def index_page(cfg, items):
 <option value="uid-desc">최신 등록순</option>
 <option value="date-desc">발매일 최신순</option>
 <option value="date-asc">발매일 오래된순</option>
-<option value="price-desc">기록가 높은순</option>
-<option value="price-asc">기록가 낮은순</option>
+<option value="price-desc">발매가 높은순</option>
+<option value="price-asc">발매가 낮은순</option>
 <option value="name">이름순</option>
 </select></label>
 <div class="viewtoggle" role="group" aria-label="보기 방식">
@@ -1218,9 +1222,9 @@ def index_page(cfg, items):
 </div>
 <div class="active-filters" id="activeFilters"></div>
 <p class="stats" id="stats" hidden>불러오는 중…</p>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid">{static_cards}</div>
 <div class="empty" id="empty" hidden>
-<strong>조건에 맞는 소장품이 없습니다</strong>
+<strong>조건에 맞는 피규어가 없습니다</strong>
 검색어를 줄이거나 필터를 초기화해 보세요.
 </div>
 <nav class="pager" id="pager" aria-label="페이지"></nav>
@@ -1323,8 +1327,8 @@ BROWSE_CARD_LIMIT = 120
 SERIES_SEO = {
     "프로젝트 세카이": {
         "title": "프로젝트 세카이 넨도로이드 목록·발매일·가격",
-        "description": "프로젝트 세카이 넨도로이드 목록 — 아사히나 마후유, 오토리 에무 넨도로이드 발매일과 기록가, 호시노 이치카·텐마 츠카사 등 캐릭터별 피규어 정보",
-        "lead": "프로젝트 세카이 넨도로이드를 캐릭터별로 모았습니다. 아사히나 마후유와 오토리 에무 넨도로이드 발매 예정월, 호시노 이치카·하나사토 미노리·텐마 츠카사·요이사키 카나데·아즈사와 코하네의 발매일과 기록가를 각 기록에서 확인할 수 있습니다.",
+        "description": "프로젝트 세카이 넨도로이드 목록 — 아사히나 마후유, 오토리 에무 넨도로이드 발매일과 발매가, 호시노 이치카·텐마 츠카사 등 캐릭터별 피규어 정보",
+        "lead": "프로젝트 세카이 넨도로이드를 캐릭터별로 모았습니다. 아사히나 마후유와 오토리 에무 넨도로이드 발매 예정월, 호시노 이치카·하나사토 미노리·텐마 츠카사·요이사키 카나데·아즈사와 코하네의 발매일과 발매가를 각 기록에서 확인할 수 있습니다.",
     },
     "약사의 혼잣말": {
         "title": "약사의 혼잣말 마오마오·진시 넨도로이드 발매일·가격",
@@ -1333,23 +1337,23 @@ SERIES_SEO = {
     },
     "가정교사 히트맨 REBORN!": {
         "title": "가히리 넨도로이드 목록 — 가정교사 히트맨 REBORN! 발매일·가격",
-        "description": "가정교사 히트맨 REBORN!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 고쿠데라 하야토, 야마모토 타케시, 디노 넨도로이드 발매일과 기록가",
-        "lead": "가정교사 히트맨 REBORN!(가히리) 넨도로이드를 모았습니다. 히바리 쿄야 2.0, 사와다 츠나요시 블랙슈트 Ver., 고쿠데라 하야토·야마모토 타케시·디노의 발매일과 기록가를 확인할 수 있습니다. 예전 발매분은 아래 '가정교사 히트맨 리본!' 갈래에도 있습니다.",
+        "description": "가정교사 히트맨 REBORN!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 고쿠데라 하야토, 야마모토 타케시, 디노 넨도로이드 발매일과 발매가",
+        "lead": "가정교사 히트맨 REBORN!(가히리) 넨도로이드를 모았습니다. 히바리 쿄야 2.0, 사와다 츠나요시 블랙슈트 Ver., 고쿠데라 하야토·야마모토 타케시·디노의 발매일과 발매가를 확인할 수 있습니다. 예전 발매분은 아래 '가정교사 히트맨 리본!' 갈래에도 있습니다.",
     },
     "가정교사 히트맨 리본!": {
         "title": "가히리 넨도로이드 목록 — 가정교사 히트맨 리본! 발매일·가격",
-        "description": "가정교사 히트맨 리본!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 로쿠도 무쿠로, 잔자스, 스쿠알로 넨도로이드 발매일과 기록가",
-        "lead": "가정교사 히트맨 리본!(가히리)의 예전 발매 넨도로이드를 모았습니다. 히바리 쿄야·사와다 츠나요시·로쿠도 무쿠로·잔자스·스쿠알로의 발매일과 기록가를 확인할 수 있습니다. 최근 발매분은 '가정교사 히트맨 REBORN!' 갈래에 있습니다.",
+        "description": "가정교사 히트맨 리본!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 로쿠도 무쿠로, 잔자스, 스쿠알로 넨도로이드 발매일과 발매가",
+        "lead": "가정교사 히트맨 리본!(가히리)의 예전 발매 넨도로이드를 모았습니다. 히바리 쿄야·사와다 츠나요시·로쿠도 무쿠로·잔자스·스쿠알로의 발매일과 발매가를 확인할 수 있습니다. 최근 발매분은 '가정교사 히트맨 REBORN!' 갈래에 있습니다.",
     },
     "젠레스 존 제로": {
         "title": "젠레스 존 제로 넨도로이드 목록·발매일·가격",
         "description": "젠레스 존 제로 피규어 목록 — 남궁우 넨도로이드 발매일, 호시미 미야비·벨·와이즈·세스 로웰·본 리카온 넨도로이드와 1/7 스케일 정보",
-        "lead": "젠레스 존 제로 피규어를 모았습니다. 남궁우 넨도로이드 발매 예정월, 호시미 미야비·아사바 하루마사·벨·와이즈·세스 로웰·본 리카온·아리아 넨도로이드와 우키나미 유즈하 1/7 스케일의 발매일·기록가를 확인할 수 있습니다.",
+        "lead": "젠레스 존 제로 피규어를 모았습니다. 남궁우 넨도로이드 발매 예정월, 호시미 미야비·아사바 하루마사·벨·와이즈·세스 로웰·본 리카온·아리아 넨도로이드와 우키나미 유즈하 1/7 스케일의 발매일·발매가를 확인할 수 있습니다.",
     },
     "명일방주": {
         "title": "명일방주 넨도로이드 목록·피규어 발매일·가격",
-        "description": "명일방주(아크나이츠) 넨도로이드 목록과 피규어 발매일 — 아미야, 첸, 엑시아, 스카디, 로고스, 미즈키 1/7 스케일까지 캐릭터별 기록가와 사진",
-        "lead": "명일방주(아크나이츠) 피규어를 캐릭터별로 모았습니다. 아미야·첸·엑시아·스카디·텍사스·라플란드 등 넨도로이드 목록과 로고스 넨도로이드, 미즈키 1/7 스케일 발매 예정월, 각 기록의 발매일과 기록가를 확인할 수 있습니다.",
+        "description": "명일방주(아크나이츠) 넨도로이드 목록과 피규어 발매일 — 아미야, 첸, 엑시아, 스카디, 로고스, 미즈키 1/7 스케일까지 캐릭터별 발매가와 사진",
+        "lead": "명일방주(아크나이츠) 피규어를 캐릭터별로 모았습니다. 아미야·첸·엑시아·스카디·텍사스·라플란드 등 넨도로이드 목록과 로고스 넨도로이드, 미즈키 1/7 스케일 발매 예정월, 각 기록의 발매일과 발매가를 확인할 수 있습니다.",
     },
 }
 
@@ -1428,7 +1432,7 @@ def card_html(it, prefix):
             f'<span class="meta-row"><span class="no">No.{it["uid"]}</span><span>{esc(it["series"])}</span></span>'
             f'<h4>{esc(it.get("display_name") or it["character"])}</h4>'
             f'<span class="maker">{esc(it["manufacturer"])} · {esc(CAT_LABEL.get(it["category"], it["category"]))}</span>'
-            f'<span class="price-row"><span class="price">{price}<small>기록가</small></span>'
+            f'<span class="price-row"><span class="price">{price}<small>발매가</small></span>'
             f'<span class="year">{it["year"] or "연도 미기록"}</span></span></span></a>')
 
 def browse_index_page(cfg, total, groups):
@@ -1442,13 +1446,13 @@ def browse_index_page(cfg, total, groups):
                         f'<div class="browse-links">{links}</div></section>')
     body = f"""<section class="browse">
 <span class="eyebrow">Browse the Archive</span>
-<h1>갈래보기</h1>
-<p class="browse-lead">제조사, 시리즈, 카테고리, 발매 연도, 종류별로 소장품 {total:,}점을 나눠 볼 수 있습니다. 갈래를 눌러 해당 피규어 목록으로 들어가세요.</p>
+<h1>카테고리</h1>
+<p class="browse-lead">제조사, 시리즈, 카테고리, 발매 연도, 종류별로 등록 피규어 {total:,}점을 나눠 볼 수 있습니다. 카테고리를 눌러 해당 피규어 목록으로 들어가세요.</p>
 {''.join(sections)}
 {ad_slot(cfg, "list", prefix="../", variant=0)}
 </section>"""
-    return simple_page(cfg, total, "갈래보기", body, path="browse/index.html", prefix="../",
-        description="제조사별·시리즈별·카테고리별·연도별·종류별로 피규어 아카이브를 둘러보는 갈래 안내")
+    return simple_page(cfg, total, "카테고리", body, path="browse/index.html", prefix="../",
+        description="제조사별·시리즈별·카테고리별·연도별·종류별로 피규어 아카이브를 둘러보는 카테고리 안내")
 
 def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
     prefix = "../../"
@@ -1459,7 +1463,7 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
         q = {"maker": "maker", "series": "series"}.get(kind)
         more = (f'<p class="browse-more">전체 {len(lst):,}점 중 {len(shown)}점을 먼저 보여 줍니다. '
                 + (f'<a href="{prefix}index.html?{q}={urllib.request.quote(value)}#collection">목록에서 전체 보기 →</a>'
-                   if q else f'<a href="{prefix}index.html#collection">소장품 목록에서 필터로 전체 보기 →</a>')
+                   if q else f'<a href="{prefix}index.html#collection">피규어 목록에서 필터로 전체 보기 →</a>')
                 + "</p>")
     siblings = ""
     for k2, label2, entries in groups:
@@ -1467,15 +1471,15 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
             links = "".join(
                 f'<a href="{browse_slug(k2, v2)}.html">{esc(d2)}<small>{len(l2):,}점</small></a>'
                 for d2, v2, l2 in entries if v2 != value)
-            siblings = (f'<section class="browse-group"><h2>다른 {esc(group_label)} 갈래</h2>'
+            siblings = (f'<section class="browse-group"><h2>다른 {esc(group_label)} 카테고리</h2>'
                         f'<div class="browse-links">{links}</div></section>')
     seo = SERIES_SEO.get(value) if kind == "series" else None
     title = seo["title"] if seo else f"{display} 피규어"
     lead = seo["lead"] if seo else (
         f"샐러맨더 피규어 아카이브에 기록된 {display} 피규어 {len(lst):,}점입니다. "
-        "각 기록에서 제조사, 시리즈, 발매일, 기록가와 공식 사진을 확인할 수 있습니다.")
+        "각 기록에서 제조사, 시리즈, 발매일, 발매가와 공식 사진을 확인할 수 있습니다.")
     body = f"""<section class="browse">
-<p class="crumb"><a href="{prefix}index.html">홈</a> / <a href="../index.html">갈래보기</a> / {esc(group_label)} / <b>{esc(display)}</b></p>
+<p class="crumb"><a href="{prefix}index.html">홈</a> / <a href="../index.html">카테고리</a> / {esc(group_label)} / <b>{esc(display)}</b></p>
 <span class="eyebrow">{esc(group_label)} · {len(lst):,}점</span>
 <h1>{esc(title)}</h1>
 <p class="browse-lead">{esc(lead)}</p>
@@ -1493,7 +1497,7 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
     return simple_page(cfg, total, title, body,
         path=f"browse/{kind}/{browse_slug(kind, value)}.html", prefix=prefix,
         description=seo["description"] if seo else
-        f"{display} 피규어 {len(lst)}점 목록 — 넨도로이드·피그마·스케일 피규어의 발매일, 기록가, 사진 정보")
+        f"{display} 피규어 {len(lst)}점 목록 — 넨도로이드·피그마·스케일 피규어의 발매일, 발매가, 사진 정보")
 
 
 def premium_page(cfg, total):
@@ -1510,8 +1514,8 @@ def premium_page(cfg, total):
 <a href="mypage.html">보유·위시리스트 기록<small>마이페이지</small></a>
 <a href="report.html">발매·가격 알림 베타 신청<small>제보로 신청</small></a>
 </div></div>
-<p class="browse-lead">가격 그래프는 매일 쌓이는 기록가 이력을 주식 차트처럼 보여 줍니다.
-없는 과거 가격은 만들지 않으며, 기록가는 실시간 시세가 아닙니다.
+<p class="browse-lead">가격 그래프는 매일 쌓이는 발매가 이력을 주식 차트처럼 보여 줍니다.
+없는 과거 가격은 만들지 않으며, 발매가는 실시간 시세가 아닙니다.
 발매·가격 알림은 베타 신청자에게 먼저 열어 드립니다.</p>
 {ad_slot(cfg, "list", variant=2)}
 <p class="browse-more">정식 출시 시 가격과 결제 방식은 커뮤니티에 먼저 안내합니다.
@@ -1525,12 +1529,12 @@ GUIDE_PAGES = [
      "넨도로이드·피그마·스케일 피규어 정품과 가품을 구별하는 확인 포인트",
      """<p class="browse-lead">마켓플레이스에는 정품과 가품이 섞여 있습니다. 구매 전에 아래를 확인하세요.</p>
 <div class="browse-group"><h2>확인 포인트</h2><div class="browse-links">
-<a href="../browse/index.html">제조사 공식 사진과 대조하기<small>갈래보기</small></a>
+<a href="../browse/index.html">제조사 공식 사진과 대조하기<small>카테고리</small></a>
 <a href="../report.html">가품 의심 제보하기<small>제보하기</small></a>
 </div></div>
 <p class="browse-lead">1. 박스 인쇄 품질과 홀로그램 스티커(제조사별 상이)를 확인합니다.
 2. 샐러맨더 상세 페이지의 공식 사진과 도색·조형·부속품을 대조합니다.
-3. 지나치게 싼 가격은 가품 신호입니다. 기록가와 비교해 보세요.
+3. 지나치게 싼 가격은 가품 신호입니다. 발매가와 비교해 보세요.
 4. 판매자 정보와 반품 조건을 확인하고, 공식 스토어 구매를 우선합니다.</p>
 <p class="browse-lead">샐러맨더는 가품 위험이 있는 마켓플레이스 제휴 링크를 넣지 않습니다.
 공식 스토어 링크는 정품 취급이 확인된 곳만 연결합니다.</p>"""),
@@ -1539,10 +1543,10 @@ GUIDE_PAGES = [
      """<p class="browse-lead">넨도로이드는 발매 순서대로 번호가 붙습니다. 번호가 클수록 최근 제품입니다.
 재판 제품은 같은 번호로 다시 나오며, 한정판은 번호 뒤에 표기가 붙기도 합니다.</p>
 <div class="browse-group"><h2>번호로 찾기</h2><div class="browse-links">
-<a href="../browse/index.html">종류별 갈래에서 넨도로이드 보기<small>갈래보기</small></a>
+<a href="../browse/index.html">종류별 카테고리에서 넨도로이드 보기<small>카테고리</small></a>
 <a href="../new.html">최신 발표 넨도로이드<small>신제품</small></a>
 </div></div>
-<p class="browse-lead">샐러맨더 상세 페이지에서 제조사, 시리즈, 발매일, 기록가와
+<p class="browse-lead">샐러맨더 상세 페이지에서 제조사, 시리즈, 발매일, 발매가와
 가격 변동 그래프를 함께 확인할 수 있습니다.</p>"""),
 ]
 
@@ -1563,7 +1567,7 @@ def app_page(cfg, total):
 <span class="eyebrow">App</span>
 <h1>샐러맨더 앱으로 설치하기</h1>
 <p class="browse-lead">샐러맨더는 앱 스토어를 거치지 않고 홈 화면에 바로 설치할 수 있습니다.
-설치하면 주소창 없이 전체 화면으로 열리고, 이전에 본 소장품은 오프라인에서도 볼 수 있습니다.</p>
+설치하면 주소창 없이 전체 화면으로 열리고, 이전에 본 피규어는 오프라인에서도 볼 수 있습니다.</p>
 <div class="browse-group"><h2>안드로이드 (크롬)</h2>
 <p class="browse-lead">사이트 아래에 뜨는 <b>앱 설치</b> 버튼을 누르거나, 크롬 메뉴(⋮)에서
 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</p></div>
@@ -1652,12 +1656,12 @@ def terms_page(cfg, total):
 <p>이 약관은 샐러맨더 — 피규어 아카이브(이하 “사이트”)가 제공하는 피규어 정보 아카이브와 회원 서비스(내 컬렉션, 위시리스트 등)의 이용 조건을 정합니다.</p>
 <h2>2. 서비스 내용</h2>
 <ul>
-<li>피규어 정보(제조사, 시리즈, 발매일, 기록가 등)와 사진의 열람</li>
+<li>피규어 정보(제조사, 시리즈, 발매일, 발매가 등)와 사진의 열람</li>
 <li>회원가입 후 보유·위시리스트 기록 저장</li>
 <li>평점·댓글, 게시판(자유/질문/인증샷) 등 커뮤니티 기능. 거래 글은 받지 않습니다.</li>
 </ul>
 <h2>3. 정보의 정확성</h2>
-<p>사이트의 기록가는 발매·기록 가격이며 실시간 시세가 아닙니다. 정보와 사진의 권리는 각 제조사와 원작 권리자에게 있으며, 사진 출처는 상세 페이지에 표기합니다. 삭제·수정 요청은 제보 창구로 등록 번호와 함께 보내 주세요.</p>
+<p>사이트의 발매가는 발매 당시 가격(일부 환산 참고가)이며 현재 중고 시세는 아닙니다. 정보와 사진의 권리는 각 제조사와 원작 권리자에게 있으며, 사진 출처는 상세 페이지에 표기합니다. 삭제·수정 요청은 제보 창구로 등록 번호와 함께 보내 주세요.</p>
 <h2>4. 회원가입과 계정</h2>
 <ul>
 <li>회원가입은 이메일과 닉네임으로 하며, 성별·생년월일은 선택 입력입니다. 타인의 정보를 도용해서는 안 됩니다.</li>
@@ -1741,7 +1745,7 @@ def new_page(cfg, total, candidates):
     body = f"""<section class="new-arrivals">
 <span class="eyebrow">New Announcements</span>
 <h1>오늘 발표된 피규어</h1>
-<p class="new-lead">제조사 공식 페이지에서 매시간 수집한 신제품 발표 정보입니다. 검수 전 단계라 가격·발매월이 바뀔 수 있으며, 확정된 정보는 소장품 도감에 등록됩니다. 현재 {len(candidates)}건이 검수 대기 중입니다.</p>
+<p class="new-lead">제조사 공식 페이지에서 매시간 수집한 신제품 발표 정보입니다. 검수 전 단계라 가격·발매월이 바뀔 수 있으며, 확정된 정보는 피규어 도감에 등록됩니다. 현재 {len(candidates)}건이 검수 대기 중입니다.</p>
 <div class="grid new-grid">{''.join(cards) if cards else '<p>아직 수집된 발표 정보가 없습니다.</p>'}</div>
 {ad_slot(cfg, "list", variant=1)}
 </section>"""

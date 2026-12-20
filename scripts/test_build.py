@@ -56,7 +56,7 @@ check("sitemap URL = 홈+신제품+행사+게시판+제보+계정삭제+프리�
       f"{sitemap.count('<url>')}개, 갈래 {len(browse_pages)}개")
 check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/종류)", len(browse_pages) >= 150, f"{len(browse_pages)}개")
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
-      and "갈래보기" in (DIST / "browse" / "index.html").read_text(encoding="utf-8"))
+      and "카테고리" in (DIST / "browse" / "index.html").read_text(encoding="utf-8"))
 check("sitemap에 갈래·제보 포함", "/browse/index.html" in sitemap and "/report.html" in sitemap)
 
 _events_data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))["events"]
@@ -171,7 +171,7 @@ check("canonical 도메인 통일", "https://salamanderfigure.co.kr/figures/1401
 ld_blocks = [json.loads(m) for m in re.findall(
     r'<script type="application/ld\+json">(.*?)</script>', shiro, re.S)]
 shiro_product = next((b for b in ld_blocks if b.get("@type") == "Product"), {})
-check("상세 Product 구조화 데이터 offers 기록가",
+check("상세 Product 구조화 데이터 offers 발매가",
       shiro_product.get("offers", {}).get("price") == by_uid[1401]["original_price"]
       and shiro_product.get("offers", {}).get("priceCurrency") == "KRW"
       and "availability" not in shiro_product.get("offers", {}),
@@ -188,9 +188,9 @@ check("전 상세 Product 스니펫 필수 필드", not bad_product_pages,
       f"누락 {len(bad_product_pages)}개")
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
       and "삭제·수정 요청" in shiro)
-check("디자인 테마 반영", "소장품 기록" in shiro and "nanumsquareround" in shiro)
+check("디자인 테마 반영", "피규어 정보" in shiro and "nanumsquareround" in shiro)
 index = (DIST / "index.html").read_text(encoding="utf-8")
-check("목록 히어로/전시실 인덱스", "오늘의 소장품" in index and "전시실 안내" in index
+check("목록 히어로/종류 인덱스+정적 카드", "오늘의 피규어" in index and "종류별 보기" in index and index.count('class="card') >= 24 and "소장품" not in index and "기록가" not in index
       and f"{N:,}점" in index and 'id="fCategory"' in index and 'id="pager"' in index)
 css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
 check("테마 토큰/그라데이션 없음", "--paper:#F3EFE6" in css and "gradient" not in css)

@@ -113,7 +113,7 @@
         try { localStorage.setItem('fbLastAt', String(Date.now())); } catch (e) {}
         root.innerHTML = '<section class="feedback"><span class="eyebrow">Report · Feedback</span>' +
           '<h1>제보가 접수됐습니다</h1><p class="fb-lead">알려 주셔서 감사합니다. 확인 후 아카이브에 반영하겠습니다.</p>' +
-          '<p><a class="btn" href="index.html">소장품 목록으로</a> <a class="btn" href="report.html">다른 제보 보내기</a></p></section>';
+          '<p><a class="btn" href="index.html">피규어 목록으로</a> <a class="btn" href="report.html">다른 제보 보내기</a></p></section>';
       } else if (res.status === 404) {
         fail('제보 테이블이 아직 준비되지 않았습니다. 운영자가 곧 켤 예정입니다.');
       } else {

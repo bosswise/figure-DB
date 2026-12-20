@@ -335,7 +335,7 @@
     }).join('');
     root.innerHTML =
       '<div class="cm-board-head"><div><span class="eyebrow">Community</span><h1>커뮤니티</h1>' +
-      '<p>자유롭게 이야기하고, 궁금한 것을 묻고, 소장품을 자랑하는 공간입니다. 거래 글은 운영 정책상 받지 않습니다.</p></div>' +
+      '<p>자유롭게 이야기하고, 궁금한 것을 묻고, 컬렉션을 자랑하는 공간입니다. 거래 글은 운영 정책상 받지 않습니다.</p></div>' +
       (FM.user
         ? '<button type="button" class="btn primary" data-cm-write-toggle>글쓰기</button>'
         : '<button type="button" class="btn primary" data-auth-open="login">로그인하고 글쓰기</button>') +
