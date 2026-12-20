@@ -141,6 +141,16 @@ check("가이드 페이지 2개", (DIST / "guide" / "genuine.html").exists()
 check("발매월 갈래 페이지", (DIST / "browse" / "release").exists()
       and len(list((DIST / "browse" / "release").glob("*.html"))) >= 10)
 check("상세 내부 링크 갈래 연결", "../browse/series/" in shiro and "BreadcrumbList" in shiro)
+_series_html = "".join(p.read_text(encoding="utf-8")
+                       for p in (DIST / "browse" / "series").glob("*.html"))
+check("마이너 시리즈 검색 제목 5종",
+      all(t in _series_html for t in [
+          "프로젝트 세카이 넨도로이드 목록·발매일·가격",
+          "약사의 혼잣말 마오마오·진시 넨도로이드 발매일·가격",
+          "가히리 넨도로이드 목록",
+          "젠레스 존 제로 넨도로이드 목록·발매일·가격",
+          "명일방주 넨도로이드 목록·피규어 발매일·가격",
+          "아사히나 마후유", "남궁우 넨도로이드 발매 예정월"]))
 check("공식 스토어 자리+정품 안내", "공식 스토어" in shiro and "정품 확인 가이드" in shiro)
 cfg = json.loads((ROOT / "config" / "site_config.json").read_text(encoding="utf-8"))
 check("분석 코드 비어 있으면 스크립트 없음",

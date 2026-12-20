@@ -1318,6 +1318,66 @@ BROWSE_GROUPS = [
 ]
 BROWSE_CARD_LIMIT = 120
 
+# 한국어 검색 자리가 비어 있는 마이너 시리즈(2026-12-20 확인)는
+# 긴 검색어(캐릭터명+넨도로이드/발매일/가격)에 맞춰 제목·설명을 다듬는다.
+SERIES_SEO = {
+    "프로젝트 세카이": {
+        "title": "프로젝트 세카이 넨도로이드 목록·발매일·가격",
+        "description": "프로젝트 세카이 넨도로이드 목록 — 아사히나 마후유, 오토리 에무 넨도로이드 발매일과 기록가, 호시노 이치카·텐마 츠카사 등 캐릭터별 피규어 정보",
+        "lead": "프로젝트 세카이 넨도로이드를 캐릭터별로 모았습니다. 아사히나 마후유와 오토리 에무 넨도로이드 발매 예정월, 호시노 이치카·하나사토 미노리·텐마 츠카사·요이사키 카나데·아즈사와 코하네의 발매일과 기록가를 각 기록에서 확인할 수 있습니다.",
+    },
+    "약사의 혼잣말": {
+        "title": "약사의 혼잣말 마오마오·진시 넨도로이드 발매일·가격",
+        "description": "약사의 혼잣말 피규어 목록 — 마오마오 넨도로이드 가격과 발매일, 진시 넨도로이드, 서도연회 Ver.와 팝업퍼레이드·1/7 스케일 정보",
+        "lead": "약사의 혼잣말 피규어를 모았습니다. 마오마오 넨도로이드 가격·발매일, 진시 넨도로이드와 서도연회 Ver. 발매 예정월, 팝업퍼레이드와 1/7 스케일 마오마오까지 각 기록에서 확인할 수 있습니다.",
+    },
+    "가정교사 히트맨 REBORN!": {
+        "title": "가히리 넨도로이드 목록 — 가정교사 히트맨 REBORN! 발매일·가격",
+        "description": "가정교사 히트맨 REBORN!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 고쿠데라 하야토, 야마모토 타케시, 디노 넨도로이드 발매일과 기록가",
+        "lead": "가정교사 히트맨 REBORN!(가히리) 넨도로이드를 모았습니다. 히바리 쿄야 2.0, 사와다 츠나요시 블랙슈트 Ver., 고쿠데라 하야토·야마모토 타케시·디노의 발매일과 기록가를 확인할 수 있습니다. 예전 발매분은 아래 '가정교사 히트맨 리본!' 갈래에도 있습니다.",
+    },
+    "가정교사 히트맨 리본!": {
+        "title": "가히리 넨도로이드 목록 — 가정교사 히트맨 리본! 발매일·가격",
+        "description": "가정교사 히트맨 리본!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 로쿠도 무쿠로, 잔자스, 스쿠알로 넨도로이드 발매일과 기록가",
+        "lead": "가정교사 히트맨 리본!(가히리)의 예전 발매 넨도로이드를 모았습니다. 히바리 쿄야·사와다 츠나요시·로쿠도 무쿠로·잔자스·스쿠알로의 발매일과 기록가를 확인할 수 있습니다. 최근 발매분은 '가정교사 히트맨 REBORN!' 갈래에 있습니다.",
+    },
+    "젠레스 존 제로": {
+        "title": "젠레스 존 제로 넨도로이드 목록·발매일·가격",
+        "description": "젠레스 존 제로 피규어 목록 — 남궁우 넨도로이드 발매일, 호시미 미야비·벨·와이즈·세스 로웰·본 리카온 넨도로이드와 1/7 스케일 정보",
+        "lead": "젠레스 존 제로 피규어를 모았습니다. 남궁우 넨도로이드 발매 예정월, 호시미 미야비·아사바 하루마사·벨·와이즈·세스 로웰·본 리카온·아리아 넨도로이드와 우키나미 유즈하 1/7 스케일의 발매일·기록가를 확인할 수 있습니다.",
+    },
+    "명일방주": {
+        "title": "명일방주 넨도로이드 목록·피규어 발매일·가격",
+        "description": "명일방주(아크나이츠) 넨도로이드 목록과 피규어 발매일 — 아미야, 첸, 엑시아, 스카디, 로고스, 미즈키 1/7 스케일까지 캐릭터별 기록가와 사진",
+        "lead": "명일방주(아크나이츠) 피규어를 캐릭터별로 모았습니다. 아미야·첸·엑시아·스카디·텍사스·라플란드 등 넨도로이드 목록과 로고스 넨도로이드, 미즈키 1/7 스케일 발매 예정월, 각 기록의 발매일과 기록가를 확인할 수 있습니다.",
+    },
+}
+
+def series_seo_section(prefix, lst):
+    """검색 유입용 시리즈 페이지 보강: 발매 예정/최근 발매 + 캐릭터 색인."""
+    def rkey(it):
+        m = re.match(r"^(\d{4})-(\d{2})", it.get("release_date") or "")
+        return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    dated = [it for it in lst if rkey(it) != (0, 0)]
+    upcoming = sorted((it for it in dated if rkey(it) >= (2026, 12)),
+                      key=lambda it: (rkey(it), it["uid"]))
+    recent = sorted(dated, key=lambda it: (rkey(it), it["uid"]), reverse=True)[:5]
+    picks = upcoming or recent
+    heading = "발매 예정" if upcoming else "최근 발매"
+    rows = "".join(
+        f'<a href="{prefix}figures/{it["uid"]}.html">{esc(it.get("display_name") or it["character"])}'
+        f'<small>{esc((it.get("release_date") or "")[:7])} 발매'
+        f'{" · " + format(it["original_price"], ",") + "원" if it.get("original_price") else ""}</small></a>'
+        for it in picks)
+    chars = "".join(
+        f'<a href="{prefix}figures/{it["uid"]}.html">{esc(it.get("display_name") or it["character"])}'
+        f'<small>{esc(POS_LABEL.get(it["position"], it["position"]))}</small></a>'
+        for it in lst[:BROWSE_CARD_LIMIT])
+    return (f'<section class="browse-group"><h2>{heading}</h2>'
+            f'<div class="browse-links">{rows}</div></section>'
+            f'<section class="browse-group"><h2>캐릭터·제품으로 찾기</h2>'
+            f'<div class="browse-links">{chars}</div></section>')
+
 def browse_slug(kind, name):
     h = hashlib.md5(f"{kind}:{name}".encode("utf-8")).hexdigest()[:8]
     return f"{kind}-{h}"
@@ -1409,11 +1469,17 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
                 for d2, v2, l2 in entries if v2 != value)
             siblings = (f'<section class="browse-group"><h2>다른 {esc(group_label)} 갈래</h2>'
                         f'<div class="browse-links">{links}</div></section>')
+    seo = SERIES_SEO.get(value) if kind == "series" else None
+    title = seo["title"] if seo else f"{display} 피규어"
+    lead = seo["lead"] if seo else (
+        f"샐러맨더 피규어 아카이브에 기록된 {display} 피규어 {len(lst):,}점입니다. "
+        "각 기록에서 제조사, 시리즈, 발매일, 기록가와 공식 사진을 확인할 수 있습니다.")
     body = f"""<section class="browse">
 <p class="crumb"><a href="{prefix}index.html">홈</a> / <a href="../index.html">갈래보기</a> / {esc(group_label)} / <b>{esc(display)}</b></p>
 <span class="eyebrow">{esc(group_label)} · {len(lst):,}점</span>
-<h1>{esc(display)} 피규어</h1>
-<p class="browse-lead">샐러맨더 피규어 아카이브에 기록된 {esc(display)} 피규어 {len(lst):,}점입니다. 각 기록에서 제조사, 시리즈, 발매일, 기록가와 공식 사진을 확인할 수 있습니다.</p>
+<h1>{esc(title)}</h1>
+<p class="browse-lead">{esc(lead)}</p>
+{series_seo_section(prefix, lst) if seo else ''}
 <div class="grid">{cards}</div>
 {more}
 {ad_slot(cfg, "list", prefix=prefix, variant=len(lst))}
@@ -1424,9 +1490,10 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
           "itemListElement": [{"@type": "ListItem", "position": n + 1,
                                "url": cfg["canonical_base"].rstrip("/") + f"/figures/{x['uid']}.html",
                                "name": x.get("display_name") or x["character"]} for n, x in enumerate(shown[:30])]})}"""
-    return simple_page(cfg, total, f"{display} 피규어", body,
+    return simple_page(cfg, total, title, body,
         path=f"browse/{kind}/{browse_slug(kind, value)}.html", prefix=prefix,
-        description=f"{display} 피규어 {len(lst)}점 목록 — 넨도로이드·피그마·스케일 피규어의 발매일, 기록가, 사진 정보")
+        description=seo["description"] if seo else
+        f"{display} 피규어 {len(lst)}점 목록 — 넨도로이드·피그마·스케일 피규어의 발매일, 기록가, 사진 정보")
 
 
 def premium_page(cfg, total):
