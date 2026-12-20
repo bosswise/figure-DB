@@ -171,6 +171,16 @@
    "candidate_id": "663cfe92ac8c6c16",
    "first_seen_at": "2026-12-15T15:05:36.211608+00:00",
    "verdict": "new"
+  },
+  "https://apex-toys.com/product/apex-toys/apextoys-mxw1q2kx": {
+   "candidate_id": "1fda6dfbf8f9e286",
+   "first_seen_at": "2026-12-20T18:35:45.284893+00:00",
+   "verdict": "new"
+  },
+  "https://apex-toys.com/product/apex-toys/apextoys-mxw1ol0v": {
+   "candidate_id": "8b24f37d9482e117",
+   "first_seen_at": "2026-12-20T18:35:48.046470+00:00",
+   "verdict": "new"
   }
  },
  "alter": {
