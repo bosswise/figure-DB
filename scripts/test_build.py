@@ -95,6 +95,14 @@ report = (DIST / "report.html").read_text(encoding="utf-8")
 check("자체 제보 페이지 (구글 설문지 없음)", "feedbackRoot" in report and "assets/feedback.js" in report
       and "docs.google.com/forms" not in report and "docs.google.com/forms" not in shiro)
 check("상세에서 제보 자동 연결", "../report.html?uid=1401" in shiro)
+check("제보 페이지 저작권 침해 신고 안내 (contact@·영업일 3일·mailto)",
+      "저작권 침해 신고 안내" in report
+      and 'href="mailto:contact@salamanderfigure.co.kr"' in report
+      and "contact@salamanderfigure.co.kr" in report
+      and "영업일 기준 3일 이내" in report
+      and "삭제하거나 게시를 중단" in report
+      and "권리자의 별도 동의 없이 다시 게시하지 않습니다" in report
+      and 'id="copyright"' in report)
 check("feedback.js 게시본 포함", (DIST / "assets" / "feedback.js").exists())
 delete_account = (DIST / "delete-account.html").read_text(encoding="utf-8")
 delete_account_js = (DIST / "assets" / "delete-account.js").read_text(encoding="utf-8")

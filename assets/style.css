@@ -431,6 +431,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .fb-help{display:block;color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:6px}
 .fb-check{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);padding:14px 16px;margin:0 0 18px;line-height:1.65;cursor:pointer}
 .fb-check input{width:18px;height:18px;margin-top:3px;flex:0 0 auto;accent-color:var(--accent)}
+.copyright-notice{max-width:720px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:22px 24px;margin:34px 0 10px}
+.copyright-notice h2{font-family:var(--font-serif);font-weight:800;font-size:22px;margin:8px 0 10px}
+.copyright-notice p,.copyright-notice li{color:var(--ink-2);line-height:1.75}
+.copyright-notice p{margin:0 0 12px}
+.copyright-notice ul{padding-left:22px;margin:0 0 12px}
+.copyright-notice a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+.copyright-notice strong{color:var(--ink)}
+@media (max-width:640px){.copyright-notice{padding:18px 16px;margin-top:26px}.copyright-notice h2{font-size:20px}}
 .delete-account{max-width:760px;padding:44px 0 10px}
 .delete-account h1{font-family:var(--font-serif);font-weight:800;font-size:clamp(28px,3.4vw,42px);margin:10px 0 12px}
 .delete-account h2{font-family:var(--font-serif);font-size:20px;margin:34px 0 10px}

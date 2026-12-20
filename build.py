@@ -1280,7 +1280,21 @@ def simple_page(cfg, total, title, body_html, noindex=False, community=False, pa
 def report_page(cfg, total):
     """자체 제보하기 페이지. 제출은 assets/feedback.js가 Supabase feedback
     테이블(supabase/schema3.sql)에 직접 넣는다. 구글 설문지 사용 안 함."""
-    body = '<div id="feedbackRoot"><p class="cm-loading">제보 창구를 불러오는 중…</p></div>'
+    body = """<div id="feedbackRoot"><p class="cm-loading">제보 창구를 불러오는 중…</p></div>
+<section class="copyright-notice" id="copyright" aria-labelledby="copyrightTitle">
+<span class="eyebrow">Copyright · Takedown</span>
+<h2 id="copyrightTitle">저작권 침해 신고 안내</h2>
+<p>샐러맨더에 게시된 제품 사진의 권리는 각 제조사와 권리자에게 있습니다.
+권리자이시거나 권리자를 대리하시는 분께서 삭제를 원하시면
+<a href="mailto:contact@salamanderfigure.co.kr">contact@salamanderfigure.co.kr</a> 로 아래 내용을 보내주세요.</p>
+<ul>
+<li>삭제 대상 페이지 주소(URL)</li>
+<li>권리자 본인 또는 대리인임을 확인할 수 있는 정보</li>
+<li>연락받을 이메일 주소</li>
+</ul>
+<p><strong>접수 후 영업일 기준 3일 이내에 확인하고 해당 이미지를 삭제하거나 게시를 중단합니다.</strong>
+삭제된 이미지는 권리자의 별도 동의 없이 다시 게시하지 않습니다.</p>
+</section>"""
     return simple_page(cfg, total, "제보하기", body, path="report.html",
         description="피규어 정보 오류, 사진 문제, 신규 피규어를 샐러맨더 피규어 아카이브에 제보하는 페이지",
         extra_scripts=f'<script src="assets/feedback.js?v={ASSET_V}"></script>')
