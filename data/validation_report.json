@@ -1026,7 +1026,7 @@
  "photo_credit_warnings": [],
  "referenced_images": 7577,
  "referenced_unique_images": 7523,
- "total_items": 2695,
+ "total_items": 2696,
  "uid_duplicates": [],
  "uid_gaps": [
   366,
@@ -1148,7 +1148,7 @@
   2703,
   2704
  ],
- "uid_max": 2813,
+ "uid_max": 2814,
  "uid_min": 1,
  "uid_missing_values": []
 }

@@ -1701,7 +1701,36 @@ def load_events():
     events.sort(key=lambda e: (e.get("end") or "", e.get("start") or ""))
     return events
 
-def events_page(cfg, total, events):
+# 행사 작품명 -> 도감 시리즈 표기 (표기가 갈리는 작품만 명시, 나머지는 같은 이름으로 찾는다)
+EVENT_SERIES_ALIASES = {
+    "체인소 맨": ["체인소맨", "체인소 맨"],
+    "마법소녀 마도카 마기카": ["마법소녀 마도카☆마기카"],
+    "단간론파": ["단간론파", "슈퍼 단간론파 2×2"],
+}
+
+def event_catalog_links(events, items):
+    """행사 카드에 도감 시리즈 링크를 붙인다. 시리즈 갈래 페이지(5점 이상)가
+    있으면 그쪽으로, 없으면 목록 검색으로 보낸다. 도감에 없는 작품은 링크 없음."""
+    from collections import Counter
+    counts = Counter(it["series"] for it in items)
+    for e in events:
+        links = []
+        for label in e.get("series") or []:
+            names = EVENT_SERIES_ALIASES.get(label, [label])
+            n = sum(counts.get(x, 0) for x in names)
+            if not n:
+                continue
+            main = max(names, key=lambda x: counts.get(x, 0))
+            if counts.get(main, 0) >= 5:
+                href = f"browse/series/{browse_slug('series', main)}.html"
+            else:
+                href = "index.html?q=" + urllib.request.quote(label) + "#collection"
+            links.append({"label": label, "count": n, "href": href})
+        e["catalog_links"] = links
+    return events
+
+def events_page(cfg, total, events, items=()):
+    events = event_catalog_links(events, items)
     base = cfg["canonical_base"].rstrip("/")
     cities = []
     for e in events:
@@ -1823,7 +1852,7 @@ def main():
     candidates = load_candidates()
     (out / "new.html").write_text(new_page(cfg, len(items), candidates), encoding="utf-8")
     events = load_events()
-    (out / "events.html").write_text(events_page(cfg, len(items), events), encoding="utf-8")
+    (out / "events.html").write_text(events_page(cfg, len(items), events, items), encoding="utf-8")
     (out / "board.html").write_text(board_page(cfg, len(items)), encoding="utf-8")
     (out / "post.html").write_text(post_page(cfg, len(items)), encoding="utf-8")
     (out / "mypage.html").write_text(mypage_page(cfg, len(items)), encoding="utf-8")

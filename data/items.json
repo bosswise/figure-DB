@@ -155557,5 +155557,59 @@
   "series": "페르소나 4 리바이벌",
   "uid": 2813,
   "year": 2027
+ },
+ {
+  "adult": false,
+  "adult_reason": "",
+  "aliases": [
+   "장송의프리렌 프리렌 입체액자피규어",
+   "장송의프리렌프리렌입체액자피규어",
+   "フリーレン 立体額縁フィギュア",
+   "フリーレン立体額縁フィギュア",
+   "장송의 프리렌",
+   "장송의프리렌",
+   "FuRyu",
+   "후류"
+  ],
+  "available_images": [],
+  "category": "Anime",
+  "character": "장송의프리렌 프리렌 입체액자피규어",
+  "display_name": "장송의프리렌 프리렌 입체액자피규어",
+  "donor": "",
+  "english_name": "フリーレン 立体額縁フィギュア",
+  "external_images": [
+   "https://furyu-hm.com/cdn/shop/files/cyv366r3_01_5k3i4W8U_720x.jpg?v=1793072287",
+   "https://furyu-hm.com/cdn/shop/files/cyv366r3_03_rzkj9z6s_720x.jpg?v=1793072288",
+   "https://furyu-hm.com/cdn/shop/files/cyv366r3_05_NOAjed40_720x.jpg?v=1793072287"
+  ],
+  "full_name": "장송의프리렌 프리렌 입체액자피규어",
+  "image_page": 3,
+  "images": [],
+  "is_new": true,
+  "limited": false,
+  "manufacturer": "FuRyu",
+  "memo": "환산 참고가(공식가 26,400 JPY, 환율 기준일 2026-12-15 JPY 1=8.274원 스냅샷, 100원 단위 반올림). 국내 정식가 아님. 발매 2027-09 예정(월 단위). 출처: FURYU HOBBY MALL 공식 제품 페이지 가격·발송 예정월은 공식 페이지 표기 확인 (2026-12-20). 전고 약 245mm, 플라스틱제 도장 완성품.",
+  "missing_images": [],
+  "name_basis": "real_name",
+  "original_price": 218400,
+  "photo_attribution": "출처: FURYU HOBBY MALL 공식 제품 페이지",
+  "photo_credit": {
+   "attribution": "출처: FURYU HOBBY MALL 공식 제품 페이지",
+   "manufacturer": "FuRyu",
+   "page_url": "https://furyu-hm.com/products/fnx-cyv366r3",
+   "rights_status": "legacy_official",
+   "source_type": "official_page",
+   "source_url": "https://furyu-hm.com/cdn/shop/files/cyv366r3_01_5k3i4W8U_720x.jpg?v=1793072287"
+  },
+  "photo_source_url": "https://furyu-hm.com/products/fnx-cyv366r3",
+  "position": "Scale",
+  "real_name": "장송의프리렌 프리렌 입체액자피규어",
+  "registered_at": "2026-12-20",
+  "release_date": "2027-09",
+  "scale": "245",
+  "search_keyword": "장송의프리렌 프리렌 입체액자피규어",
+  "series": "장송의 프리렌",
+  "uid": 2814,
+  "year": 2027
  }
 ]

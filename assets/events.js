@@ -52,6 +52,8 @@
         +'<p class="event-venue">'+e.venue+(e.address?' · '+e.address:'')+'</p>'
         +(e.note?'<p class="event-note">'+e.note+'</p>':'')
         +'<p class="event-series">'+(e.series||[]).join(' · ')+'</p>'
+        +((e.catalog_links||[]).length?'<p class="event-catalog">'+e.catalog_links.map(function(l){
+            return '<a href="'+esc(l.href)+'">도감에서 '+esc(l.label)+' '+l.count+'점 보기 →</a>';}).join('')+'</p>':'')
         +'<div class="event-foot"><span>출처: '+e.source_name+' · '+fmt(e.checked_at)+' 확인</span>'
         +(e.source_url?'<a class="shop" href="'+e.source_url+'" target="_blank" rel="noopener">공식 안내 보기</a>':'')
         +'</div></article>';
