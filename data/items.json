@@ -7060,10 +7060,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_패션_아웃도어_ver.jpg",
-   "taito_하츠네미쿠_패션_아웃도어_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "패션 아웃도어 ver",
   "display_name": "타이토 보컬로이드 하츠네미쿠 패션 (아웃도어 ver.)",
@@ -7088,8 +7085,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -7097,6 +7094,10 @@
   "real_name": "타이토 보컬로이드 하츠네미쿠 패션 (아웃도어 ver.)",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_패션_아웃도어_ver.jpg",
+   "taito_하츠네미쿠_패션_아웃도어_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "패션 아웃도어 ver",
   "series": "하츠네미쿠",
@@ -7117,10 +7118,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_사쿠라미쿠_벚꽃드레스_ver.jpg",
-   "taito_하츠네미쿠_사쿠라미쿠_벚꽃드레스_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "사쿠라미쿠 벚꽃드레스 ver",
   "display_name": "타이토 AMP+ 보컬로이드 하츠네미쿠 사쿠라미쿠 (벚꽃드레스 ver.)",
@@ -7145,8 +7143,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -7154,6 +7152,10 @@
   "real_name": "타이토 AMP+ 보컬로이드 하츠네미쿠 사쿠라미쿠 (벚꽃드레스 ver.)",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_사쿠라미쿠_벚꽃드레스_ver.jpg",
+   "taito_하츠네미쿠_사쿠라미쿠_벚꽃드레스_ver_2.jpg"
+  ],
   "scale": "210",
   "search_keyword": "사쿠라미쿠 벚꽃드레스 ver",
   "series": "하츠네미쿠",
@@ -7351,10 +7353,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_사쿠라미쿠_newley_written_일본_카페_ver.jpg",
-   "taito_하츠네미쿠_사쿠라미쿠_newley_written_일본_카페_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "사쿠라미쿠 Newley Written 일본 카페 ver",
   "display_name": "타이토 보컬로이드 하츠네미쿠 사쿠라미쿠 Newley Written 일본 카페 ver.",
@@ -7379,8 +7378,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -7388,6 +7387,10 @@
   "real_name": "타이토 보컬로이드 하츠네미쿠 사쿠라미쿠 Newley Written 일본 카페 ver.",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_사쿠라미쿠_newley_written_일본_카페_ver.jpg",
+   "taito_하츠네미쿠_사쿠라미쿠_newley_written_일본_카페_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "사쿠라미쿠 Newley Written 일본 카페 ver",
   "series": "하츠네미쿠",
@@ -7406,11 +7409,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_x_로디.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_x_로디_2.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_x_로디_3.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 X 로디",
   "display_name": "하츠네미쿠 X 로디",
@@ -7436,8 +7435,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -7445,6 +7444,11 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_x_로디.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_x_로디_2.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_x_로디_3.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 X 로디",
   "series": "하츠네미쿠",
@@ -8267,10 +8271,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_패션_팬시_ver.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_패션_팬시_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 패션 팬시 ver",
   "display_name": "하츠네미쿠 패션 팬시 ver.",
@@ -8295,8 +8296,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -8304,6 +8305,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_패션_팬시_ver.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_패션_팬시_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 패션 팬시 ver",
   "series": "하츠네미쿠",
@@ -8615,10 +8620,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_원더랜드_엄지공주.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_원더랜드_엄지공주_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 원더랜드 엄지공주",
   "display_name": "하츠네미쿠 원더랜드 엄지공주",
@@ -8643,8 +8645,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -8652,6 +8654,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_원더랜드_엄지공주.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_원더랜드_엄지공주_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 원더랜드 엄지공주",
   "series": "하츠네미쿠",
@@ -9185,10 +9191,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_원더랜드_신데렐라.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_원더랜드_신데렐라_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 원더랜드 신데렐라",
   "display_name": "하츠네미쿠 원더랜드 신데렐라",
@@ -9213,8 +9216,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -9222,6 +9225,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_원더랜드_신데렐라.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_원더랜드_신데렐라_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 원더랜드 신데렐라",
   "series": "하츠네미쿠",
@@ -9590,10 +9597,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_빨간모자.jpg",
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_빨간모자_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠원더랜드 빨간모자",
   "display_name": "하츠네미쿠원더랜드 빨간모자",
@@ -9618,8 +9622,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -9627,6 +9631,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_빨간모자.jpg",
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_빨간모자_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠원더랜드 빨간모자",
   "series": "하츠네미쿠",
@@ -9647,10 +9655,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_윈터라이브_ver.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_윈터라이브_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 윈터라이브 Ver",
   "display_name": "하츠네미쿠 윈터라이브 ver.",
@@ -9675,8 +9680,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -9684,6 +9689,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_윈터라이브_ver.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_윈터라이브_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 윈터라이브 Ver",
   "series": "하츠네미쿠",
@@ -9761,9 +9770,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_겨울_이미지_ver.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 겨울 이미지 ver",
   "display_name": "하츠네미쿠 겨울 이미지 ver.",
@@ -9790,8 +9797,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -9799,6 +9806,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_겨울_이미지_ver.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_겨울_이미지_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 겨울 이미지 ver",
   "series": "하츠네미쿠",
@@ -9817,10 +9828,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_장화신은_고양이.jpg",
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_장화신은_고양이_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠원더랜드 장화신은 고양이",
   "display_name": "하츠네미쿠원더랜드 장화신은 고양이",
@@ -9845,8 +9853,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -9854,6 +9862,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_장화신은_고양이.jpg",
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_장화신은_고양이_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠원더랜드 장화신은 고양이",
   "series": "하츠네미쿠",
@@ -9985,10 +9997,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_miku_birthday_2025_(party_ver.).jpg",
-   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_miku_birthday_2025_(party_ver.)_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "AMP+ 보컬로이드 하츠네미쿠 MIKU Birthday 2025 (Party Ver.)",
   "display_name": "AMP+ 보컬로이드 하츠네미쿠 MIKU Birthday 2025 (Party Ver.)",
@@ -10013,8 +10022,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10022,6 +10031,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "2025-12-31",
+  "removed_images": [
+   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_miku_birthday_2025_(party_ver.).jpg",
+   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_miku_birthday_2025_(party_ver.)_2.jpg"
+  ],
   "scale": "210",
   "search_keyword": "AMP+ 보컬로이드 하츠네미쿠 MIKU Birthday 2025 (Party Ver.)",
   "series": "하츠네미쿠",
@@ -10097,10 +10110,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_잠자는_공주.jpg",
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_잠자는_공주_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠원더랜드 잠자는 공주",
   "display_name": "하츠네미쿠원더랜드 잠자는 공주",
@@ -10125,8 +10135,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10134,6 +10144,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_잠자는_공주.jpg",
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_잠자는_공주_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠원더랜드 잠자는 공주",
   "series": "하츠네미쿠",
@@ -10154,10 +10168,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_패션_플레피_ver.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_패션_플레피_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 패션 플레피 ver",
   "display_name": "하츠네미쿠 패션 플레피 ver.",
@@ -10182,8 +10193,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10191,6 +10202,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_패션_플레피_ver.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_패션_플레피_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 패션 플레피 ver",
   "series": "하츠네미쿠",
@@ -10266,10 +10281,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_x_로디_(페어리테일_ver).jpg",
-   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_x_로디_(페어리테일_ver)_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "AMP+ 보컬로이드 하츠네미쿠 X 로디 (페어리테일 ver)",
   "display_name": "AMP+ 보컬로이드 하츠네미쿠 X 로디 (페어리테일 ver)",
@@ -10294,8 +10306,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10303,6 +10315,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_x_로디_(페어리테일_ver).jpg",
+   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_x_로디_(페어리테일_ver)_2.jpg"
+  ],
   "scale": "170",
   "search_keyword": "AMP+ 보컬로이드 하츠네미쿠 X 로디 (페어리테일 ver)",
   "series": "하츠네미쿠",
@@ -10607,10 +10623,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_라푼젤.jpg",
-   "taito_하츠네미쿠_하츠네미쿠원더랜드_라푼젤_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠원더랜드 라푼젤",
   "display_name": "하츠네미쿠원더랜드 라푼젤",
@@ -10635,8 +10648,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10644,6 +10657,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_라푼젤.jpg",
+   "taito_하츠네미쿠_하츠네미쿠원더랜드_라푼젤_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠원더랜드 라푼젤",
   "series": "하츠네미쿠",
@@ -10722,11 +10739,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_데스크탑큐트_보컬로이드_하츠네미쿠_사쿠라미쿠_체리_쿠션_ver.jpg",
-   "taito_하츠네미쿠_데스크탑큐트_보컬로이드_하츠네미쿠_사쿠라미쿠_체리_쿠션_ver_2.jpg",
-   "taito_하츠네미쿠_데스크탑큐트_보컬로이드_하츠네미쿠_사쿠라미쿠_체리_쿠션_ver_3.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "데스크탑큐트 보컬로이드 하츠네미쿠 사쿠라미쿠 체리 쿠션 ver",
   "display_name": "데스크탑큐트 보컬로이드 하츠네미쿠 사쿠라미쿠 체리 쿠션 ver.",
@@ -10752,8 +10765,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10761,6 +10774,11 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_데스크탑큐트_보컬로이드_하츠네미쿠_사쿠라미쿠_체리_쿠션_ver.jpg",
+   "taito_하츠네미쿠_데스크탑큐트_보컬로이드_하츠네미쿠_사쿠라미쿠_체리_쿠션_ver_2.jpg",
+   "taito_하츠네미쿠_데스크탑큐트_보컬로이드_하츠네미쿠_사쿠라미쿠_체리_쿠션_ver_3.jpg"
+  ],
   "scale": "130",
   "search_keyword": "데스크탑큐트 보컬로이드 하츠네미쿠 사쿠라미쿠 체리 쿠션 ver",
   "series": "하츠네미쿠",
@@ -10781,10 +10799,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_패션_컨트리_ver.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_패션_컨트리_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 패션 컨트리 ver",
   "display_name": "하츠네미쿠 패션 컨트리 ver.",
@@ -10809,8 +10824,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10818,6 +10833,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_패션_컨트리_ver.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_패션_컨트리_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 패션 컨트리 ver",
   "series": "하츠네미쿠",
@@ -10953,10 +10972,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠__타이토_amp+_보컬로이드_하츠네미쿠_x_로디.jpg",
-   "taito_하츠네미쿠__타이토_amp+_보컬로이드_하츠네미쿠_x_로디_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "타이토 AMP+ 보컬로이드 하츠네미쿠 X 로디",
   "display_name": "타이토 AMP+ 보컬로이드 하츠네미쿠 X 로디",
@@ -10981,8 +10997,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -10990,6 +11006,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠__타이토_amp+_보컬로이드_하츠네미쿠_x_로디.jpg",
+   "taito_하츠네미쿠__타이토_amp+_보컬로이드_하츠네미쿠_x_로디_2.jpg"
+  ],
   "scale": "200",
   "search_keyword": "타이토 AMP+ 보컬로이드 하츠네미쿠 X 로디",
   "series": "하츠네미쿠",
@@ -11008,10 +11028,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_원더랜드_백설공주.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_원더랜드_백설공주_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 원더랜드 백설공주",
   "display_name": "하츠네미쿠 원더랜드 백설공주",
@@ -11036,8 +11053,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -11045,6 +11062,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_원더랜드_백설공주.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_원더랜드_백설공주_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 원더랜드 백설공주",
   "series": "하츠네미쿠",
@@ -11238,10 +11259,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_하츠네미쿠_패션_펑크_ver.jpg",
-   "taito_하츠네미쿠_하츠네미쿠_패션_펑크_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "하츠네미쿠 패션 펑크 ver",
   "display_name": "하츠네미쿠 패션 펑크 ver.",
@@ -11266,8 +11284,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -11275,6 +11293,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_하츠네미쿠_패션_펑크_ver.jpg",
+   "taito_하츠네미쿠_하츠네미쿠_패션_펑크_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "하츠네미쿠 패션 펑크 ver",
   "series": "하츠네미쿠",
@@ -11819,10 +11841,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_birthday_2024_ver.jpg",
-   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_birthday_2024_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "AMP+ 보컬로이드 하츠네미쿠 Birthday 2024 Ver",
   "display_name": "AMP+ 보컬로이드 하츠네미쿠 Birthday 2024 ver.",
@@ -11847,8 +11866,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -11856,6 +11875,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "2024-12-31",
+  "removed_images": [
+   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_birthday_2024_ver.jpg",
+   "taito_하츠네미쿠_amp+_보컬로이드_하츠네미쿠_birthday_2024_ver_2.jpg"
+  ],
   "scale": "210",
   "search_keyword": "AMP+ 보컬로이드 하츠네미쿠 Birthday 2024 Ver",
   "series": "하츠네미쿠",
@@ -12048,10 +12071,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_박스데미지_타이토_데스크탑_큐트_피규어_보컬로이드_하츠네미쿠_고양이_귀_티셔츠_ver.jpg",
-   "taito_하츠네미쿠_박스데미지_타이토_데스크탑_큐트_피규어_보컬로이드_하츠네미쿠_고양이_귀_티셔츠_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "박스데미지 타이토 데스크탑 큐트 피규어 보컬로이드 하츠네미쿠 고양이 귀 티셔츠 Ver",
   "display_name": "박스데미지 타이토 데스크탑 큐트 피규어 보컬로이드 하츠네미쿠 고양이 귀 티셔츠 ver.",
@@ -12076,8 +12096,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -12085,6 +12105,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_박스데미지_타이토_데스크탑_큐트_피규어_보컬로이드_하츠네미쿠_고양이_귀_티셔츠_ver.jpg",
+   "taito_하츠네미쿠_박스데미지_타이토_데스크탑_큐트_피규어_보컬로이드_하츠네미쿠_고양이_귀_티셔츠_ver_2.jpg"
+  ],
   "scale": "130",
   "search_keyword": "박스데미지 타이토 데스크탑 큐트 피규어 보컬로이드 하츠네미쿠 고양이 귀 티셔츠 Ver",
   "series": "하츠네미쿠",
@@ -12159,10 +12183,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_패션_로리타_ver..jpg",
-   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_패션_로리타_ver._2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "타이토 보컬로이드 하츠네미쿠 패션 로리타 ver.",
   "display_name": "타이토 보컬로이드 하츠네미쿠 패션 로리타 ver.",
@@ -12187,8 +12208,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -12196,6 +12217,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_패션_로리타_ver..jpg",
+   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_패션_로리타_ver._2.jpg"
+  ],
   "scale": "260",
   "search_keyword": "타이토 보컬로이드 하츠네미쿠 패션 로리타 ver.",
   "series": "하츠네미쿠",
@@ -12607,10 +12632,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_타이토쿠지_보컬로이드_하츠네미쿠_39데이_애니버서리_2nd_시즌.jpg",
-   "taito_하츠네미쿠_타이토쿠지_보컬로이드_하츠네미쿠_39데이_애니버서리_2nd_시즌_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "타이토쿠지 보컬로이드 하츠네미쿠 39데이 애니버서리 2nd 시즌",
   "display_name": "타이토쿠지 보컬로이드 하츠네미쿠 39데이 애니버서리 2nd 시즌",
@@ -12635,8 +12657,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -12644,6 +12666,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_타이토쿠지_보컬로이드_하츠네미쿠_39데이_애니버서리_2nd_시즌.jpg",
+   "taito_하츠네미쿠_타이토쿠지_보컬로이드_하츠네미쿠_39데이_애니버서리_2nd_시즌_2.jpg"
+  ],
   "scale": "190",
   "search_keyword": "타이토쿠지 보컬로이드 하츠네미쿠 39데이 애니버서리 2nd 시즌",
   "series": "하츠네미쿠",
@@ -12834,10 +12860,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_박스데미지_타이토_amp+_보컬로이드_하츠네미쿠x로디_39_thank_you_ver.jpg",
-   "taito_하츠네미쿠_박스데미지_타이토_amp+_보컬로이드_하츠네미쿠x로디_39_thank_you_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "박스데미지_타이토_amp+_보컬로이드 하츠네미쿠X로디 39 Thank You Ver",
   "display_name": "박스데미지_타이토_amp+_보컬로이드 하츠네미쿠X로디 39 Thank You ver.",
@@ -12862,8 +12885,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -12871,6 +12894,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_박스데미지_타이토_amp+_보컬로이드_하츠네미쿠x로디_39_thank_you_ver.jpg",
+   "taito_하츠네미쿠_박스데미지_타이토_amp+_보컬로이드_하츠네미쿠x로디_39_thank_you_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "타이토 AMP+ 보컬로이드 하츠네미쿠X로디 39 Thank You Ver",
   "series": "하츠네미쿠",
@@ -12944,10 +12971,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_박스데미지_타이토_amp_보컬로이드_하츠네미쿠_프린세스.jpg",
-   "taito_하츠네미쿠_박스데미지_타이토_amp_보컬로이드_하츠네미쿠_프린세스_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "박스데미지 타이토 AMP 보컬로이드 하츠네미쿠 프린세스",
   "display_name": "박스데미지 타이토 AMP 보컬로이드 하츠네미쿠 프린세스",
@@ -12972,8 +12996,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -12981,6 +13005,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_박스데미지_타이토_amp_보컬로이드_하츠네미쿠_프린세스.jpg",
+   "taito_하츠네미쿠_박스데미지_타이토_amp_보컬로이드_하츠네미쿠_프린세스_2.jpg"
+  ],
   "scale": "210",
   "search_keyword": "타이토 AMP 보컬로이드 하츠네미쿠 프린세스",
   "series": "하츠네미쿠",
@@ -13225,10 +13253,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_코스튬_차이나_드레스_ver.jpg",
-   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_코스튬_차이나_드레스_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "타이토 보컬로이드 하츠네미쿠 코스튬 차이나 드레스 ver",
   "display_name": "타이토 보컬로이드 하츠네미쿠 코스튬 차이나 드레스 ver.",
@@ -13253,8 +13278,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -13262,6 +13287,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_코스튬_차이나_드레스_ver.jpg",
+   "taito_하츠네미쿠_타이토_보컬로이드_하츠네미쿠_코스튬_차이나_드레스_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "타이토 보컬로이드 하츠네미쿠 코스튬 차이나 드레스 ver",
   "series": "하츠네미쿠",
@@ -13454,10 +13483,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_박스데미지_타이토_보컬로이드_하츠네미쿠_패션_서브컬쳐_ver.jpg",
-   "taito_하츠네미쿠_박스데미지_타이토_보컬로이드_하츠네미쿠_패션_서브컬쳐_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "박스데미지 타이토 보컬로이드 하츠네미쿠 패션 서브컬쳐 ver",
   "display_name": "박스데미지 타이토 보컬로이드 하츠네미쿠 패션 서브컬쳐 ver.",
@@ -13482,8 +13508,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -13491,6 +13517,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_박스데미지_타이토_보컬로이드_하츠네미쿠_패션_서브컬쳐_ver.jpg",
+   "taito_하츠네미쿠_박스데미지_타이토_보컬로이드_하츠네미쿠_패션_서브컬쳐_ver_2.jpg"
+  ],
   "scale": "200",
   "search_keyword": "타이토 보컬로이드 하츠네미쿠 패션 서브컬쳐 ver",
   "series": "하츠네미쿠",
@@ -13908,10 +13938,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_카페_메이드_ver.jpg",
-   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_카페_메이드_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "보컬로이드 하츠네미쿠 카페 메이드 ver",
   "display_name": "보컬로이드 하츠네미쿠 카페 메이드 ver.",
@@ -13936,8 +13963,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -13945,6 +13972,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_카페_메이드_ver.jpg",
+   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_카페_메이드_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "보컬로이드 하츠네미쿠 카페 메이드 ver",
   "series": "하츠네미쿠",
@@ -14022,10 +14053,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_원더랜드_장화신은_고양이_ver.jpg",
-   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_원더랜드_장화신은_고양이_ver_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "보컬로이드 하츠네미쿠 원더랜드 장화신은 고양이 ver",
   "display_name": "보컬로이드 하츠네미쿠 원더랜드 장화신은 고양이 ver.",
@@ -14050,8 +14078,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -14059,6 +14087,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_원더랜드_장화신은_고양이_ver.jpg",
+   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_원더랜드_장화신은_고양이_ver_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "보컬로이드 하츠네미쿠 원더랜드 장화신은 고양이 ver",
   "series": "하츠네미쿠",
@@ -14077,10 +14109,7 @@
    "TAITO",
    "타이토"
   ],
-  "available_images": [
-   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_미쿠데이_기념_흉상_ver_by_후지쵸코.jpg",
-   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_미쿠데이_기념_흉상_ver_by_후지쵸코_2.jpg"
-  ],
+  "available_images": [],
   "category": "VOCALOID",
   "character": "보컬로이드 하츠네미쿠 미쿠데이 기념 흉상 ver by 후지쵸코",
   "display_name": "보컬로이드 하츠네미쿠 미쿠데이 기념 흉상 ver by 후지쵸코",
@@ -14105,8 +14134,8 @@
    "attribution": "",
    "manufacturer": "TAITO",
    "page_url": "",
-   "rights_status": "legacy_official",
-   "source_type": "official_page",
+   "rights_status": "removed",
+   "source_type": "",
    "source_url": ""
   },
   "photo_source_url": "",
@@ -14114,6 +14143,10 @@
   "real_name": "",
   "registered_at": "",
   "release_date": "",
+  "removed_images": [
+   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_미쿠데이_기념_흉상_ver_by_후지쵸코.jpg",
+   "taito_하츠네미쿠_보컬로이드_하츠네미쿠_미쿠데이_기념_흉상_ver_by_후지쵸코_2.jpg"
+  ],
   "scale": "180",
   "search_keyword": "보컬로이드 하츠네미쿠 미쿠데이 기념 흉상 ver by 후지쵸코",
   "series": "하츠네미쿠",

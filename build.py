@@ -752,13 +752,17 @@ def apply_photo_credits(items, credits):
                 warnings.append(f"uid {it['uid']}: 출처 URL 없음 — 수집/보강 사진은 출처 URL 없이 게시 금지")
         removed = set()
         if credit["rights_status"] == "removed":
-            removed = set(it["available_images"])
+            # 원본 파일이 없어 available에서 빠진 사진도 게시본에서 제외한다.
+            removed = set(it["images"])
         for name, sub in (credit.get("images") or {}).items():
             if sub.get("rights_status") == "removed":
                 removed.add(name)
         if removed:
             it["removed_images"] = sorted(removed)
             it["available_images"] = [im for im in it["available_images"] if im not in removed]
+        if credit["rights_status"] == "removed":
+            # 외부 호스팅 사진도 게시하지 않는다 (placeholder로 대체).
+            it["external_images"] = []
     unknown_uids = sorted(set(credits) - {str(it["uid"]) for it in items})
     if unknown_uids:
         warnings.append(f"photo_credits.json에 없는 uid: {unknown_uids}")
@@ -772,7 +776,7 @@ def photo_credit_html(it, cfg):
                 f'삭제·수정 요청은 <a href="../report.html?uid={it["uid"]}">제보하기</a>로 '
                 f'등록 번호(No.{it["uid"]})와 함께 보내 주세요. 확인 후 지체 없이 조치합니다.</span>')
     if credit["rights_status"] == "removed":
-        body = "권리자 요청으로 사진을 내렸습니다."
+        body = "제조사 정책에 따라 사진을 게시하지 않습니다."
         return (f'<div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>'
                 f'{esc(body)}{takedown}</div>')
     if credit["attribution"]:
@@ -949,6 +953,9 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
                    f'<figcaption><span>FIG. No.{it["uid"]} — {esc(pos)}</span>'
                    f'<span id="figCount">사진 {len(ext)}장 중 1</span></figcaption></div>'
                    f'<div class="thumbs">{thumbs}</div>')
+    elif (it.get("photo_credit") or {}).get("rights_status") == "removed":
+        gallery = ('<div class="placeholder">사진 미게시<br>'
+                   '제조사 정책에 따라 사진을 게시하지 않습니다.</div>')
     else:
         gallery = ('<div class="placeholder">이미지 준비 중입니다.<br>'
                    '사진을 제보해 주시면 감사하겠습니다.</div>')
@@ -990,7 +997,10 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
         + (f'<img loading="lazy" src="{esc(thumb_base + Path(x.get("available_images", x["images"])[0]).stem + ".webp")}" alt="{esc(x.get("display_name") or x["character"])}">'
            if x.get("available_images", x["images"]) else
            (f'<img loading="lazy" src="{esc(x["external_images"][0])}" alt="{esc(x.get("display_name") or x["character"])}" referrerpolicy="no-referrer">'
-            if x.get("external_images") else '<span class="noimg">이미지 준비 중</span>'))
+            if x.get("external_images") else
+            ('<span class="noimg">사진 미게시</span>'
+             if (x.get("photo_credit") or {}).get("rights_status") == "removed"
+             else '<span class="noimg">이미지 준비 중</span>')))
         + new_badge_html(x) + adult_badge_html(x)
         + f'</span><span class="body"><span class="meta-row"><span class="no">No.{x["uid"]}</span>'
           f'<span>{esc(x["series"])}</span></span><h4>{esc(x.get("display_name") or x["character"])}</h4>'
@@ -1423,6 +1433,8 @@ def card_html(it, prefix):
         img = f'<img loading="lazy" src="{esc(thumb_base + Path(avail[0]).stem + ".webp")}" alt="{esc(it.get("display_name") or it["character"])}">'
     elif it.get("external_images"):
         img = f'<img loading="lazy" src="{esc(it["external_images"][0])}" alt="{esc(it["character"])}" referrerpolicy="no-referrer">'
+    elif (it.get("photo_credit") or {}).get("rights_status") == "removed":
+        img = '<span class="noimg">사진 미게시</span>'
     else:
         img = '<span class="noimg">이미지 준비 중</span>'
     price = f"{it['original_price']:,}원" if it["original_price"] is not None else "미기록"
@@ -2000,7 +2012,8 @@ def main():
             dst_dir = out / "images" / kind
             dst_dir.mkdir(parents=True, exist_ok=True)
             for src in src_dir.glob("*.webp"):
-                if src.stem in removed_stems:
+                # 파일명이 "..jpg"처럼 끝나 stem에 점이 남는 경우까지 맞춘다.
+                if src.stem in removed_stems or src.stem.rstrip(".") in {s.rstrip(".") for s in removed_stems}:
                     continue
                 dst = dst_dir / src.name
                 try:

@@ -184,7 +184,7 @@ function cardHTML(i){
     ? `<img loading="lazy" src="${window.IMAGE_BASE}${encodeURI(imgs[0].replace(/\.jpe?g$/i, ".webp"))}" alt="${esc(i.display_name || i.character)}">`
     : (ext.length
       ? `<img loading="lazy" src="${esc(ext[0])}" alt="${esc(i.character)}" referrerpolicy="no-referrer">`
-      : `<span class="noimg">이미지 준비 중</span>`);
+      : `<span class="noimg">${(i.photo_credit && i.photo_credit.rights_status === "removed") ? "사진 미게시" : "이미지 준비 중"}</span>`);
   const newBadge = i.is_new ? `<span class="new-badge">NEW</span>` : "";
   const adultBadge = i.adult ? `<span class="adult-badge">성인</span>` : "";
   return `<a class="card${i.adult ? " adult" : ""}" href="figures/${i.uid}.html">

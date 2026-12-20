@@ -188,6 +188,17 @@ check("전 상세 Product 스니펫 필수 필드", not bad_product_pages,
       f"누락 {len(bad_product_pages)}개")
 check("상세 사진 출처 표기", "사진 출처" in shiro and "사진: GOODSMILE 공식 제품 사진" in shiro
       and "삭제·수정 요청" in shiro)
+_removed = [it for it in items if (it.get("photo_credit") or {}).get("rights_status") == "removed"]
+_taito = [it for it in items if it["manufacturer"].strip().upper() == "TAITO"]
+check("타이토 사진 미게시 (정보 유지·placeholder·파일 제외)",
+      len(_taito) >= 32 and all(it in _removed for it in _taito)
+      and all(not it.get("available_images") and not it.get("external_images") for it in _removed)
+      and all("사진 미게시" in (DIST / "figures" / f"{it['uid']}.html").read_text(encoding="utf-8")
+              and "taito_" not in (DIST / "figures" / f"{it['uid']}.html").read_text(encoding="utf-8")
+              for it in _taito)
+      and not list((DIST / "images" / "thumb").glob("taito_*.webp"))
+      and not list((DIST / "images" / "full").glob("taito_*.webp")),
+      f"타이토 {len(_taito)}건, removed {len(_removed)}건")
 check("디자인 테마 반영", "피규어 정보" in shiro and "nanumsquareround" in shiro)
 index = (DIST / "index.html").read_text(encoding="utf-8")
 check("목록 히어로/종류 인덱스+정적 카드", "오늘의 피규어" in index and "종류별 보기" in index and index.count('class="card') >= 24 and "소장품" not in index and "기록가" not in index

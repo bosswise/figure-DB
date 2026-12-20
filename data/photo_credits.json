@@ -1,1 +1,214 @@
-{"_schema_example":{"2751":{"attribution":"출처: Good Smile Company 공식 제품 페이지 / © ...","images":{"파일명.jpg":{"rights_status":"official","source_url":"https://.../photo2.jpg"}},"manufacturer":"GOODSMILE","page_url":"https://www.goodsmile.com/en/product/...","rights_status":"official","source_type":"official_page","source_url":"https://.../photo.jpg"}},"credits":{},"note":"게시 사진 출처 사이드카. build.py가 읽어 상세 페이지 갤러리 아래에 표기한다. 규칙은 docs/photo_policy.md. 여기에 없는 기존 사진은 제조사 공식 제품 사진으로 표기된다.","version":1}
+{
+ "_schema_example": {
+  "2751": {
+   "attribution": "출처: Good Smile Company 공식 제품 페이지 / © ...",
+   "images": {
+    "파일명.jpg": {
+     "rights_status": "official",
+     "source_url": "https://.../photo2.jpg"
+    }
+   },
+   "manufacturer": "GOODSMILE",
+   "page_url": "https://www.goodsmile.com/en/product/...",
+   "rights_status": "official",
+   "source_type": "official_page",
+   "source_url": "https://.../photo.jpg"
+  }
+ },
+ "credits": {
+  "114": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "115": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "119": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "120": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "135": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "141": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "151": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "158": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "159": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "161": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "162": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "165": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "167": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "168": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "170": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "176": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "178": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "179": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "182": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "183": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "187": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "197": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "201": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "203": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "211": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "215": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "217": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "222": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "226": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "234": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "236": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  },
+  "237": {
+   "manufacturer": "TAITO",
+   "note": "타이토 공식 약관이 개인 사이트 전재를 기본 거절하므로 사진 게시 중단. 항목 정보는 유지하고 placeholder 표시.",
+   "removed_at": "2026-12-20",
+   "rights_status": "removed"
+  }
+ },
+ "note": "게시 사진 출처 사이드카. build.py가 읽어 상세 페이지 갤러리 아래에 표기한다. 규칙은 docs/photo_policy.md. 여기에 없는 기존 사진은 제조사 공식 제품 사진으로 표기된다.",
+ "version": 1
+}
