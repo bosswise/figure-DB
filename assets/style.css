@@ -385,6 +385,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .enrichment{margin-top:44px}
 .enrichment h3{font-family:var(--font-serif);font-weight:800;font-size:22px;margin:0 0 14px}
 
+/* 외부 구매자·커뮤니티 반응 요약 (data/review_summaries.json) */
+.review-summary{margin-top:44px}
+.review-summary h3{font-family:var(--font-serif);font-weight:800;font-size:22px;margin:0 0 6px}
+.rs-lead{color:var(--ink-2);margin:0 0 14px;max-width:46em;line-height:1.65}
+.rs-rating{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);padding:14px 18px;margin:0 0 16px}
+.rs-stars{color:var(--accent);font-size:20px;letter-spacing:2px}
+.rs-rating strong{font-family:var(--font-serif);font-weight:800;font-size:26px}
+.rs-rating span{color:var(--muted);font-size:13px}
+.rs-no-rating{color:var(--muted);font-size:14px}
+.rs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rs-block{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.rs-block h4{margin:0 0 10px;font-size:15px}
+.rs-block ul{margin:0;padding-left:18px;color:var(--ink-2);line-height:1.7;font-size:14.5px}
+.rs-block li{margin:4px 0}
+.rs-sources a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+.rs-notes,.rs-checked{color:var(--muted);font-size:13px;line-height:1.65;margin:14px 0 0}
+@media(max-width:640px){.rs-grid{grid-template-columns:1fr}.rs-rating strong{font-size:22px}}
+
 /* 광고 자리 (자체 배너 placeholder → AdSense 교체 구조) */
 .ad-slot{position:relative;border:1px solid var(--line);background:var(--surface);
   padding:28px;margin:36px 0;min-height:150px;display:flex;flex-direction:column;

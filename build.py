@@ -188,6 +188,81 @@ def load_official_links():
 
 OFFICIAL_LINKS = load_official_links()
 
+def load_review_summaries():
+    """외부 구매자·커뮤니티 반응 요약(data/review_summaries.json).
+
+    후기 원문·사진·작성자 닉네임은 수집하지 않는다. 후기 수·별점 같은
+    사실 수치와 우리 말 경향 요약, 출처 링크·확인일만 기록한다.
+    별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점
+    소수점 둘째 자리로 표시하고, 구조화 데이터 aggregateRating에는 넣지 않는다.
+    배치를 추가할 때는 이 파일 entries에 항목만 늘리면 된다.
+    """
+    p = ROOT / "data" / "review_summaries.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    return {int(e["uid"]): e for e in data.get("entries", []) if isinstance(e, dict) and e.get("uid")}
+
+REVIEW_SUMMARIES = load_review_summaries()
+
+def load_spec_overrides():
+    """공식 제원으로 확인된 크기 등 교정(data/spec_overrides.json)."""
+    p = ROOT / "data" / "spec_overrides.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    ov = data.get("overrides", {}) if isinstance(data, dict) else {}
+    return {int(k): v for k, v in ov.items() if isinstance(v, dict)}
+
+SPEC_OVERRIDES = load_spec_overrides()
+
+def review_summary_section(it):
+    rec = REVIEW_SUMMARIES.get(it["uid"])
+    if not rec:
+        return ""
+    rating = rec.get("rating_5")
+    rating_count = rec.get("rating_count") or 0
+    if isinstance(rating, (int, float)) and rating_count:
+        filled = max(0, min(5, round(rating)))
+        stars = "★" * filled + "☆" * (5 - filled)
+        rating_html = (f'<p class="rs-rating"><span class="rs-stars" aria-hidden="true">{stars}</span> '
+                       f'<strong>{rating:.2f} / 5.00</strong> <span>외부 평가 {rating_count:,}건</span></p>')
+    else:
+        rating_html = '<p class="rs-rating rs-no-rating">별점 없음 · 텍스트 반응만 확인됨</p>'
+    def bullets(title, values):
+        values = [v for v in (values or []) if v]
+        if not values:
+            return ""
+        lis = "".join(f"<li>{esc(v)}</li>" for v in values)
+        return f'<div class="rs-block"><h4>{esc(title)}</h4><ul>{lis}</ul></div>'
+    source_rows = []
+    for s in rec.get("sources") or []:
+        label = f'{esc(s.get("source", "출처"))} {int(s.get("count") or 0):,}건'
+        url = safe_url(s.get("url"))
+        if url:
+            label = f'<a href="{esc(url)}" target="_blank" rel="noopener">{label}</a>'
+        source_rows.append(f"<li>{label}</li>")
+    sources_html = (f'<div class="rs-block"><h4>출처별 반응 수</h4><ul class="rs-sources">'
+                    f'{"".join(source_rows)}</ul></div>') if source_rows else ""
+    notes = f'<p class="rs-notes">{esc(rec["notes"])}</p>' if rec.get("notes") else ""
+    checked = esc(rec.get("checked_at") or "")
+    return (f'<section class="review-summary"><h3>구매자·커뮤니티 반응 요약</h3>'
+            f'<p class="rs-lead">쇼핑몰 구매 후기와 커뮤니티 반응을 샐러맨더가 우리 말로 요약한 외부 반응입니다. '
+            f'후기 원문·사진은 가져오지 않았고, 아래 샐러맨더 회원 평점·댓글과는 별개입니다.</p>'
+            f'{rating_html}'
+            f'<div class="rs-grid">'
+            f'{bullets("좋다는 반응", rec.get("praise"))}'
+            f'{bullets("아쉽다는 반응", rec.get("complaints"))}'
+            f'{bullets("배송·판매자 이야기 (제품 평가와 분리)", rec.get("shipping_seller"))}'
+            f'{sources_html}</div>{notes}'
+            f'<p class="rs-checked">확인일 {checked} · 후기 수와 별점은 확인 시점 기준이며 이후 달라질 수 있습니다.</p></section>')
+
 def official_page_url(it):
     rec = ENRICHMENT.get(it["uid"]) or {}
     credit = it.get("photo_credit") or {}
@@ -657,7 +732,8 @@ def load_rows(args):
             "manufacturer": clean(d["manufacturer"]), "series": series,
             "original_series": original_series,
             "series_aliases": series_aliases_for(series, original_series),
-            "character": clean(d["character"]), "scale": clean(d["scale"]),
+            "character": clean(d["character"]),
+            "scale": clean((SPEC_OVERRIDES.get(uid) or {}).get("scale") or d["scale"]),
             "original_price": to_int(d["original_price"]),
             "limited": clean(d["limited"]).upper() == "TRUE",
             "position": clean(d["position"]), "images": images,
@@ -1254,6 +1330,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 {ad_slot(cfg, "detail", prefix="../", variant=it["uid"])}
 {f'<div class="related"><h3>같은 캐릭터의 다른 버전</h3><p>같은 캐릭터로 확인된 다른 제품·버전 기록입니다.</p><div class="related-row">{related_character_html}</div></div>' if related_character_html else ''}
 {f'<div class="related"><h3>같은 시리즈의 피규어</h3><p>{esc(it["series"])} 시리즈로 묶인 다른 기록입니다.{series_all_link}</p><div class="related-row">{related}</div></div>' if related else ''}
+{review_summary_section(it)}
 <div class="figure-community" data-figure-community="{it['uid']}"></div>
 <div class="prevnext">{''.join(nav)}</div>
 </section>

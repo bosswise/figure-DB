@@ -103,6 +103,24 @@ check("공식 링크 전후 개수·상세 반영",
               for uid, rec in _official_links.items() if int(uid) in by_uid),
       f"공식 링크 {sum(1 for it in items if it.get('official_url'))}건, 링크 전용 {len(_official_links)}건")
 
+_review_data = json.loads((ROOT / "data" / "review_summaries.json").read_text(encoding="utf-8"))
+_review_entries = _review_data.get("entries", [])
+_review_pages = [p for p in details if "구매자·커뮤니티 반응 요약" in p.read_text(encoding="utf-8")]
+_rosanna = (DIST / "figures" / "22.html").read_text(encoding="utf-8")
+_alice59 = (DIST / "figures" / "59.html").read_text(encoding="utf-8")
+_no_rating_uid = next(e["uid"] for e in _review_entries if e.get("rating_5") is None)
+_no_rating_page = (DIST / "figures" / f"{_no_rating_uid}.html").read_text(encoding="utf-8")
+check("반응 요약 섹션은 데이터 있는 상세에만",
+      len(_review_entries) >= 18 and len(_review_pages) == len(_review_entries)
+      and "구매자·커뮤니티 반응 요약" not in shiro,
+      f"데이터 {len(_review_entries)}건, 섹션 {len(_review_pages)}개")
+check("반응 요약 별점 소수점 둘째 자리·외부 평가 표기",
+      "5.00 / 5.00" in _rosanna and "외부 평가 5건" in _rosanna
+      and "4.55 / 5.00" in _alice59 and "외부 평가 58건" in _alice59
+      and "별점 없음" in _no_rating_page
+      and "회원 평점·댓글과는 별개" in _rosanna
+      and "aggregateRating" not in _rosanna and "aggregateRating" not in _alice59)
+
 _events_data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))["events"]
 _events_html = (DIST / "events.html").read_text(encoding="utf-8")
 check("행사 캘린더 페이지 (목록+달력+필터+공식 링크+재고 문구)",
