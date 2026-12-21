@@ -50,7 +50,8 @@ check("보강 확정 사진 폴백 작은 썸네일 (uid 1312)",
       and by_uid[1312]["external_images"][0] not in (DIST / "figures" / "1312.html").read_text(encoding="utf-8"))
 
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-browse_pages = list((DIST / "browse").rglob("*.html"))
+browse_pages = [p for p in (DIST / "browse").rglob("*.html")
+                if 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")]
 adult_items = [it for it in items if it.get("adult")]
 check("sitemap URL = 홈+신제품+행사+게시판+제보+계정삭제+프리미엄+앱설치+가이드2+갈래+상세(성인 제외)",
       sitemap.count("<url>") == 10 + len(browse_pages) + N - len(adult_items),
@@ -59,6 +60,48 @@ check("갈래 페이지 150개 이상 (제조사/시리즈/카테고리/연도/�
 check("갈래 안내 페이지 존재", (DIST / "browse" / "index.html").exists()
       and "카테고리" in (DIST / "browse" / "index.html").read_text(encoding="utf-8"))
 check("sitemap에 갈래·제보 포함", "/browse/index.html" in sitemap and "/report.html" in sitemap)
+
+
+# 1단계 연결: 시리즈 정규화·옛 주소·같은 캐릭터·공식 링크
+_series_norm = json.loads((ROOT / "data" / "series_normalization.json").read_text(encoding="utf-8"))
+_alias_to_canonical = {}
+for _section in ("canonical_series", "title_corrections"):
+    for _canonical, _rec in (_series_norm.get(_section) or {}).items():
+        for _alias in _rec.get("aliases") or []:
+            _alias_to_canonical[_alias] = _canonical
+check("시리즈 표기 변형이 canonical로 합쳐짐",
+      not [it for it in items if it["series"] in _alias_to_canonical]
+      and sum(1 for it in items if it["series"] == "하츠네 미쿠") >= 300
+      and all("하츠네미쿠" in (it.get("series_aliases") or [])
+              for it in items if it["series"] == "하츠네 미쿠"),
+      f"하츠네 미쿠 {sum(1 for it in items if it['series'] == '하츠네 미쿠')}점, 시리즈 {len({it['series'] for it in items})}종")
+def _series_slug(name):
+    return "series-" + hashlib.md5(f"series:{name}".encode("utf-8")).hexdigest()[:8]
+_old_miku = DIST / "browse" / "series" / f"{_series_slug('하츠네미쿠')}.html"
+_old_reborn = DIST / "browse" / "series" / f"{_series_slug('가정교사 히트맨 리본!')}.html"
+check("옛 시리즈 페이지 리다이렉트·sitemap 제외",
+      _old_miku.exists() and 'http-equiv="refresh"' in _old_miku.read_text(encoding="utf-8")
+      and _series_slug("하츠네 미쿠") in _old_miku.read_text(encoding="utf-8")
+      and _old_reborn.exists() and _series_slug("가정교사 히트맨 REBORN!") in _old_reborn.read_text(encoding="utf-8")
+      and f"/browse/series/{_series_slug('하츠네미쿠')}.html" not in sitemap
+      and f"/browse/series/{_series_slug('하츠네 미쿠')}.html" in sitemap)
+_app_js = (DIST / "assets" / "app.js").read_text(encoding="utf-8")
+check("옛 시리즈 필터·검색 별칭 코드", "series_aliases" in _app_js and "original_series" in _app_js)
+_character_pages = [p for p in details if "같은 캐릭터의 다른 버전" in p.read_text(encoding="utf-8")]
+_alice_detail = (DIST / "figures" / "1.html").read_text(encoding="utf-8")
+check("같은 캐릭터의 다른 버전 연결",
+      len(_character_pages) >= 500 and "같은 캐릭터의 다른 버전" in _alice_detail
+      and 'href="59.html"' in _alice_detail,
+      f"{len(_character_pages)}개 상세")
+_official_links_path = ROOT / "data" / "official_links.json"
+_official_links = {}
+if _official_links_path.exists():
+    _official_links = json.loads(_official_links_path.read_text(encoding="utf-8")).get("links", {})
+check("공식 링크 전후 개수·상세 반영",
+      sum(1 for it in items if it.get("official_url")) >= 1432
+      and all(by_uid[int(uid)].get("official_url") == rec.get("url")
+              for uid, rec in _official_links.items() if int(uid) in by_uid),
+      f"공식 링크 {sum(1 for it in items if it.get('official_url'))}건, 링크 전용 {len(_official_links)}건")
 
 _events_data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))["events"]
 _events_html = (DIST / "events.html").read_text(encoding="utf-8")

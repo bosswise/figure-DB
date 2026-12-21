@@ -8,7 +8,7 @@
 - 공식 피규어 사진은 항목당 식별용 작은 썸네일 1장만 게시한다. 최대 변 400px WebP가 상한이다.
 - 로컬 사진은 `optimized_images/thumb/`의 대표 1장만 게시본에 넣는다. `optimized_images/full/`과 두 번째 이후 사진은 삭제하지 않고 저장소에 보존하되 게시본(`dist/images/full/` 등)에는 넣지 않는다.
 - 외부 공식 사진은 원본 URL을 핫링크하지 않는다. `python3 build.py` 후 `python3 scripts/make_official_thumbnails.py`로 `optimized_images/thumb_external/uid-<uid>.webp` 또는 `candidate-<candidate_id>.webp`를 만들고 다시 빌드한다. 썸네일이 없으면 placeholder와 공식 페이지 링크만 보여준다.
-- 상세 페이지에는 대표 썸네일만 작게 표시하고 클릭 확대·라이트박스·공식 갤러리를 두지 않는다. 큰 사진은 데이터에 공식 제품 페이지 URL이 있을 때만 “공식 페이지에서 크게 보기”로 연결한다. 없는 URL은 지어내지 않는다.
+- 상세 페이지에는 대표 썸네일만 작게 표시하고 클릭 확대·라이트박스·공식 갤러리를 두지 않는다. 큰 사진은 데이터에 공식 제품 페이지 URL이 있을 때만 “공식 페이지에서 크게 보기”로 연결한다. 없는 URL은 지어내지 않는다. 링크 전용 공식 페이지는 `data/official_links.json`에 따로 기록하며, 링크가 있어도 사진 게시 권한으로 해석하지 않는다.
 - OG·구조화 데이터·검색 썸네일도 같은 작은 썸네일만 쓴다. 성인 항목은 OG에서 제외하고 블러·배지·자기선언 게이트·noindex를 유지한다.
 - `rights_status=removed`(타이토 등)는 썸네일도 게시하지 않는다.
 - 커뮤니티 사용자 이미지와 행사 안내 이미지는 이 규칙의 대상이 아니며 기존 표시·확대를 유지한다.

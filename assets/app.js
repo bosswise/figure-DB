@@ -44,7 +44,12 @@ async function init(){
   for (const [param, key, sel] of [["q","q","#q"],["maker","maker","#fMaker"],["series","series","#fSeries"],
                                    ["year","year","#fYear"],["category","category",null],
                                    ["position","position",null],["sort","sort","#sort"]]){
-    const v = params.get(param);
+    let v = params.get(param);
+    if (v && key === "series" && !items.some(i => i.series === v)){
+      // 옛 시리즈 표기(?series=하츠네미쿠 등)는 canonical 시리즈로 바꿔 필터한다.
+      const hit = items.find(i => (i.series_aliases || []).includes(v) || i.original_series === v);
+      if (hit) v = hit.series;
+    }
     if (v){ state[key] = key === "q" ? v.trim().toLowerCase() : v; if (sel) $(sel).value = v; }
   }
   bind();
@@ -139,7 +144,7 @@ function filtered(){
     if (state.year && String(i.year) !== state.year) return false;
     if (state.q){
       const hay = [i.character, i.display_name, i.full_name, ...(i.aliases || []),
-                   i.real_name, i.series, i.manufacturer, i.english_name,
+                   i.real_name, i.series, i.original_series, ...(i.series_aliases || []), i.manufacturer, i.english_name,
                    i.search_keyword, posLabel(i.position), catLabel(i.category),
                    "no." + i.uid, String(i.uid)].join(" ").toLowerCase();
       if (!hay.includes(state.q) && !hay.replace(/\s+/g, "").includes(state.q.replace(/\s+/g, ""))) return false;

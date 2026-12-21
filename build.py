@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+def clean(s): return str(s if s is not None else "").strip()
+
 def _asset_version():
     h = hashlib.sha256()
     for name in ["style.css","app.js","member.js","community.js","feedback.js","delete-account.js","price-chart.js","pwa.js","events.js","lightbox.js"]:
@@ -47,14 +49,56 @@ CAT_LABEL = {"Anime": "애니메이션", "ANIME": "애니메이션", "Game": "�
              "ETC": "기타", "VTuber": "버튜버"}
 # 카테고리 대소문자 변형 정규화 (빌드 단계 매핑, 시트 원본은 바꾸지 않는다).
 # ANIME 49건 -> Anime, Vocaloid 86건 -> VOCALOID 로 합쳐 패싯이 갈라지지 않게 한다.
-# 시리즈 표기 변형(하츠네미쿠/하츠네 미쿠 등)은 합치지 않고
-# data/normalization_suggestions.json 제안 목록으로만 남긴다.
+# 시리즈 표기 변형은 data/series_normalization.json의 확실한 매핑만
+# canonical 시리즈로 합친다. 변형 표기는 검색 별칭과 옛 페이지 리다이렉트로
+# 보존하고, 우산형/하위작처럼 애매한 그룹은 합치지 않는다.
 CATEGORY_CANONICAL = {"anime": "Anime", "game": "Game", "vocaloid": "VOCALOID",
                       "original": "Original", "etc": "ETC", "vtuber": "VTuber"}
 
 def canonical_category(value):
     v = clean(value)
     return CATEGORY_CANONICAL.get(v.casefold(), v)
+
+def load_series_normalization():
+    p = ROOT / "data" / "series_normalization.json"
+    if not p.exists():
+        return {"canonical_series": {}, "title_corrections": {},
+                "item_series_overrides": {}, "ambiguous_not_merged": []}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {"canonical_series": {}, "title_corrections": {},
+                "item_series_overrides": {}, "ambiguous_not_merged": []}
+
+SERIES_NORMALIZATION = load_series_normalization()
+SERIES_ALIAS_TO_CANONICAL = {}
+SERIES_CANONICAL_ALIASES = {}
+for _section in ("canonical_series", "title_corrections"):
+    for _canonical, _rec in (SERIES_NORMALIZATION.get(_section) or {}).items():
+        _aliases = [clean(a) for a in (_rec.get("aliases") or []) if clean(a)]
+        SERIES_CANONICAL_ALIASES[_canonical] = _aliases
+        for _alias in _aliases:
+            SERIES_ALIAS_TO_CANONICAL[_alias] = _canonical
+SERIES_ITEM_OVERRIDES = {
+    int(k): clean(v.get("series"))
+    for k, v in (SERIES_NORMALIZATION.get("item_series_overrides") or {}).items()
+    if clean(v.get("series"))
+}
+
+def canonical_series(value, uid=None):
+    raw = clean(value)
+    if uid in SERIES_ITEM_OVERRIDES:
+        return SERIES_ITEM_OVERRIDES[uid]
+    return SERIES_ALIAS_TO_CANONICAL.get(raw, raw)
+
+def series_aliases_for(canonical, raw=""):
+    aliases = []
+    for cand in [raw, canonical] + SERIES_CANONICAL_ALIASES.get(canonical, []):
+        cand = clean(cand)
+        if cand and cand not in aliases:
+            aliases.append(cand)
+    # 항목 단위 교정으로 들어온 옛 표기도 검색 별칭으로 남긴다.
+    return aliases
 FONT_LINKS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquareRound@master/nanumsquareround.min.css">\n'
               '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
@@ -126,10 +170,36 @@ def item_thumbnail_rel(it):
     if it.get("external_images"):
         return external_thumb_rel(f"uid-{it['uid']}")
     return ""
+def load_official_links():
+    """링크 전용 공식 상품 페이지(data/official_links.json).
+
+    보강 제원·사진 승인과 분리한다. 정확히 일치하는 공식 제조사/공식 스토어
+    상품 페이지만 넣고, 사진 게시 권한으로 해석하지 않는다.
+    """
+    p = ROOT / "data" / "official_links.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    links = data.get("links", data) if isinstance(data, dict) else {}
+    return {int(k): v for k, v in links.items() if isinstance(v, dict)}
+
+OFFICIAL_LINKS = load_official_links()
+
 def official_page_url(it):
     rec = ENRICHMENT.get(it["uid"]) or {}
     credit = it.get("photo_credit") or {}
-    return safe_url(rec.get("source_url")) or safe_url(credit.get("page_url")) or safe_url(it.get("photo_source_url"))
+    link = OFFICIAL_LINKS.get(it["uid"]) or {}
+    return (safe_url(rec.get("source_url")) or safe_url(credit.get("page_url"))
+            or safe_url(it.get("photo_source_url")) or safe_url(link.get("url")))
+
+def official_page_label(it):
+    credit = it.get("photo_credit") or {}
+    if credit.get("rights_status") == "removed" or not it.get("image"):
+        return "공식 페이지에서 확인"
+    return "공식 페이지에서 크게 보기"
 def kst_today():
     return datetime.now(timezone(timedelta(hours=9))).date()
 
@@ -225,7 +295,7 @@ def adult_gate_html(it):
 # character는 짧은 원본명(예: 트리나), real_name은 풀 이름(예: 승리의여신니케 트리나 하나비).
 # 표시 제목은 display_name(풀 이름)을 쓰고, 짧은 원본명·영문명·검색 키워드는 aliases로
 # 남겨 짧게 검색해도 찾을 수 있게 한다. 확실하지 않은 버전/특전 표기는 지어내지 않는다.
-SERIES_KO = {"NIKKE": "승리의 여신: 니케", "하츠네미쿠": "보컬로이드 하츠네미쿠"}
+SERIES_KO = {"NIKKE": "승리의 여신: 니케", "하츠네 미쿠": "보컬로이드 하츠네 미쿠"}
 MAKER_KO = {"GOODSMILE": "굿스마일", "Max Factory": "맥스팩토리", "FuRyu": "후류",
             "FREEing": "프링", "Hobby-sakura": "하비사쿠라", "Hanabee": "하나비",
             "Flare": "플레어", "Medicos": "메디코스", "AMAKUNI": "아마쿠니",
@@ -309,8 +379,9 @@ def derive_names(items):
         aliases = []
         for cand in [it.get("character"), it.get("real_name"), it["full_name"],
                      it["display_name"], it.get("english_name"), it.get("search_keyword"),
-                     it.get("series"), it.get("manufacturer"),
-                     MAKER_KO.get(clean(it.get("manufacturer")), "")] + list(ov.get("aliases") or []):
+                     it.get("series"), it.get("original_series"),
+                     MAKER_KO.get(clean(it.get("manufacturer")), ""),
+                     it.get("manufacturer")] + list(it.get("series_aliases") or []) + list(ov.get("aliases") or []):
             cand = clean(cand)
             if cand and cand not in aliases:
                 aliases.append(cand)
@@ -468,7 +539,6 @@ def pwa_script(prefix=""):
             f'<script src="{prefix}assets/lightbox.js?v={ASSET_V}" defer></script>')
 
 def esc(s): return html.escape(str(s if s is not None else ""), quote=True)
-def clean(s): return str(s if s is not None else "").strip()
 def to_int(s):
     s = re.sub(r"[^0-9-]", "", str(s or ""))
     try: return int(s)
@@ -579,9 +649,14 @@ def load_rows(args):
                 photo_source_url = clean(enr.get("source_url")) or clean(enr_imgs[0].get("page_url"))
                 photo_attribution = clean(enr_imgs[0].get("attribution"))
         year = clean(d["release_date"])[:4]
+        uid = to_int(d["uid"])
+        original_series = clean(d["series"])
+        series = canonical_series(original_series, uid)
         items.append({
-            "uid": to_int(d["uid"]),
-            "manufacturer": clean(d["manufacturer"]), "series": clean(d["series"]),
+            "uid": uid,
+            "manufacturer": clean(d["manufacturer"]), "series": series,
+            "original_series": original_series,
+            "series_aliases": series_aliases_for(series, original_series),
             "character": clean(d["character"]), "scale": clean(d["scale"]),
             "original_price": to_int(d["original_price"]),
             "limited": clean(d["limited"]).upper() == "TRUE",
@@ -792,8 +867,12 @@ def photo_credit_html(it, cfg):
                 f'등록 번호(No.{it["uid"]})와 함께 보내 주세요. 확인 후 지체 없이 조치합니다.</span>')
     if credit["rights_status"] == "removed":
         body = "제조사 정책에 따라 사진을 게시하지 않습니다."
+        page_url = official_page_url(it)
+        if page_url:
+            body += (f' · <a href="{esc(page_url)}" target="_blank" rel="noopener">'
+                     f'{official_page_label(it)}</a>')
         return (f'<div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>'
-                f'{esc(body)}{takedown}</div>')
+                f'{body}{takedown}</div>')
     if credit["attribution"]:
         body = esc(credit["attribution"])
         if not body.startswith(("사진", "출처")):
@@ -805,7 +884,7 @@ def photo_credit_html(it, cfg):
     links = []
     page_url = official_page_url(it)
     if page_url:
-        links.append(f'<a href="{esc(page_url)}" target="_blank" rel="noopener">공식 페이지에서 크게 보기</a>')
+        links.append(f'<a href="{esc(page_url)}" target="_blank" rel="noopener">{official_page_label(it)}</a>')
     if links:
         body += " · 출처: " + " / ".join(links)
     return (f'<div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>'
@@ -886,10 +965,10 @@ def official_store_html(it, cfg):
     (보강 데이터)와 config의 official_stores(제조사별 공식 스토어 검색
     주소, 제휴 계약 시 여기에 등록)만 연결한다."""
     links = []
-    rec = ENRICHMENT.get(it["uid"]) or {}
-    if rec.get("source_url"):
+    official_url = official_page_url(it)
+    if official_url:
         links.append(f'<a class="shop official" target="_blank" rel="noopener" '
-                     f'href="{esc(rec["source_url"])}">공식 페이지에서 크게 보기</a>')
+                     f'href="{esc(official_url)}">{official_page_label(it)}</a>')
     store = (cfg.get("official_stores") or {}).get(it["manufacturer"]) or {}
     if store.get("url"):
         q = urllib.request.quote(it["english_name"] or it["character"])
@@ -932,7 +1011,101 @@ def json_ld(data):
             + json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
             + "</script>")
 
-def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_keys=frozenset()):
+
+# --- 같은 캐릭터의 다른 버전 연결 ---
+# character 필드에는 제품 라인·번호·시리즈·버전 표기가 섞여 있어 그대로 묶으면
+# 놓치는 버전이 많다. 확실한 경우만 잇는다: (1) 캐릭터명/영문명 완전일치,
+# (2) 같은 canonical 시리즈 안에서 제품 표기를 뺀 캐릭터 핵심 토큰이 상대
+# 제품명에 모두 들어감, (3) 핵심 첫 토큰(캐릭터명)이 같음. 애매하면 잇지 않는다.
+CHARACTER_STOP_TOKENS = {
+    "넨도로이드", "넨도로이드돌", "넨도로이드모어", "피그마", "figma", "팝업퍼레이드",
+    "pop", "up", "parade", "스케일", "프라모델", "하이퍼", "바디", "hyper", "body",
+    "ver", "버전", "에디션", "edition", "dx", "basic", "베이직", "일반판", "통상판",
+    "디럭스판", "호화판", "한정판", "재판", "굿스마일", "맥스팩토리", "후류", "프링",
+    "세가", "타이토", "메디코스", "알터", "에이펙스", "보컬로이드", "시리즈",
+    "주인공", "the", "of", "and",
+}
+
+def _name_tokens(value):
+    return [t.casefold() for t in re.findall(r"[0-9A-Za-z가-힣]+", str(value or ""))]
+
+def character_core_tokens(it):
+    series_tokens = set(_name_tokens(it.get("series"))) | set(_name_tokens(it.get("original_series")))
+    # 시리즈를 붙여 쓴 제품명 토큰(예: 귀멸의칼날, 하츠네미쿠)도 제거한다.
+    series_tokens |= {_compact(it.get("series")), _compact(it.get("original_series"))}
+    maker_tokens = set(_name_tokens(it.get("manufacturer")))
+    maker_tokens.add(_compact(MAKER_KO.get(clean(it.get("manufacturer")), "")))
+    out = []
+    for token in _name_tokens(it.get("character")):
+        if token in CHARACTER_STOP_TOKENS or token in series_tokens or token in maker_tokens:
+            continue
+        if token.isdigit() or re.fullmatch(r"(sp|ex)?\d+[a-z]?", token):
+            continue
+        out.append(token)
+    return out
+
+def character_related_map(items):
+    """uid -> 같은 캐릭터의 다른 버전 목록(최대 8, 확실한 연결만)."""
+    by_character = defaultdict(list)
+    by_english = defaultdict(list)
+    by_series = defaultdict(list)
+    cores = {}
+    for it in items:
+        cores[it["uid"]] = character_core_tokens(it)
+        if _compact(it.get("character")):
+            by_character[_compact(it.get("character"))].append(it)
+        if _compact(it.get("english_name")):
+            by_english[_compact(it.get("english_name"))].append(it)
+        by_series[it["series"]].append(it)
+    out = {}
+    by_uid = {x["uid"]: x for x in items}
+    for it in items:
+        scored = {}
+        def add(other, score):
+            if other["uid"] == it["uid"]:
+                return
+            scored[other["uid"]] = max(score, scored.get(other["uid"], 0))
+        for other in by_character.get(_compact(it.get("character")), []):
+            add(other, 100)
+        for other in by_english.get(_compact(it.get("english_name")), []):
+            add(other, 95)
+        core = cores[it["uid"]]
+        if core and len(core) <= 3 and sum(len(t) for t in core) >= 2:
+            for other in by_series.get(it["series"], []):
+                if other["uid"] == it["uid"]:
+                    continue
+                other_tokens = set(_name_tokens(other.get("display_name"))) | set(_name_tokens(other.get("character")))
+                other_core = cores[other["uid"]]
+                if set(core) <= other_tokens:
+                    add(other, 80)
+                elif (len(core[0]) >= 2 and other_core and other_core[0] == core[0]
+                      and core[0] not in CHARACTER_STOP_TOKENS):
+                    add(other, 70)
+        ranked = sorted(scored.items(),
+                        key=lambda kv: (-kv[1], abs(kv[0] - it["uid"]), kv[0]))
+        out[it["uid"]] = [by_uid[uid] for uid, _score in ranked[:8]]
+    return out
+
+def related_card_html(x):
+    thumb = item_thumbnail_rel(x)
+    if thumb:
+        img = f'<img loading="lazy" src="{esc("../" + thumb)}" alt="{esc(x.get("display_name") or x["character"])}">'
+    elif (x.get("photo_credit") or {}).get("rights_status") == "removed":
+        img = '<span class="noimg">사진 미게시</span>'
+    else:
+        img = '<span class="noimg">이미지 준비 중</span>'
+    price = f"{x['original_price']:,}원" if x["original_price"] is not None else "미기록"
+    return (f'<a class="card{" adult" if x.get("adult") else ""}" href="{x["uid"]}.html">'
+            f'<span class="matte"><span class="pos">{esc(POS_LABEL.get(x["position"], x["position"]))}</span>'
+            f'{img}{new_badge_html(x)}{adult_badge_html(x)}</span>'
+            f'<span class="body"><span class="meta-row"><span class="no">No.{x["uid"]}</span>'
+            f'<span>{esc(x["series"])}</span></span>'
+            f'<h4>{esc(x.get("display_name") or x["character"])}</h4>'
+            f'<span class="maker">{esc(x["manufacturer"])} · {esc(CAT_LABEL.get(x["category"], x["category"]))}</span>'
+            f'<span class="price-row"><span class="price">{price}<small>발매가</small></span>'
+            f'<span class="year">{x["year"] or "연도 미기록"}</span></span></span></a>')
+
+def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_keys=frozenset(), related_character=()):
     base = cfg["canonical_base"].rstrip("/")
     canonical = f"{base}/figures/{it['uid']}.html"
     img_base = cfg["image_base_detail"]
@@ -989,24 +1162,16 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     shops = "".join(f'<a class="shop" target="_blank" rel="sponsored noopener" '
                     f'href="{esc(t.format(q=q, q_en=q_en))}">{esc(name)}에서 검색</a>'
                     for name, t in SHOPS)
-    same = [x for x in items_by_series.get(it["series"], []) if x["uid"] != it["uid"]]
+    character_versions = list(related_character or [])
+    character_uids = {x["uid"] for x in character_versions}
+    same = [x for x in items_by_series.get(it["series"], [])
+            if x["uid"] != it["uid"] and x["uid"] not in character_uids]
     same.sort(key=lambda x: abs(x["uid"] - it["uid"]))
-    related = "".join(
-        f'<a class="card{" adult" if x.get("adult") else ""}" href="{x["uid"]}.html"><span class="matte">'
-        f'<span class="pos">{esc(POS_LABEL.get(x["position"], x["position"]))}</span>'
-        + (f'<img loading="lazy" src="{esc("../" + item_thumbnail_rel(x))}" alt="{esc(x.get("display_name") or x["character"])}">'
-           if item_thumbnail_rel(x) else
-            ('<span class="noimg">사진 미게시</span>'
-             if (x.get("photo_credit") or {}).get("rights_status") == "removed"
-             else '<span class="noimg">이미지 준비 중</span>'))
-        + new_badge_html(x) + adult_badge_html(x)
-        + f'</span><span class="body"><span class="meta-row"><span class="no">No.{x["uid"]}</span>'
-          f'<span>{esc(x["series"])}</span></span><h4>{esc(x.get("display_name") or x["character"])}</h4>'
-          f'<span class="maker">{esc(x["manufacturer"])} · {esc(CAT_LABEL.get(x["category"], x["category"]))}</span>'
-          f'<span class="price-row"><span class="price">'
-          f'{f"{x["original_price"]:,}원" if x["original_price"] is not None else "미기록"}<small>발매가</small></span>'
-          f'<span class="year">{x["year"] or "연도 미기록"}</span></span></span></a>'
-        for x in same[:8])
+    related_character_html = "".join(related_card_html(x) for x in character_versions[:8])
+    related = "".join(related_card_html(x) for x in same[:8])
+    series_all_link = (f' <a href="../browse/series/{browse_slug("series", it["series"])}.html">시리즈 전체 보기 →</a>'
+                       if ("series", it["series"]) in browse_keys else
+                       f' <a href="../index.html?series={q_series}#collection">시리즈 전체 보기 →</a>')
     nav = []
     if prev_uid:
         nav.append(f'<a class="btn" href="{prev_uid}.html">← 이전 No.{prev_uid}</a>')
@@ -1087,7 +1252,8 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 {enrichment_section(it)}
 {price_history_section(it)}
 {ad_slot(cfg, "detail", prefix="../", variant=it["uid"])}
-{f'<div class="related"><h3>같은 시리즈의 피규어</h3><p>{esc(it["series"])} 시리즈로 묶인 다른 기록입니다.</p><div class="related-row">{related}</div></div>' if related else ''}
+{f'<div class="related"><h3>같은 캐릭터의 다른 버전</h3><p>같은 캐릭터로 확인된 다른 제품·버전 기록입니다.</p><div class="related-row">{related_character_html}</div></div>' if related_character_html else ''}
+{f'<div class="related"><h3>같은 시리즈의 피규어</h3><p>{esc(it["series"])} 시리즈로 묶인 다른 기록입니다.{series_all_link}</p><div class="related-row">{related}</div></div>' if related else ''}
 <div class="figure-community" data-figure-community="{it['uid']}"></div>
 <div class="prevnext">{''.join(nav)}</div>
 </section>
@@ -1438,13 +1604,8 @@ SERIES_SEO = {
     },
     "가정교사 히트맨 REBORN!": {
         "title": "가히리 넨도로이드 목록 — 가정교사 히트맨 REBORN! 발매일·가격",
-        "description": "가정교사 히트맨 REBORN!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 고쿠데라 하야토, 야마모토 타케시, 디노 넨도로이드 발매일과 발매가",
-        "lead": "가정교사 히트맨 REBORN!(가히리) 넨도로이드를 모았습니다. 히바리 쿄야 2.0, 사와다 츠나요시 블랙슈트 Ver., 고쿠데라 하야토·야마모토 타케시·디노의 발매일과 발매가를 확인할 수 있습니다. 예전 발매분은 아래 '가정교사 히트맨 리본!' 갈래에도 있습니다.",
-    },
-    "가정교사 히트맨 리본!": {
-        "title": "가히리 넨도로이드 목록 — 가정교사 히트맨 리본! 발매일·가격",
-        "description": "가정교사 히트맨 리본!(가히리) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 로쿠도 무쿠로, 잔자스, 스쿠알로 넨도로이드 발매일과 발매가",
-        "lead": "가정교사 히트맨 리본!(가히리)의 예전 발매 넨도로이드를 모았습니다. 히바리 쿄야·사와다 츠나요시·로쿠도 무쿠로·잔자스·스쿠알로의 발매일과 발매가를 확인할 수 있습니다. 최근 발매분은 '가정교사 히트맨 REBORN!' 갈래에 있습니다.",
+        "description": "가정교사 히트맨 REBORN!(가히리·리본) 넨도로이드 목록 — 히바리 쿄야, 사와다 츠나요시, 고쿠데라 하야토, 야마모토 타케시, 디노, 로쿠도 무쿠로, 잔자스, 스쿠알로 넨도로이드 발매일과 발매가",
+        "lead": "가정교사 히트맨 REBORN!(가히리·리본) 넨도로이드를 한곳에 모았습니다. 히바리 쿄야 2.0, 사와다 츠나요시 블랙슈트 Ver., 고쿠데라 하야토·야마모토 타케시·디노와 예전 발매분 로쿠도 무쿠로·잔자스·스쿠알로의 발매일과 발매가를 확인할 수 있습니다.",
     },
     "젠레스 존 제로": {
         "title": "젠레스 존 제로 넨도로이드 목록·발매일·가격",
@@ -1871,7 +2032,7 @@ def load_events():
 
 # 행사 작품명 -> 도감 시리즈 표기 (표기가 갈리는 작품만 명시, 나머지는 같은 이름으로 찾는다)
 EVENT_SERIES_ALIASES = {
-    "체인소 맨": ["체인소맨", "체인소 맨"],
+    "체인소 맨": ["체인소 맨"],
     "마법소녀 마도카 마기카": ["마법소녀 마도카☆마기카"],
     "단간론파": ["단간론파", "슈퍼 단간론파 2×2"],
     "SPY×FAMILY": ["스파이 패밀리"],
@@ -1886,7 +2047,11 @@ def event_catalog_links(events, items):
     for e in events:
         links = []
         for label in e.get("series") or []:
-            names = EVENT_SERIES_ALIASES.get(label, [label])
+            names = []
+            for name in EVENT_SERIES_ALIASES.get(label, [label]):
+                canonical = canonical_series(name)
+                if canonical not in names:
+                    names.append(canonical)
             n = sum(counts.get(x, 0) for x in names)
             if not n:
                 continue
@@ -1976,6 +2141,8 @@ def main():
         it["missing_images"] = [im for im in it["images"] if im in missing_set]
         it["available_images"] = [im for im in it["images"] if im not in missing_set]
     photo_applied, photo_warnings = apply_photo_credits(items, load_photo_credits())
+    for it in items:
+        it["official_url"] = official_page_url(it)
     report["photo_credit_sidecar_entries"] = photo_applied
     report["photo_credit_warnings"] = photo_warnings
     data_dir, out = Path(args.data_dir), Path(args.out)
@@ -2065,17 +2232,55 @@ def main():
                 encoding="utf-8")
             browse_paths.append(rel)
 
+    # 옛 시리즈 표기 페이지 주소 보존: canonical 시리즈 페이지로 리다이렉트한다.
+    # sitemap에는 canonical만 넣고, 리다이렉트 페이지는 canonical 링크로 신호를 넘긴다.
+    series_counts = Counter(it["series"] for it in items)
+    alias_targets = dict(SERIES_ALIAS_TO_CANONICAL)
+    original_targets = defaultdict(set)
+    for it in items:
+        if it.get("original_series") and it["original_series"] != it["series"]:
+            original_targets[it["original_series"]].add(it["series"])
+    for original, targets in original_targets.items():
+        if len(targets) == 1:
+            alias_targets.setdefault(original, next(iter(targets)))
+    series_redirects = 0
+    for alias, canonical in sorted(alias_targets.items()):
+        if alias == canonical:
+            continue
+        rel = f"browse/series/{browse_slug('series', alias)}.html"
+        if (out / rel).exists():
+            continue
+        if series_counts.get(canonical, 0) >= 5:
+            target_rel = f"browse/series/{browse_slug('series', canonical)}.html"
+            target = f"{browse_slug('series', canonical)}.html"
+        else:
+            target_rel = f"index.html?series={urllib.request.quote(canonical)}#collection"
+            target = f"../../{target_rel}"
+        canonical_url = cfg["canonical_base"].rstrip("/") + "/" + target_rel.split("#")[0]
+        (out / rel).write_text(
+            f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
+            f'<title>{esc(alias)} 피규어 목록 이동</title>'
+            f'<link rel="canonical" href="{esc(canonical_url)}">'
+            f'<meta name="robots" content="noindex,follow">'
+            f'<meta http-equiv="refresh" content="0; url={esc(target)}"></head>'
+            f'<body><p>{esc(alias)} 시리즈는 {esc(canonical)}로 합쳐졌습니다. '
+            f'<a href="{esc(target)}">새 목록으로 이동</a></p>'
+            f'<script>location.replace({json.dumps(target)})</script></body></html>',
+            encoding="utf-8")
+        series_redirects += 1
+
     browse_keys = frozenset((kind, value) for kind, _label, entries in groups
                             for _display, value, _lst in entries)
     by_series = defaultdict(list)
     for it in items: by_series[it["series"]].append(it)
+    by_character = character_related_map(items)
     uids_sorted = [it["uid"] for it in items]
     for idx, it in enumerate(items):
         prev_uid = uids_sorted[idx-1] if idx > 0 else None
         next_uid = uids_sorted[idx+1] if idx + 1 < len(items) else None
         (out / "figures" / f"{it['uid']}.html").write_text(
             detail_page(it, by_series, cfg, prev_uid, next_uid, total=len(items),
-                        browse_keys=browse_keys), encoding="utf-8")
+                        browse_keys=browse_keys, related_character=by_character.get(it["uid"], ())), encoding="utf-8")
 
     # 옛 items/N.html (0~2749) -> uid N+1의 /figures/ 주소로 리다이렉트.
     # 도메인이 만료돼 살아 있는 유입은 없지만, 과거 공유 링크를 위해 유지한다.
@@ -2173,7 +2378,7 @@ def main():
         "optimized_images_in_dist": copied,
         "photo_credit_sidecar_entries": photo_applied,
         "photo_credit_warnings": photo_warnings,
-        "adult_items": sum(1 for it in items if it.get("adult")),
+        "adult_items": sum(1 for it in items if it.get("adult")), "series_kinds": len(series_counts), "series_redirects": series_redirects, "official_links": sum(1 for it in items if official_page_url(it)),
     }, ensure_ascii=False))
 
 if __name__ == "__main__":

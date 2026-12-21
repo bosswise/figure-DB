@@ -26,6 +26,8 @@ on:
       - "data/candidates.jsonl"
       - "data/price_history.jsonl"
       - "data/events.json"
+      - "data/series_normalization.json"
+      - "data/official_links.json"
       - "static/**"
       - "static/.well-known/**"
       - "CNAME"
