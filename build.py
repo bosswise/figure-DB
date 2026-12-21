@@ -1277,6 +1277,74 @@ r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(
 """
 
 
+# 홈 행사 썸네일 폴백: 행사 공식 이미지 → 같은 시리즈 도감 썸네일 → 디자인 타일.
+# 새 행사가 이미지 없이 들어와도 빈칸이 생기지 않게 빌드에서 자동으로 채운다.
+HOME_EVENT_SERIES_ALIASES = {
+    "spyfamily": "스파이패밀리", "chainsawman": "체인소맨",
+    "jujutsukaisen": "주술회전",
+    "jojosbizarreadventure": "죠죠의기묘한모험",
+    "kaijuno8": "괴수8호", "haikyu": "하이큐",
+}
+
+def _series_key(value):
+    return re.sub(r"[\s×!！☆・·\-_~:：/()（）\[\]「」『』]", "", clean(value)).casefold()
+
+def _event_thumb_html(e, items, badge):
+    badge_html = f'<span class="event-badge home-event-badge">{esc(badge)}</span>'
+    img_url = safe_url(e.get("image"))
+    # 같은 시리즈 도감 썸네일: 성인 항목과 사진 미게시 항목은 제외한다.
+    # 공식 행사 이미지가 핫링크 차단 등으로 깨지면 이 썸네일로 자동 교체한다.
+    wanted = []
+    for s in e.get("series") or []:
+        k = _series_key(s)
+        wanted.append(HOME_EVENT_SERIES_ALIASES.get(k, k))
+    title_key = _series_key(e.get("title"))
+    best = None
+    for it in items:
+        if it.get("adult") or it["uid"] in DELETED_UIDS:
+            continue
+        thumb = item_thumbnail_rel(it)
+        if not thumb:
+            continue
+        if thumb.startswith("images/thumb/") and not (
+                ROOT / "optimized_images" / "thumb" / Path(thumb).name).exists():
+            continue
+        keys = {_series_key(it.get("series")), _series_key(it.get("original_series"))}
+        keys.update(_series_key(a) for a in it.get("series_aliases") or [])
+        keys.discard("")
+        if wanted and keys.intersection(wanted):
+            cand = (0, it["uid"], it, thumb)
+        elif not wanted and any(len(k) >= 3 and k in title_key for k in keys):
+            cand = (1, it["uid"], it, thumb)
+        else:
+            continue
+        if best is None or cand[:2] < best[:2]:
+            best = cand
+    if img_url:
+        credit = clean(e.get("image_credit")) or "행사 공식 이미지"
+        fallback = ""
+        if best:
+            fallback = (f' data-fallback="{esc(best[3])}" '
+                        f'onerror="this.onerror=null;this.src=this.dataset.fallback;'
+                        f'this.alt=\'같은 시리즈 도감 피규어 썸네일\';'
+                        f'var c=this.parentNode.querySelector(\'figcaption\');'
+                        f'if(c)c.textContent=\'도감 썸네일\'"')
+        return (f'<figure class="home-event-thumb"><img src="{esc(img_url)}" '
+                f'alt="{esc(e.get("title") or "행사")} 공식 행사 이미지" loading="lazy" '
+                f'referrerpolicy="no-referrer"{fallback}>{badge_html}'
+                f'<figcaption>{esc(credit)}</figcaption></figure>')
+    if best:
+        _prio, _uid, it, thumb = best
+        name = it.get("display_name") or it["character"]
+        return (f'<a class="home-event-thumb" href="figures/{it["uid"]}.html" '
+                f'title="같은 시리즈 도감 항목: {esc(name)}">'
+                f'<img src="{esc(thumb)}" alt="{esc(it["series"])} 시리즈 도감 피규어 썸네일" '
+                f'loading="lazy">{badge_html}'
+                f'<span class="home-thumb-label">도감 썸네일</span></a>')
+    label = clean((e.get("series") or [""])[0]) or clean(e.get("title")) or "행사"
+    return (f'<div class="home-event-thumb home-event-tile" aria-hidden="true">'
+            f'<span>{esc(label)}</span>{badge_html}</div>')
+
 def home_now_section(items, events, candidates):
     """홈 정보 강화: 이번 주 행사 + 이번 달/다음 달 발매 + 신제품 검수 현황.
     기존 공식 출처 데이터만 쓰고, 행사 재고나 정확한 발매일을 지어내지 않는다."""
@@ -1306,7 +1374,7 @@ def home_now_section(items, events, candidates):
         checked = esc(e.get("checked_at") or "")
         source_name = esc(e.get("source_name") or "공식 안내")
         event_rows.append(
-            f'<article class="home-event-row"><span class="event-badge">{esc(badge)}</span>'
+            f'<article class="home-event-row">{_event_thumb_html(e, items, badge)}'
             f'<div><h3>{esc(e.get("title") or "행사")}</h3>'
             f'<p>{esc(e.get("start") or "")} ~ {esc(e.get("end") or "")} · {esc(e.get("venue") or e.get("city") or "")}</p>'
             f'<p class="home-source">{source_name}{" · " + checked + " 확인" if checked else ""} · '
@@ -1353,7 +1421,8 @@ def home_now_section(items, events, candidates):
 <p>{today.month}월 {today.day}일 기준 · 행사 진행 중 {ongoing}건 · 재고는 보장하지 않으니 방문 전 공식 안내를 확인하세요.</p></div>
 <div class="home-now-grid">
 <div class="home-now-panel"><div class="home-panel-head"><h3>이번 주 행사</h3><a href="events.html">행사 캘린더 전체 →</a></div>
-{''.join(event_rows) if event_rows else '<p class="home-empty">이번 주에 확인된 행사가 없습니다.</p>'}</div>
+{''.join(event_rows) if event_rows else '<p class="home-empty">이번 주에 확인된 행사가 없습니다.</p>'}
+<p class="home-note">행사 이미지는 공식 안내 이미지이며, 없는 행사는 같은 시리즈 도감 썸네일로 표시합니다.</p></div>
 <div class="home-now-panel"><div class="home-panel-head"><h3>발매 임박</h3><span>{' · '.join(month_links)}</span></div>
 <div class="home-release-grid">{''.join(release_cards) if release_cards else '<p class="home-empty">이번 달·다음 달 발매 항목이 없습니다.</p>'}</div>
 <p class="home-note">발매월 기준입니다. 정확한 날짜와 연기 여부는 제조사 공식 안내를 확인하세요.</p></div>

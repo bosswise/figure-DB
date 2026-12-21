@@ -288,6 +288,11 @@ check("홈 행사·발매 임박·신제품 정보 강화",
       and "발매 임박" in index and "검수 대기 신제품 발표" in index
       and "재고는 보장하지 않으니" in index and "공식 안내 보기" in index
       and "/figures/2773.html" not in index.split("home-now")[1].split("종류별 보기")[0] if "home-now" in index else False)
+_home_now = index.split('id="homeNowTitle"')[1].split('id="index"')[0] if 'id="homeNowTitle"' in index else ""
+check("홈 행사 행마다 이미지 채움 (공식 이미지/도감 썸네일/타일)",
+      _home_now.count('class="home-event-row"') > 0
+      and _home_now.count("home-event-thumb") >= _home_now.count('class="home-event-row"'),
+      f"행사 {_home_now.count(chr(34)+'home-event-row'+chr(34))}행, 썸네일 {_home_now.count('home-event-thumb')}개")
 
 def tree_hash():
     h = hashlib.sha256()
