@@ -4,7 +4,7 @@
  "adsense_client": "ca-pub-2624340884962829",
  "contact_email": "salamanderfigure@gmail.com",
  "image_base_index": "images/thumb/",
- "image_base_detail": "../images/full/",
+ "image_base_detail": "../images/thumb/",
  "image_base_thumb_detail": "../images/thumb/",
  "detail_dir": "figures",
  "legacy_dir": "items",

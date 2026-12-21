@@ -109,6 +109,30 @@ def load_registered_new():
     return {int(k): v for k, v in data.items()}
 REGISTERED_NEW = load_registered_new()
 
+# 공식 사진 게시 정책(2026-12-21): 식별용 작은 썸네일 1장만 게시한다.
+# 로컬 사진은 optimized_images/thumb(최대 400px), 외부 공식 사진은
+# scripts/make_official_thumbnails.py가 만든 thumb_external(최대 400px)만 쓴다.
+# 큰 사진 파일(images/full)과 외부 원본 URL은 게시본에 넣지 않는다.
+OFFICIAL_THUMB_MAX_PX = 400
+def external_thumb_rel(name):
+    rel = f"images/thumb_external/{name}.webp"
+    return rel if (ROOT / "optimized_images" / "thumb_external" / f"{name}.webp").exists() else ""
+def item_thumbnail_rel(it):
+    if (it.get("photo_credit") or {}).get("rights_status") == "removed":
+        return ""
+    avail = it.get("available_images", it.get("images") or [])
+    if avail:
+        return f"images/thumb/{Path(avail[0]).stem}.webp"
+    if it.get("external_images"):
+        return external_thumb_rel(f"uid-{it['uid']}")
+    return ""
+def official_page_url(it):
+    rec = ENRICHMENT.get(it["uid"]) or {}
+    credit = it.get("photo_credit") or {}
+    return safe_url(rec.get("source_url")) or safe_url(credit.get("page_url")) or safe_url(it.get("photo_source_url"))
+def kst_today():
+    return datetime.now(timezone(timedelta(hours=9))).date()
+
 # 삭제 uid 등록부: 피규어가 아닌 항목 등을 지울 때 data/deleted_uids.json에 남긴다.
 # 삭제된 uid는 재사용하지 않고, 시트/CSV에 행이 되살아나도 빌드에서 항상 제외한다.
 def load_deleted_uids():
@@ -381,27 +405,18 @@ def enrichment_section(it):
             ("저작권 표기", off.get("copyright"))]
     spec = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>"
                    for k, v in rows if v not in (None, ""))
-    imgs = [i for i in (rec.get("images") or []) if i.get("source_url")][:6]
-    gallery = ""
-    if imgs:
-        cells = "".join(
-            f'<a href="{esc(i["source_url"])}" target="_blank" rel="noopener">'
-            f'<img loading="lazy" src="{esc(i["source_url"])}" '
-            f'alt="{esc(it["character"])} 공식 사진 {n + 1}"></a>'
-            for n, i in enumerate(imgs))
-        gallery = f'<div class="official-gallery">{cells}</div>'
+    imgs = [i for i in (rec.get("images") or []) if i.get("source_url")]
     attribution = next((i.get("attribution") for i in imgs if i.get("attribution")), "")
-    source = rec.get("source_url") or ""
+    source = safe_url(rec.get("source_url"))
     credit = esc(attribution) if attribution else "제조사 공식 제품 페이지"
     if source:
         credit += (f' · <a href="{esc(source)}" target="_blank" rel="noopener">'
-                   f'공식 페이지에서 확인</a>')
-    return f"""<section class="enrichment{" adult-blur" if it.get("adult") else ""}">
+                   f'공식 페이지에서 크게 보기</a>')
+    return f"""<section class="enrichment">
 <h3>공식 제원 · Official Specifications</h3>
 <dl class="spec">{spec}</dl>
-{gallery}
 <div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>{credit}
-<span class="takedown">사진·정보의 권리는 각 제조사와 원작 권리자에게 있습니다.</span></div>
+<span class="takedown">이 사이트에는 식별용 작은 썸네일만 게시합니다. 사진·정보의 권리는 각 제조사와 원작 권리자에게 있습니다.</span></div>
 </section>"""
 
 def analytics_snippet(cfg):
@@ -788,10 +803,9 @@ def photo_credit_html(it, cfg):
                 "user_submitted": "제보 사진"}.get(credit["source_type"], "공식 제품 사진")
         body = f"사진: {esc(maker)} {kind}"
     links = []
-    if credit["page_url"]:
-        links.append(f'<a href="{esc(credit["page_url"])}" target="_blank" rel="noopener">공식 제품 페이지</a>')
-    if credit["source_url"] and credit["source_url"] != credit["page_url"]:
-        links.append(f'<a href="{esc(credit["source_url"])}" target="_blank" rel="noopener">사진 출처</a>')
+    page_url = official_page_url(it)
+    if page_url:
+        links.append(f'<a href="{esc(page_url)}" target="_blank" rel="noopener">공식 페이지에서 크게 보기</a>')
     if links:
         body += " · 출처: " + " / ".join(links)
     return (f'<div class="photo-credit"><span class="eyebrow">사진 출처 · Photo Credit</span>'
@@ -875,7 +889,7 @@ def official_store_html(it, cfg):
     rec = ENRICHMENT.get(it["uid"]) or {}
     if rec.get("source_url"):
         links.append(f'<a class="shop official" target="_blank" rel="noopener" '
-                     f'href="{esc(rec["source_url"])}">제조사 공식 제품 페이지</a>')
+                     f'href="{esc(rec["source_url"])}">공식 페이지에서 크게 보기</a>')
     store = (cfg.get("official_stores") or {}).get(it["manufacturer"]) or {}
     if store.get("url"):
         q = urllib.request.quote(it["english_name"] or it["character"])
@@ -896,7 +910,7 @@ def seo_head(cfg, title, description, canonical, og_type="website", og_image="",
                  if re.match(r"^[a-f0-9]+$", naver) else "")
     img = (f'<meta property="og:image" content="{esc(og_image)}">\n'
            f'<meta property="og:image:alt" content="{esc(og_image_alt or title)}">\n'
-           f'<meta name="twitter:card" content="summary_large_image">\n'
+           f'<meta name="twitter:card" content="summary">\n'
            f'<meta name="twitter:image" content="{esc(og_image)}">\n') if og_image else \
           '<meta name="twitter:card" content="summary">\n'
     robots = '<meta name="robots" content="noindex,nofollow">\n' if noindex else ""
@@ -925,37 +939,23 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     title = it.get("display_name") or it["character"]
     avail = it.get("available_images", it["images"])
     ext = it.get("external_images") or []
-    og_img = (f"{base}/images/full/{Path(avail[0]).stem}.webp" if avail else (ext[0] if ext else ""))
+    thumb_rel = item_thumbnail_rel(it)
+    og_img = f"{base}/{thumb_rel}" if thumb_rel else ""
     if it.get("adult"):
         og_img = ""  # 성인 사진은 공유 미리보기에도 노출하지 않는다
-    thumb_base = cfg.get("image_base_thumb_detail", "../images/thumb/")
+    thumb_base = "../"
     pos = POS_LABEL.get(it["position"], it["position"])
-    if avail:
-        thumbs = "".join(
-            f'<button type="button" class="{"on" if n == 0 else ""}" '
-            f'data-full="{esc(img_base + Path(im).stem + ".webp")}" data-idx="{n + 1}" '
-            f'aria-label="사진 {n + 1} 보기">'
-            f'<img src="{esc(thumb_base + Path(im).stem + ".webp")}" alt="" loading="lazy"></button>'
-            for n, im in enumerate(avail))
-        gallery = (f'<div class="stage"><img class="main" id="mainImg" '
-                   f'src="{esc(img_base + Path(avail[0]).stem + ".webp")}" alt="{esc(title)}">'
+    if thumb_rel:
+        gallery = (f'<div class="stage small-thumb"><img class="main" id="mainImg" '
+                   f'src="{esc("../" + thumb_rel)}" alt="{esc(title)}" width="400" height="400">'
                    f'<figcaption><span>FIG. No.{it["uid"]} — {esc(pos)}</span>'
-                   f'<span id="figCount">사진 {len(avail)}장 중 1</span></figcaption></div>'
-                   f'<div class="thumbs">{thumbs}</div>')
-    elif ext:
-        thumbs = "".join(
-            f'<button type="button" class="{"on" if n == 0 else ""}" '
-            f'data-full="{esc(u)}" data-idx="{n + 1}" aria-label="사진 {n + 1} 보기">'
-            f'<img src="{esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'
-            for n, u in enumerate(ext))
-        gallery = (f'<div class="stage"><img class="main" id="mainImg" src="{esc(ext[0])}" '
-                   f'alt="{esc(title)}" referrerpolicy="no-referrer">'
-                   f'<figcaption><span>FIG. No.{it["uid"]} — {esc(pos)}</span>'
-                   f'<span id="figCount">사진 {len(ext)}장 중 1</span></figcaption></div>'
-                   f'<div class="thumbs">{thumbs}</div>')
+                   f'<span>식별용 작은 썸네일</span></figcaption></div>')
     elif (it.get("photo_credit") or {}).get("rights_status") == "removed":
         gallery = ('<div class="placeholder">사진 미게시<br>'
                    '제조사 정책에 따라 사진을 게시하지 않습니다.</div>')
+    elif ext:
+        gallery = ('<div class="placeholder">작은 썸네일 준비 중입니다.<br>'
+                   '큰 사진은 아래 공식 페이지 링크에서 확인해 주세요.</div>')
     else:
         gallery = ('<div class="placeholder">이미지 준비 중입니다.<br>'
                    '사진을 제보해 주시면 감사하겠습니다.</div>')
@@ -994,13 +994,11 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     related = "".join(
         f'<a class="card{" adult" if x.get("adult") else ""}" href="{x["uid"]}.html"><span class="matte">'
         f'<span class="pos">{esc(POS_LABEL.get(x["position"], x["position"]))}</span>'
-        + (f'<img loading="lazy" src="{esc(thumb_base + Path(x.get("available_images", x["images"])[0]).stem + ".webp")}" alt="{esc(x.get("display_name") or x["character"])}">'
-           if x.get("available_images", x["images"]) else
-           (f'<img loading="lazy" src="{esc(x["external_images"][0])}" alt="{esc(x.get("display_name") or x["character"])}" referrerpolicy="no-referrer">'
-            if x.get("external_images") else
+        + (f'<img loading="lazy" src="{esc("../" + item_thumbnail_rel(x))}" alt="{esc(x.get("display_name") or x["character"])}">'
+           if item_thumbnail_rel(x) else
             ('<span class="noimg">사진 미게시</span>'
              if (x.get("photo_credit") or {}).get("rights_status") == "removed"
-             else '<span class="noimg">이미지 준비 중</span>')))
+             else '<span class="noimg">이미지 준비 중</span>'))
         + new_badge_html(x) + adult_badge_html(x)
         + f'</span><span class="body"><span class="meta-row"><span class="no">No.{x["uid"]}</span>'
           f'<span>{esc(x["series"])}</span></span><h4>{esc(x.get("display_name") or x["character"])}</h4>'
@@ -1024,7 +1022,7 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
     description = " ".join(x for x in desc_bits if x) + " 정보"
     if it["release_date"]: description += f" · 발매 {it['release_date']}"
     if it["original_price"] is not None: description += f" · 발매가 {it['original_price']:,}원"
-    description += " 가격 변동 그래프와 공식 사진 — 샐러맨더 피규어 아카이브 피규어 정보"
+    description += " 가격 변동 그래프와 작은 썸네일 — 샐러맨더 피규어 아카이브 피규어 정보"
     # Google 제품 스니펫은 Product에 offers/review/aggregateRating 중 하나를 요구한다.
     # 발매가가 있는 항목은 페이지에 보이는 발매가를 offers.price로 명시한다.
     # 실제 판매 재고는 알 수 없으므로 availability는 임의로 넣지 않는다.
@@ -1096,10 +1094,6 @@ def detail_page(it, items_by_series, cfg, prev_uid, next_uid, total=0, browse_ke
 </main>
 {site_footer(cfg, total, prefix='../')}
 <script>
-document.querySelectorAll('.thumbs button').forEach(function(b){{b.addEventListener('click',function(){{
-document.getElementById('mainImg').src=b.dataset.full;
-document.querySelectorAll('.thumbs button').forEach(function(x){{x.classList.toggle('on',x===b)}});
-var c=document.getElementById('figCount');if(c)c.textContent='사진 {len(avail) or len(ext)}장 중 '+b.dataset.idx;}})}});
 if(document.documentElement.dataset.theme==='dark')document.getElementById('darkBtn').textContent='라이트 모드';
 var gate=document.getElementById('adultGate');
 if(gate){{try{{if(sessionStorage.getItem('adultConfirmed')==='1'){{document.querySelector('.gallery').classList.add('adult-open');gate.remove()}}}}catch(e){{}}
@@ -1116,7 +1110,91 @@ r.unshift({it['uid']});localStorage.setItem('recentUids',JSON.stringify(r.slice(
 </body></html>
 """
 
-def index_page(cfg, items):
+
+def home_now_section(items, events, candidates):
+    """홈 정보 강화: 이번 주 행사 + 이번 달/다음 달 발매 + 신제품 검수 현황.
+    기존 공식 출처 데이터만 쓰고, 행사 재고나 정확한 발매일을 지어내지 않는다."""
+    today = kst_today()
+    week_end = today + timedelta(days=6)
+    parsed_events = []
+    for e in events or []:
+        if e.get("status") not in (None, "published"):
+            continue
+        try:
+            start = date.fromisoformat(e.get("start") or "")
+            end = date.fromisoformat(e.get("end") or "")
+        except ValueError:
+            continue
+        if end >= today and start <= week_end:
+            parsed_events.append((end, start, e))
+    parsed_events.sort(key=lambda x: (x[0], x[1], x[2].get("title") or ""))
+    ongoing = sum(1 for end, start, _e in parsed_events if start <= today <= end)
+    event_rows = []
+    for end, start, e in parsed_events[:4]:
+        if start > today:
+            badge = f"{start.month}.{start.day} 시작"
+        elif end <= week_end:
+            badge = f"{end.month}.{end.day} 종료 · D-{(end - today).days}"
+        else:
+            badge = "진행 중"
+        checked = esc(e.get("checked_at") or "")
+        source_name = esc(e.get("source_name") or "공식 안내")
+        event_rows.append(
+            f'<article class="home-event-row"><span class="event-badge">{esc(badge)}</span>'
+            f'<div><h3>{esc(e.get("title") or "행사")}</h3>'
+            f'<p>{esc(e.get("start") or "")} ~ {esc(e.get("end") or "")} · {esc(e.get("venue") or e.get("city") or "")}</p>'
+            f'<p class="home-source">{source_name}{" · " + checked + " 확인" if checked else ""} · '
+            f'<a href="{esc(e["source_url"])}" target="_blank" rel="noopener">공식 안내 보기</a></p></div></article>')
+    # 발매 임박은 후보가 아니라 도감 등록 항목의 발매월만 사용한다.
+    cur = today.year * 12 + today.month
+    by_month = {}
+    for it in items:
+        if it.get("adult") or it["uid"] in DELETED_UIDS:
+            continue
+        if not item_thumbnail_rel(it):
+            continue
+        m = re.match(r"^(\d{4})-(\d{2})", it.get("release_date") or "")
+        if not m:
+            continue
+        key = int(m.group(1)) * 12 + int(m.group(2))
+        if key in (cur, cur + 1):
+            by_month.setdefault(key, []).append(it)
+    release_cards = []
+    month_links = []
+    for key in (cur, cur + 1):
+        lst = sorted(by_month.get(key, []), key=lambda x: x["uid"])
+        if not lst:
+            continue
+        y, mo = divmod(key - 1, 12)
+        ym = f"{y}-{mo + 1:02d}"
+        month_links.append(f'<a href="browse/release/{browse_slug("release", ym)}.html">{y}년 {mo + 1}월 {len(lst)}건</a>')
+        for it in lst[:2]:
+            release_cards.append(
+                f'<div class="home-release-item"><span class="home-release-month">{y}.{mo + 1:02d} 발매 예정</span>'
+                f'{card_html(it, "")}</div>')
+    cand = list(candidates or [])
+    latest = max(((c.get("source") or {}).get("fetched_at") or "" for c in cand), default="")[:10]
+    cand_line = ""
+    if cand:
+        cand_line = (f'<p class="home-candidate-line"><strong>검수 대기 신제품 발표 {len(cand)}건</strong>'
+                     f'{" · 최근 수집 " + esc(latest) if latest else ""} · 가격·발매월은 검수 전이라 바뀔 수 있습니다. '
+                     f'<a href="new.html">신제품 정보 보기 →</a></p>')
+    if not event_rows and not release_cards and not cand_line:
+        return ""
+    return f"""<section class="home-now" aria-labelledby="homeNowTitle">
+<div class="home-now-head"><div><span class="eyebrow">Fast &amp; Deep · 빠른 정보</span>
+<h2 id="homeNowTitle">지금 확인해야 할 피규어 정보</h2></div>
+<p>{today.month}월 {today.day}일 기준 · 행사 진행 중 {ongoing}건 · 재고는 보장하지 않으니 방문 전 공식 안내를 확인하세요.</p></div>
+<div class="home-now-grid">
+<div class="home-now-panel"><div class="home-panel-head"><h3>이번 주 행사</h3><a href="events.html">행사 캘린더 전체 →</a></div>
+{''.join(event_rows) if event_rows else '<p class="home-empty">이번 주에 확인된 행사가 없습니다.</p>'}</div>
+<div class="home-now-panel"><div class="home-panel-head"><h3>발매 임박</h3><span>{' · '.join(month_links)}</span></div>
+<div class="home-release-grid">{''.join(release_cards) if release_cards else '<p class="home-empty">이번 달·다음 달 발매 항목이 없습니다.</p>'}</div>
+<p class="home-note">발매월 기준입니다. 정확한 날짜와 연기 여부는 제조사 공식 안내를 확인하세요.</p></div>
+</div>{cand_line}</section>
+"""
+
+def index_page(cfg, items, events=(), candidates=()):
     total = len(items)
     pos_counts = Counter(it["position"] for it in items if it["position"])
     index_rows = "".join(
@@ -1125,10 +1203,9 @@ def index_page(cfg, items):
         f'<span class="index-en">{esc(pos)}</span>'
         f'<span class="index-count">{count:,}점</span></button>'
         for pos, count in pos_counts.most_common(6))
-    hero = next((it for it in items if it["uid"] == 2 and it.get("available_images")),
-                next((it for it in items if it.get("available_images")), items[0] if items else None))
-    hero_img = (f'images/full/{Path(hero["available_images"][0]).stem}.webp'
-                if hero and hero.get("available_images") else "")
+    hero = next((it for it in items if it["uid"] == 2 and item_thumbnail_rel(it)),
+                next((it for it in items if item_thumbnail_rel(it) and not it.get("adult")), items[0] if items else None))
+    hero_img = item_thumbnail_rel(hero) if hero else ""
     hero_price = (f"{hero['original_price']:,}원"
                   if hero and hero["original_price"] is not None else "미기록")
     nendo = pos_counts.get("Nendoroid", 0)
@@ -1180,11 +1257,11 @@ def index_page(cfg, items):
 <dt>발매가</dt><dd id="heroPrice">{esc(hero_price)}</dd>
 <dt>발매</dt><dd id="heroDate">{esc(hero['release_date'] or '미기록' if hero else '')}</dd>
 </dl>
-<p class="credit" id="heroCredit">사진: {esc(hero['manufacturer'] if hero and hero['manufacturer'] else '제조사')} 공식 제품 사진</p>
+<p class="credit" id="heroCredit">사진: {esc(hero['manufacturer'] if hero and hero['manufacturer'] else '제조사')} 공식 제품 사진 · 식별용 작은 썸네일</p>
 <a class="more" id="heroMore" href="figures/{hero['uid'] if hero else ''}.html">피규어 정보 보기 →</a>
 </div></div>
 </section>
-
+{home_now_section(items, events, candidates)}
 <section class="index" id="index">
 <div class="index-head"><h2>종류별 보기</h2><span>종류별 등록 수 — 누르면 아래 목록이 좁혀집니다</span></div>
 <div class="index-grid" id="indexGrid">{index_rows}</div>
@@ -1207,7 +1284,7 @@ def index_page(cfg, items):
 <div class="facet" id="fPosition"></div>
 </div>
 <button class="reset" id="resetBtn" type="button">필터 초기화</button>
-<p class="rail-note">발매가는 발매 당시 가격(일부 환산 참고가)이며 현재 중고 시세는 아닙니다. 사진은 각 제조사 공식 제품 사진으로, 출처는 상세 페이지에 표기합니다.</p>
+<p class="rail-note">발매가는 발매 당시 가격(일부 환산 참고가)이며 현재 중고 시세는 아닙니다. 공식 사진은 식별용 작은 썸네일만 게시하고, 출처와 공식 페이지 링크는 상세 페이지에 표기합니다.</p>
 </aside>
 <div>
 <div class="toolbar">
@@ -1376,7 +1453,7 @@ SERIES_SEO = {
     },
     "명일방주": {
         "title": "명일방주 넨도로이드 목록·피규어 발매일·가격",
-        "description": "명일방주(아크나이츠) 넨도로이드 목록과 피규어 발매일 — 아미야, 첸, 엑시아, 스카디, 로고스, 미즈키 1/7 스케일까지 캐릭터별 발매가와 사진",
+        "description": "명일방주(아크나이츠) 넨도로이드 목록과 피규어 발매일 — 아미야, 첸, 엑시아, 스카디, 로고스, 미즈키 1/7 스케일까지 캐릭터별 발매가와 작은 썸네일",
         "lead": "명일방주(아크나이츠) 피규어를 캐릭터별로 모았습니다. 아미야·첸·엑시아·스카디·텍사스·라플란드 등 넨도로이드 목록과 로고스 넨도로이드, 미즈키 1/7 스케일 발매 예정월, 각 기록의 발매일과 발매가를 확인할 수 있습니다.",
     },
 }
@@ -1441,12 +1518,9 @@ def browse_groups(items):
     return out
 
 def card_html(it, prefix):
-    thumb_base = prefix + "images/thumb/"
-    avail = it.get("available_images", it["images"])
-    if avail:
-        img = f'<img loading="lazy" src="{esc(thumb_base + Path(avail[0]).stem + ".webp")}" alt="{esc(it.get("display_name") or it["character"])}">'
-    elif it.get("external_images"):
-        img = f'<img loading="lazy" src="{esc(it["external_images"][0])}" alt="{esc(it["character"])}" referrerpolicy="no-referrer">'
+    thumb_rel = item_thumbnail_rel(it)
+    if thumb_rel:
+        img = f'<img loading="lazy" src="{esc(prefix + thumb_rel)}" alt="{esc(it.get("display_name") or it["character"])}">'
     elif (it.get("photo_credit") or {}).get("rights_status") == "removed":
         img = '<span class="noimg">사진 미게시</span>'
     else:
@@ -1503,7 +1577,7 @@ def browse_page(cfg, total, kind, group_label, display, value, lst, groups):
     title = seo["title"] if seo else f"{display} 피규어"
     lead = seo["lead"] if seo else (
         f"샐러맨더 피규어 아카이브에 기록된 {display} 피규어 {len(lst):,}점입니다. "
-        "각 기록에서 제조사, 시리즈, 발매일, 발매가와 공식 사진을 확인할 수 있습니다.")
+        "각 기록에서 제조사, 시리즈, 발매일, 발매가와 식별용 작은 썸네일을 확인할 수 있습니다.")
     body = f"""<section class="browse">
 <p class="crumb"><a href="{prefix}index.html">홈</a> / <a href="../index.html">카테고리</a> / {esc(group_label)} / <b>{esc(display)}</b></p>
 <span class="eyebrow">{esc(group_label)} · {len(lst):,}점</span>
@@ -1752,13 +1826,14 @@ def new_page(cfg, total, candidates):
             "character": title, "series": series, "memo": ex.get("memo") or "",
             "english_name": ex.get("title_en") or ex.get("name_en") or "",
             "manufacturer": maker, "position": f.get("position") or ex.get("position") or "Scale"}))
+        cand_thumb = external_thumb_rel(f"candidate-{c.get('candidate_id')}") if c.get("candidate_id") else ""
         img_html = (f'<span class="matte"><span class="pos">발표 정보</span>'
-                    f'<img loading="lazy" src="{esc(imgs[0]["source_url"])}" alt="{esc(title)}">'
+                    f'<img loading="lazy" src="{esc(cand_thumb)}" alt="{esc(title)}">'
                     f'{"<span class=\"adult-badge\">성인</span>" if cand_adult else ""}</span>'
-                    if imgs else '<span class="matte"><span class="noimg">사진 준비 중</span></span>')
+                    if cand_thumb else '<span class="matte"><span class="noimg">작은 썸네일 준비 중</span></span>')
         attribution = next((i.get("attribution") for i in imgs if i.get("attribution")), "")
         official = safe_url(src.get("url"))
-        link = (f'<a class="shop" href="{esc(official)}" target="_blank" rel="noopener">공식 페이지에서 확인</a>'
+        link = (f'<a class="shop" href="{esc(official)}" target="_blank" rel="noopener">공식 페이지에서 크게 보기</a>'
                 if official else "")
         cards.append(
             f'<article class="card new-card{" adult" if cand_adult else ""}">{img_html}<span class="body">'
@@ -1775,12 +1850,6 @@ def new_page(cfg, total, candidates):
 <div class="grid new-grid">{''.join(cards) if cards else '<p>아직 수집된 발표 정보가 없습니다.</p>'}</div>
 {ad_slot(cfg, "list", variant=1)}
 </section>"""
-    first_img = ""
-    for c in candidates:
-        imgs = [i for i in (c.get("images") or []) if safe_url(i.get("source_url"))]
-        if imgs:
-            first_img = imgs[0]["source_url"]
-            break
     return simple_page(cfg, total, "오늘 발표된 피규어", body, path="new.html",
                        description=f"제조사 공식 발표 기준 신제품 피규어 {len(candidates)}건 — 넨도로이드·피그마·스케일 신작 발표 정보를 매시간 수집해 공개합니다.")
 
@@ -1947,12 +2016,27 @@ def main():
         (out / "assets" / "icons").mkdir(parents=True, exist_ok=True)
         for icon in sorted(icons_src.glob("*.png")):
             shutil.copyfile(icon, out / "assets" / "icons" / icon.name)
-    shutil.copyfile(data_dir / "items.json", out / "data" / "items.json")
+    # 게시본 items.json은 작은 썸네일 경로만 노출한다. 외부 원본 사진 URL과
+    # 두 번째 이후 사진 파일명은 넣지 않는다(내부 data/items.json은 수집·썸네일 생성용).
+    public_items = []
+    for it in items:
+        pub = {k: v for k, v in it.items() if not k.startswith("_")}
+        pub["thumbnail"] = item_thumbnail_rel(it)
+        pub["available_images"] = (it.get("available_images") or [])[:1]
+        pub["images"] = (it.get("images") or [])[:1]
+        pub["external_images"] = []
+        credit = dict(pub.get("photo_credit") or {})
+        credit.pop("source_url", None)
+        credit.pop("images", None)
+        pub["photo_credit"] = credit
+        public_items.append(pub)
+    (out / "data" / "items.json").write_text(
+        json.dumps(public_items, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     shutil.copyfile(data_dir / "legacy_id_map.json", out / "data" / "legacy_id_map.json")
-    (out / "index.html").write_text(index_page(cfg, items), encoding="utf-8")
     candidates = load_candidates()
-    (out / "new.html").write_text(new_page(cfg, len(items), candidates), encoding="utf-8")
     events = load_events()
+    (out / "index.html").write_text(index_page(cfg, items, events, candidates), encoding="utf-8")
+    (out / "new.html").write_text(new_page(cfg, len(items), candidates), encoding="utf-8")
     (out / "events.html").write_text(events_page(cfg, len(items), events, items), encoding="utf-8")
     (out / "board.html").write_text(board_page(cfg, len(items)), encoding="utf-8")
     (out / "post.html").write_text(post_page(cfg, len(items)), encoding="utf-8")
@@ -2011,32 +2095,41 @@ def main():
         "note": "old items/N.html redirects to /figures/<N+1>.html; old ?id=N is converted in index app.js via legacy_id_map.json.",
     }, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 
-    # 최적화 이미지(썸네일+상세 WebP)를 게시본에 포함한다. 원본 JPG는 넣지 않는다.
+    # 공식 사진은 식별용 작은 썸네일 1장만 게시한다. optimized_images/full의
+    # 큰 파일과 두 번째 이후 사진은 repo에 보존하되 게시본에는 넣지 않는다.
     opt = ROOT / "optimized_images"
-    copied = {"thumb": 0, "full": 0}
-    # 삭제(removed) 지정 사진은 파일도 게시본에서 뺀다. 다른 항목이 같은 파일을 쓰면 유지.
-    keep_stems = {Path(im).stem for it in items for im in it["available_images"]}
-    removed_stems = {Path(im).stem for it in items for im in it.get("removed_images", [])} - keep_stems
-    # 삭제된 항목 전용 사진도 게시본에서 뺀다(다른 항목이 쓰는 파일은 유지).
-    removed_stems |= {Path(im).stem for it in DELETED_UIDS.values()
-                      for im in it.get("images", [])} - keep_stems
+    copied = {"thumb": 0, "thumb_external": 0, "full": 0}
+    keep_stems = {Path(it["available_images"][0]).stem for it in items if it.get("available_images")}
     if opt.is_dir():
-        for kind in ("thumb", "full"):
-            src_dir = opt / kind
-            if not src_dir.is_dir():
-                continue
-            dst_dir = out / "images" / kind
-            dst_dir.mkdir(parents=True, exist_ok=True)
+        src_dir = opt / "thumb"
+        dst_dir = out / "images" / "thumb"
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        if src_dir.is_dir():
             for src in src_dir.glob("*.webp"):
-                # 파일명이 "..jpg"처럼 끝나 stem에 점이 남는 경우까지 맞춘다.
-                if src.stem in removed_stems or src.stem.rstrip(".") in {s.rstrip(".") for s in removed_stems}:
+                if src.stem not in keep_stems and src.stem.rstrip(".") not in {x.rstrip(".") for x in keep_stems}:
                     continue
                 dst = dst_dir / src.name
                 try:
                     os.link(src, dst)
                 except OSError:
                     shutil.copyfile(src, dst)
-                copied[kind] += 1
+                copied["thumb"] += 1
+        ext_src = opt / "thumb_external"
+        ext_dst = out / "images" / "thumb_external"
+        ext_dst.mkdir(parents=True, exist_ok=True)
+        keep_ext = {f"uid-{it['uid']}.webp" for it in items if item_thumbnail_rel(it).startswith("images/thumb_external/")}
+        keep_ext |= {f"candidate-{c['candidate_id']}.webp" for c in candidates
+                     if c.get("candidate_id") and external_thumb_rel(f"candidate-{c['candidate_id']}")}
+        if ext_src.is_dir():
+            for src in ext_src.glob("*.webp"):
+                if src.name not in keep_ext:
+                    continue
+                dst = ext_dst / src.name
+                try:
+                    os.link(src, dst)
+                except OSError:
+                    shutil.copyfile(src, dst)
+                copied["thumb_external"] += 1
     mascot = Path(args.images_dir) / "mascot.png"
     if not mascot.exists():
         mascot = ROOT / "assets" / "mascot.png"  # 원본 폴더 없는 Actions용

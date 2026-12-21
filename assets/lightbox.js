@@ -1,6 +1,6 @@
-/* 이미지 클릭 확대 라이트박스: 상세 메인 사진·공식 갤러리·글 첨부 이미지 */
+/* 이미지 클릭 확대 라이트박스: 커뮤니티·행사 이미지 전용. 공식 피규어 썸네일은 확대하지 않는다. */
 (function(){'use strict';
-var SEL='#mainImg,.official-gallery img,.cm-embed-img img,.event-card img';
+var SEL='.cm-embed-img img,.event-card img';
 var box,imgEl,countEl,list=[],idx=0;
 function ensure(){if(box)return;
 box=document.createElement('div');box.className='lightbox';box.hidden=true;
@@ -18,10 +18,7 @@ function close(){box.hidden=true;document.body.style.overflow='';}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest(SEL):null;if(!t)return;
 var gal=t.closest('.gallery');if(gal&&gal.classList.contains('adult-gated')&&!gal.classList.contains('adult-open'))return;
 e.preventDefault();ensure();
-var thumbs=document.querySelectorAll('.thumbs button[data-full]');
-if(t.id==='mainImg'&&thumbs.length){list=[].map.call(thumbs,function(b){return b.dataset.full;});
-idx=Math.max(0,list.indexOf(t.getAttribute('src')));}
-else{var scope=t.closest('.official-gallery,.cm-post-body,.cm-body')||document;
+{var scope=t.closest('.cm-post-body,.cm-body')||document;
 var imgs=scope.querySelectorAll(SEL);list=[].map.call(imgs,function(i){return i.currentSrc||i.src;});
 idx=Math.max(0,[].indexOf.call(imgs,t));}
 box.hidden=false;document.body.style.overflow='hidden';show();});

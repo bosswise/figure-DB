@@ -44,9 +44,10 @@ check("이미지 없는 항목 페이지 존재 (보강 사진 폴백으로 감�
       len(no_img) <= 39 and all((DIST / "figures" / f"{u}.html").exists() for u in no_img)
       and all("이미지 준비 중" in (DIST / "figures" / f"{u}.html").read_text(encoding="utf-8") for u in no_img),
       f"{len(no_img)}개")
-check("보강 확정 사진 폴백 썸네일 (uid 1312)",
+check("보강 확정 사진 폴백 작은 썸네일 (uid 1312)",
       bool(by_uid[1312].get("external_images"))
-      and by_uid[1312]["external_images"][0] in (DIST / "figures" / "1312.html").read_text(encoding="utf-8"))
+      and "../images/thumb_external/uid-1312.webp" in (DIST / "figures" / "1312.html").read_text(encoding="utf-8")
+      and by_uid[1312]["external_images"][0] not in (DIST / "figures" / "1312.html").read_text(encoding="utf-8"))
 
 sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
 browse_pages = list((DIST / "browse").rglob("*.html"))
@@ -222,8 +223,28 @@ check("게시본 1GB 이하 (GitHub Pages 제한)", dist_bytes < 1_000_000_000,
       f"{dist_bytes/1e6:.1f} MB, 여유 {(1_000_000_000-dist_bytes)/1e6:.1f} MB")
 thumbs = list((DIST / "images" / "thumb").glob("*.webp")) if (DIST / "images" / "thumb").exists() else []
 fulls = list((DIST / "images" / "full").glob("*.webp")) if (DIST / "images" / "full").exists() else []
-check("최적화 이미지 게시본 포함", len(thumbs) > 7000 and len(fulls) > 7000,
-      f"thumb {len(thumbs)}개, full {len(fulls)}개")
+ext_thumbs = list((DIST / "images" / "thumb_external").glob("*.webp")) if (DIST / "images" / "thumb_external").exists() else []
+check("공식 사진은 작은 썸네일 1장만 게시 (큰 사진 없음)",
+      2000 < len(thumbs) <= N and len(ext_thumbs) > 200 and not fulls,
+      f"thumb {len(thumbs)}개, thumb_external {len(ext_thumbs)}개, full {len(fulls)}개")
+_all_html = "\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in DIST.rglob("*.html"))
+check("게시 HTML에 큰 사진·공식 갤러리 없음",
+      "images/full/" not in _all_html and "official-gallery" not in _all_html
+      and "data-full=" not in _all_html)
+_public_items = json.loads((DIST / "data" / "items.json").read_text(encoding="utf-8"))
+check("게시 items.json은 썸네일 경로만 노출",
+      all(not it.get("external_images") and len(it.get("available_images") or []) <= 1
+          and "source_url" not in (it.get("photo_credit") or {}) for it in _public_items)
+      and sum(bool(it.get("thumbnail")) for it in _public_items) > 2700)
+check("상세 작은 썸네일·확대 없음·공식 링크",
+      "식별용 작은 썸네일" in shiro and "../images/thumb/" in shiro
+      and "#mainImg" not in (DIST / "assets" / "lightbox.js").read_text(encoding="utf-8")
+      and ".cm-embed-img img" in (DIST / "assets" / "lightbox.js").read_text(encoding="utf-8"))
+check("홈 행사·발매 임박·신제품 정보 강화",
+      "지금 확인해야 할 피규어 정보" in index and "이번 주 행사" in index
+      and "발매 임박" in index and "검수 대기 신제품 발표" in index
+      and "재고는 보장하지 않으니" in index and "공식 안내 보기" in index
+      and "/figures/2773.html" not in index.split("home-now")[1].split("종류별 보기")[0] if "home-now" in index else False)
 
 def tree_hash():
     h = hashlib.sha256()

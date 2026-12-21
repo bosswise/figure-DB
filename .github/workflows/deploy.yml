@@ -29,7 +29,8 @@ on:
       - "static/**"
       - "static/.well-known/**"
       - "CNAME"
-      - "optimized_images/**"
+      - "optimized_images/thumb/**"
+      - "optimized_images/thumb_external/**"
       - ".github/workflows/deploy.yml"
 
 permissions:

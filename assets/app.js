@@ -75,14 +75,13 @@ function buildFacet(sel, key, labelFn){
 /* 오늘의 피규어: 날짜(로컬) 기준 결정적 순환. 정적 HTML의 대표 피규어가 폴백 */
 function rotateHero(){
   const nowMonth = new Date().toISOString().slice(0, 7);
-  const pool = state.items.filter(i => (i.available_images || []).length &&
+  const pool = state.items.filter(i => i.thumbnail && !i.adult &&
     (!i.release_date || i.release_date <= nowMonth));
   if (!pool.length || !$("#heroFigure")) return;
   const d = new Date();
   const seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
   const it = pool[seed % pool.length];
-  const img = (it.available_images[0] || "").replace(/\.jpe?g$/i, ".webp");
-  $("#heroImg").src = "images/full/" + encodeURI(img);
+  $("#heroImg").src = encodeURI(it.thumbnail);
   $("#heroImg").alt = it.character;
   $("#heroName").textContent = it.character;
   $("#heroNo").textContent = "No." + it.uid;
@@ -91,7 +90,7 @@ function rotateHero(){
   $("#heroPos").textContent = posLabel(it.position);
   $("#heroPrice").textContent = fmtPrice(it.original_price);
   $("#heroDate").textContent = it.release_date || "미기록";
-  $("#heroCredit").textContent = "사진: " + (it.manufacturer || "제조사") + " 공식 제품 사진";
+  $("#heroCredit").textContent = "사진: " + (it.manufacturer || "제조사") + " 공식 제품 사진 · 식별용 작은 썸네일";
   $("#heroMore").href = "figures/" + it.uid + ".html";
 }
 
@@ -178,13 +177,9 @@ function adCardHTML(page){
     <a class="btn" href="${esc(b.href)}">${esc(b.cta)} →</a></aside>`;
 }
 function cardHTML(i){
-  const imgs = i.available_images || i.images || [];
-  const ext = i.external_images || [];
-  const thumb = imgs.length
-    ? `<img loading="lazy" src="${window.IMAGE_BASE}${encodeURI(imgs[0].replace(/\.jpe?g$/i, ".webp"))}" alt="${esc(i.display_name || i.character)}">`
-    : (ext.length
-      ? `<img loading="lazy" src="${esc(ext[0])}" alt="${esc(i.character)}" referrerpolicy="no-referrer">`
-      : `<span class="noimg">${(i.photo_credit && i.photo_credit.rights_status === "removed") ? "사진 미게시" : "이미지 준비 중"}</span>`);
+  const thumb = i.thumbnail
+    ? `<img loading="lazy" src="${esc(encodeURI(i.thumbnail))}" alt="${esc(i.display_name || i.character)}">`
+    : `<span class="noimg">${(i.photo_credit && i.photo_credit.rights_status === "removed") ? "사진 미게시" : "이미지 준비 중"}</span>`;
   const newBadge = i.is_new ? `<span class="new-badge">NEW</span>` : "";
   const adultBadge = i.adult ? `<span class="adult-badge">성인</span>` : "";
   return `<a class="card${i.adult ? " adult" : ""}" href="figures/${i.uid}.html">
