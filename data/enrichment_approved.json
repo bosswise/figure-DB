@@ -78,8 +78,8 @@
    "price": 29700,
    "price_currency": "JPY",
    "price_raw": null,
-   "release_month": "2026-12",
-   "original_release_month": null,
+   "release_month": "2027-02",
+   "original_release_month": "2026-10",
    "rerelease_months": [],
    "specifications": "プラスチック製 塗装済み完成品",
    "sculptor": "モワノー",
@@ -127,7 +127,9 @@
     "attribution": "출처: FURYU 공식 제품 페이지 / ©SHIFT UP CORP.",
     "rights_status": "unknown"
    }
-  ]
+  ],
+  "release_month_checked_at": "2026-12-21",
+  "release_month_note": "공식 연기 공지 2027-02~2027-03 발송 예정, 범위 시작월 기록"
  },
  "13": {
   "uid": 13,

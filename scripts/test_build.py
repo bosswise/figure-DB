@@ -405,5 +405,14 @@ app_html = (DIST / "app.html").read_text(encoding="utf-8")
 check("앱 설치 안내 페이지", "홈 화면에 추가" in app_html and "/app.html" in sitemap)
 check("테마 색상 메타", 'name="theme-color" content="#1B1710"' in index)
 
+# 공식 발매월 교정 (2026-12-21): 국내 입고월만으로 바꾸지 않은 보류 항목 포함
+check("미하라 공식 연기 발매월 2027-02", by_uid[9]["release_date"] == "2027-02"
+      and by_uid[9]["year"] == 2027, by_uid[9]["release_date"])
+check("블랑 공식 발매월 2026-02", by_uid[64]["release_date"] == "2026-02",
+      by_uid[64]["release_date"])
+check("슈바르츠 공식 발매월 현행 유지", by_uid[2768]["release_date"] == "2026-12")
+check("보류 항목 발매월 미변경(국내 입고월 미반영)",
+      by_uid[36]["release_date"] == "2026-11" and by_uid[109]["release_date"] == "2026-11")
+
 print("\n결과:", "전부 통과" if not fails else f"실패 {len(fails)}개: {fails}")
 sys.exit(1 if fails else 0)

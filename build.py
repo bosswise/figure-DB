@@ -723,8 +723,12 @@ def load_rows(args):
                 external_images = [clean(i["source_url"]) for i in enr_imgs[:3]]
                 photo_source_url = clean(enr.get("source_url")) or clean(enr_imgs[0].get("page_url"))
                 photo_attribution = clean(enr_imgs[0].get("attribution"))
-        year = clean(d["release_date"])[:4]
         uid = to_int(d["uid"])
+        # 공식 발매월로 확정된 교정(data/spec_overrides.json의 release_date)은
+        # 시트 값 위에 덮어쓴다. 국내 입고/발송 예정월만으로는 바꾸지 않는다.
+        release_date = clean((SPEC_OVERRIDES.get(uid) or {}).get("release_date")
+                             or d["release_date"])
+        year = release_date[:4]
         original_series = clean(d["series"])
         series = canonical_series(original_series, uid)
         items.append({
@@ -744,7 +748,7 @@ def load_rows(args):
             "photo_attribution": photo_attribution,
             "memo": clean(d["memo"]), "category": canonical_category(d["category"]),
             "image_page": to_int(d["image_page"]), "real_name": clean(d["real_name"]),
-            "release_date": clean(d["release_date"]),
+            "release_date": release_date,
             "year": int(year) if year.isdigit() else None,
             "search_keyword": clean(d["search_keyword"]),
             "donor": clean(d["donor"]), "english_name": clean(d["english_name"]),
