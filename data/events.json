@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-20",
+ "checked_at": "2026-12-21",
  "events": [
   {
    "address": "서울 마포구 양화로 188",
@@ -92,7 +92,7 @@
   {
    "address": null,
    "area": "홍대",
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-21",
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-005",
@@ -114,7 +114,7 @@
   {
    "address": null,
    "area": "홍대",
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-21",
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-006",
@@ -136,7 +136,7 @@
   {
    "address": null,
    "area": "홍대",
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-21",
    "city": "서울·부산·수원",
    "end": "2026-12-27",
    "id": "evt-2026-007",
@@ -158,7 +158,7 @@
   {
    "address": null,
    "area": "홍대",
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-21",
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-008",
@@ -180,7 +180,7 @@
   {
    "address": null,
    "area": "홍대",
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-21",
    "city": "서울·부산·수원",
    "end": "2027-01-03",
    "id": "evt-2026-009",
@@ -198,6 +198,50 @@
    "title": "마법소녀 마도카 마기카 벌룬 페어",
    "type": "fair",
    "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-21",
+   "city": "서울·부산·수원",
+   "end": "2026-12-27",
+   "id": "evt-2026-010",
+   "image": "https://www.animate-onlineshop.co.kr/data/board/event/251211_%EC%8A%A4%ED%8C%8C%EC%9D%B4%ED%8C%A8%EB%B0%80%EB%A6%AC%20%EC%96%B4%ED%85%80%ED%8E%98%EC%96%B4.jpg",
+   "image_credit": "애니메이트코리아 공식 이미지",
+   "note": "특전은 소진 시 종료될 수 있음",
+   "reservation": "none",
+   "series": [
+    "SPY×FAMILY"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://www.animate-onlineshop.co.kr/board/view.php?bdId=event&sno=527",
+   "start": "2026-12-12",
+   "status": "published",
+   "title": "『SPY×FAMILY』 어텀 페어 2026",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2026-12-21",
+   "city": "서울·부산",
+   "end": "2026-12-25",
+   "id": "evt-2026-011",
+   "image": "https://www.animate-onlineshop.co.kr/data/board/event/251205_%EC%A3%A0%EC%A3%A0%ED%8E%98%EC%96%B43%ED%83%84.jpg",
+   "image_credit": "애니메이트코리아 공식 이미지",
+   "note": "수원점 제외, 특전은 소진 시 종료될 수 있음",
+   "reservation": "none",
+   "series": [
+    "죠죠의 기묘한 모험"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://www.animate-onlineshop.co.kr/board/view.php?bdId=event&sno=520",
+   "start": "2026-12-12",
+   "status": "published",
+   "title": "『스틸 볼 런: 죠죠의 기묘한 모험』 방영 시작 기념 『죠죠의 기묘한 모험』페어 in animate 3탄",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산점/온라인샵"
   }
  ],
  "note": "행사 캘린더 1단계 초기 데이터. 모든 행사에 공식 출처 링크와 마지막 확인일을 표시한다. 재고는 보장하지 않으며, 방문 전 공식 안내를 확인해야 한다."
