@@ -124,6 +124,11 @@
    "candidate_id": "085f3c65c567862a",
    "first_seen_at": "2026-12-18T05:37:43.333213+00:00",
    "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1139515/figma+Snow+Miku+Sweet+Snow+ver.": {
+   "candidate_id": "ef67d5ea12931adc",
+   "first_seen_at": "2026-12-21T09:10:28.222008+00:00",
+   "verdict": "new"
   }
  },
  "apex": {
@@ -304,6 +309,16 @@
   "https://www.medicos-e.net/gallery/%e3%80%8e%e3%83%90%e3%83%8b%e3%83%bc%e3%82%ac%e3%83%bc%e3%83%87%e3%83%b3%e3%80%8f%e3%80%8c%e7%be%8e%e7%be%bd%e9%a6%99-1-4-%e9%80%86%e3%83%90%e3%83%8b%e3%83%bcver-%e3%80%8d/": {
    "candidate_id": "5e99fd281c746969",
    "first_seen_at": "2026-12-17T07:24:43.156101+00:00",
+   "verdict": "new"
+  },
+  "https://www.medicos-e.net/gallery/%e5%ae%88%e8%ad%b7%e3%81%ae%e8%b6%85%e8%b6%8a%e7%a5%9e%e3%83%bb%e3%82%a2%e3%83%86%e3%83%8a%e3%80%90%e7%89%b9%e5%85%b8%e4%bb%98%e3%81%8d%e3%80%91/": {
+   "candidate_id": "7ca14a200093b8a9",
+   "first_seen_at": "2026-12-21T09:10:43.552197+00:00",
+   "verdict": "new"
+  },
+  "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e7%b7%92%e5%b1%b1%e3%81%bf%e3%81%af%e3%82%8a-1-4-%e3%81%a6%e3%82%93%e3%81%95%e3%81%84t%e3%82%b7%e3%83%a3%e3%83%84ver-%e3%80%9c%e5%a4%a7%e4%ba%ba%e3%81%aa%e4%b8%8b%e7%9d%80%e3%81%ab/": {
+   "candidate_id": "693f962f8b0ea27e",
+   "first_seen_at": "2026-12-21T09:10:46.830386+00:00",
    "verdict": "new"
   }
  },
