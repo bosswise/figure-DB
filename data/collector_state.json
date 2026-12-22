@@ -129,6 +129,16 @@
    "candidate_id": "ef67d5ea12931adc",
    "first_seen_at": "2026-12-21T09:10:28.222008+00:00",
    "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1143943/Nendoroid+Velvet": {
+   "candidate_id": "57e00630ae887460",
+   "first_seen_at": "2026-12-22T09:09:28.077759+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1143949/Nendoroid+More+Custom+Hairstyle": {
+   "candidate_id": "ff5e6d4975f7f752",
+   "first_seen_at": "2026-12-22T09:09:30.924682+00:00",
+   "verdict": "new"
   }
  },
  "apex": {
@@ -531,6 +541,11 @@
   "https://furyu-hm.com/products/fnx-nsif54iq": {
    "candidate_id": "e57235e4a157c59e",
    "first_seen_at": "2026-12-18T05:38:05.222136+00:00",
+   "verdict": "new"
+  },
+  "https://furyu-hm.com/products/fnx-kxbc2838": {
+   "candidate_id": "6fb18eb9d71af65d",
+   "first_seen_at": "2026-12-22T09:09:49.054750+00:00",
    "verdict": "new"
   }
  }
