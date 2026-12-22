@@ -2856,3 +2856,6 @@
 {"date": "2026-12-20", "kind": "record", "price": 130700, "source": "sheet_snapshot", "uid": 2974}
 {"date": "2026-12-21", "kind": "record", "price": 27700, "source": "sheet_snapshot", "uid": 2975}
 {"date": "2026-12-21", "kind": "record", "price": 27700, "source": "sheet_snapshot", "uid": 2976}
+{"date": "2026-12-22", "kind": "record", "price": 114200, "source": "sheet_snapshot", "uid": 2977}
+{"date": "2026-12-22", "kind": "record", "price": 218400, "source": "sheet_snapshot", "uid": 2978}
+{"date": "2026-12-22", "kind": "record", "price": 223000, "source": "sheet_snapshot", "uid": 2979}

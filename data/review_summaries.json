@@ -748,6 +748,247 @@
    ],
    "notes": "후기 4건으로 채택 기준은 충족하나 내용이 얇아 경향 요약에 한계가 큼. 1/4 스케일 GNF 제품.",
    "total_reactions": 4
+  },
+  {
+   "checked_at": "2026-12-22",
+   "complaints": [
+    "확인한 후기 범위에서는 뚜렷한 제품 불만이 확인되지 않음"
+   ],
+   "manufacturer": "Hobby-sakura",
+   "name": "승리의 여신: 니케 홍련 레이서즈하이 ver.",
+   "notes": "확인한 매니아하우스 후기는 박스데미지 판매분이며, 후기 수는 공개 범위에서 확인된 최소치임.",
+   "praise": [
+    "실물이 잘 나왔다는 반응이 확인됨",
+    "의상 디자인과 조형에 만족한다는 평가가 있음",
+    "전반적으로 예쁘고 마음에 든다는 후기가 확인됨"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-07-31",
+   "series": "NIKKE",
+   "shipping_seller": [
+    "일부 후기는 제품 평가보다 수령 확인 중심임"
+   ],
+   "sources": [
+    {
+     "checked_at": "2026-12-22",
+     "count": 5,
+     "source": "매니아하우스(박스데미지 판매분)",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/board/product/read.html?no=202958&board_no=4&page=31"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 5,
+   "uid": 14
+  },
+  {
+   "checked_at": "2026-12-22",
+   "complaints": [
+    "일부 부품이 헐거워 접착제 없이는 조립이 어렵다는 후기가 있음",
+    "조립감에 대한 기대는 낮추는 편이 좋다는 반응이 확인됨"
+   ],
+   "manufacturer": "X-PLUS",
+   "name": "승리의 여신: 니케 앨리스 프라모델 엑스플러스",
+   "notes": "매니아하우스 후기는 박스데미지 판매분이며 후기 수는 확인된 최소치임. 카탈로그 발매일은 2025-04-30이나 외부 출처에서는 판매 시작이 2026-04-30으로 표시되어 연도 불일치가 있음.",
+   "praise": [
+    "조립 과정이 재미있고 완성 후 모습에 만족한다는 구매 후기가 확인됨",
+    "색분할이 세밀해 초보자도 비교적 쉽게 조립할 수 있다는 실물 리뷰가 있음",
+    "트윈테일, 의상, 소총의 조형이 섬세하다는 평가가 확인됨",
+    "사용자 반응이 좋아 재판이 발표됐다는 보도가 있음"
+   ],
+   "rating_5": 5.0,
+   "rating_count": 1,
+   "rating_label": "5.00 / 5.00 (평가 1건)",
+   "rating_sources": [
+    {
+     "converted_5": 5.0,
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "요도바시카메라"
+    }
+   ],
+   "release_date": "2025-04-30",
+   "series": "NIKKE",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-22",
+     "count": 5,
+     "source": "매니아하우스(박스데미지 판매분)",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/board/product/read.html?no=201928&board_no=4"
+    },
+    {
+     "checked_at": "2026-12-22",
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "요도바시카메라",
+     "type": "rating",
+     "url": "https://www.yodobashi.com/product/100000001009596561/"
+    },
+    {
+     "checked_at": "2026-12-22",
+     "count": 1,
+     "source": "Hobby Watch 실물 리뷰",
+     "type": "community",
+     "url": "https://hobby.watch.impress.co.jp/docs/review/2118681.html"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 7,
+   "uid": 1
+  },
+  {
+   "checked_at": "2026-12-22",
+   "complaints": [
+    "전고 약 460mm에 팔과 머리카락의 폭도 커서 전시 공간을 많이 차지함",
+    "투명 지지대가 보이지만 일반적인 관람 거리에서는 크게 거슬리지 않는다는 평가임"
+   ],
+   "manufacturer": "FREEing",
+   "name": "승리의 여신: 니케 클레이",
+   "notes": "상세 실물 리뷰 1건 기준이므로 전체 구매자 경향으로 일반화하지 않음.",
+   "praise": [
+    "표정에서 캐릭터의 활기찬 성격이 잘 드러난다는 평가가 있음",
+    "한쪽 다리를 들고 팔, 머리카락, 치마가 서로 다른 방향으로 퍼지는 역동적인 포즈가 돋보인다는 리뷰가 있음",
+    "의상 패널과 도색 분리, 작은 장식과 글자까지 큰 스케일에서 잘 보인다는 평가가 확인됨",
+    "앞뒤 어느 방향에서도 존재감이 강하다는 평가가 있음"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2025-11",
+   "series": "NIKKE",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-22",
+     "count": 1,
+     "source": "JGPC Figures 실물 리뷰",
+     "type": "community",
+     "url": "https://www.jgpc-figures.com/clay-1-4-figure-review/"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 1,
+   "uid": 56
+  },
+  {
+   "checked_at": "2026-12-22",
+   "complaints": [
+    "확인한 별점과 후기 범위에서는 뚜렷한 제품 불만이 확인되지 않음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 2461 블루아카이브 호시노",
+   "notes": "별점은 MyFigureCollection 9.3/10 평가 30건과 Japan Figure 5.0/5 평가 1건을 건수 가중평균해 4.66/5.00으로 환산함.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 9.3점으로 높게 집계됨",
+    "쇼핑몰 구매 후기에서 품질이 좋다는 평가가 확인됨"
+   ],
+   "rating_5": 4.66,
+   "rating_count": 31,
+   "rating_label": "4.66 / 5.00 (평가 31건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.65,
+     "count": 30,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    },
+    {
+     "converted_5": 5.0,
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "Japan Figure"
+    }
+   ],
+   "release_date": "2024-10",
+   "series": "블루 아카이브",
+   "shipping_seller": [
+    "쇼핑몰 후기에서 배송이 빨랐다는 평가가 확인됨"
+   ],
+   "sources": [
+    {
+     "checked_at": "2026-12-22",
+     "count": 30,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/takanashi-hoshino-nendoroid-2461"
+    },
+    {
+     "checked_at": "2026-12-22",
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "Japan Figure",
+     "type": "shop_review",
+     "url": "https://japan-figure.com/it-tw/products/good-smile-company-blue-archive-takanashi-hoshino-nendoroid-2461-collectible"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 31,
+   "uid": 940
+  },
+  {
+   "checked_at": "2026-12-22",
+   "complaints": [
+    "양손으로 소총을 잡는 자세는 가동 범위상 구현하기 어렵다는 리뷰가 있음",
+    "역동적인 포즈에서는 관절 주변의 틈과 조형 단절이 눈에 띌 수 있다는 평가가 있음"
+   ],
+   "manufacturer": "Max Factory",
+   "name": "피그마 628 승리의 여신: 니케 앨리스",
+   "notes": "별점은 10점 만점 9.2를 5점 만점으로 환산함. 카탈로그 발매월은 2025-10이나 외부 출처의 초판·재판 표기와 차이가 있어 별도 확인이 필요함.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 9.2점으로 높게 집계됨",
+    "얼굴 도색과 피부 표현이 귀엽게 잘 나왔다는 실물 리뷰가 있음",
+    "전용 쪼그려 앉기 다리 파츠로 게임 속 저격 자세를 재현할 수 있다는 평가가 확인됨",
+    "손 파츠의 설계가 세심하다는 평가가 있음"
+   ],
+   "rating_5": 4.6,
+   "rating_count": 62,
+   "rating_label": "4.60 / 5.00 (평가 62건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.6,
+     "count": 62,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
+   ],
+   "release_date": "2025-10",
+   "series": "NIKKE",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-22",
+     "count": 62,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/goddess-of-victory-nikke-alice-figma-628-max-factory"
+    },
+    {
+     "checked_at": "2026-12-22",
+     "count": 1,
+     "source": "Toy People 실물 리뷰",
+     "type": "community",
+     "url": "https://www.toy-people.com/en/?p=97940"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 63,
+   "uid": 44
   }
  ]
 }

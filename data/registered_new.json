@@ -2482,5 +2482,38 @@
    "https://res.apex-toys.com/cms/website/product/2026/12/20/17/1797782782887-95dd1a00dc4e.jpg",
    "https://res.apex-toys.com/cms/website/product/2026/12/20/17/1797782782856-aca77904f0d8.jpg"
   ]
+ },
+ "2977": {
+  "registered_at": "2026-12-22",
+  "candidate_id": "ef67d5ea12931adc",
+  "source_url": "https://www.goodsmile.com/en/product/1139515/figma+Snow+Miku+Sweet+Snow+ver.",
+  "attribution": "출처: Good Smile Company 공식 제품 페이지",
+  "images": [
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/4xS3KJjc5LZnbqkiyupaBHRvsY168hNF.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/yCbVM5Z1BTPUuHXk3emNrFAw4GKjY9gd.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1139515/FcnmaHP6SgQJsAkuEN4i5fBdeDLR89CM.jpg"
+  ]
+ },
+ "2978": {
+  "registered_at": "2026-12-22",
+  "candidate_id": "7ca14a200093b8a9",
+  "source_url": "https://www.medicos-e.net/gallery/%e5%ae%88%e8%ad%b7%e3%81%ae%e8%b6%85%e8%b6%8a%e7%a5%9e%e3%83%bb%e3%82%a2%e3%83%86%e3%83%8a%e3%80%90%e7%89%b9%e5%85%b8%e4%bb%98%e3%81%8d%e3%80%91/",
+  "attribution": "출처: MEDICOS ENTERTAINMENT 공식 제품 페이지",
+  "images": [
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/atena_1_sRGB_FIX-1024x819.jpg",
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/atena_2_sRGB_FIX-1024x819.jpg",
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/atena_0_sRGB_FIX-1024x731.jpg"
+  ]
+ },
+ "2979": {
+  "registered_at": "2026-12-22",
+  "candidate_id": "693f962f8b0ea27e",
+  "source_url": "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e7%b7%92%e5%b1%b1%e3%81%bf%e3%81%af%e3%82%8a-1-4-%e3%81%a6%e3%82%93%e3%81%95%e3%81%84t%e3%82%b7%e3%83%a3%e3%83%84ver-%e3%80%9c%e5%a4%a7%e4%ba%ba%e3%81%aa%e4%b8%8b%e7%9d%80%e3%81%ab/",
+  "attribution": "출처: MEDICOS ENTERTAINMENT 공식 제품 페이지",
+  "images": [
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/mihari_sRGB_01_text-1-984x1024.jpg",
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/mihari_sRGB_02_text-1-819x1024.jpg",
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/mihari_sRGB_03_text-1-683x1024.jpg"
+  ]
  }
 }
