@@ -989,6 +989,142 @@
    "status": "adopted",
    "total_reactions": 63,
    "uid": 44
+  },
+  {
+   "checked_at": "2026-12-23",
+   "complaints": [
+    "앉은 포즈라 높이는 약 196mm로 비교적 낮지만, 다리와 의자, 넓은 베이스 때문에 가로와 앞뒤 공간을 많이 차지한다는 지적이 있음",
+    "뒤쪽에서는 의자가 몸의 상당 부분을 가려 정면이나 비스듬한 각도가 더 낫다는 평가가 있음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 아니스 스파클링 서머 굿스마일",
+   "notes": "별점은 Animemerchde 4.5/5 평가 15건과 Japan Figure 5.0/5 평가 1건을 건수 가중평균해 4.53으로 환산함. 매니아하우스 후기 수는 공개 목록에서 확인된 최소 5건임. 카탈로그 발매월과 외부 표기가 달라 발매월은 공식 확정 전 바꾸지 않음.",
+   "praise": [
+    "표정과 눈 표현이 제품의 강한 부분이라는 실물 리뷰가 있음",
+    "음료를 들어 올린 포즈와 밝은 여름 분위기가 캐릭터의 활기찬 인상을 잘 살린다는 평가가 확인됨",
+    "재킷의 광택·안감 질감, 선글라스, 음료 캔 인쇄, 손발톱 도색 같은 작은 디테일이 가까이서 볼 만하다는 평가가 있음",
+    "의자에서 본체를 분리할 수 있어 전시 방식에 변화를 줄 수 있다는 점이 장점으로 언급됨",
+    "국내 쇼핑몰 후기에서 예쁘다는 반응이 확인됨"
+   ],
+   "rating_5": 4.53,
+   "rating_count": 16,
+   "rating_label": "4.53 / 5.00 (평가 16건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.5,
+     "count": 15,
+     "rating": 4.5,
+     "rating_scale": 5,
+     "source": "Animemerchde"
+    },
+    {
+     "converted_5": 5.0,
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "Japan Figure"
+    }
+   ],
+   "release_date": "2024-09",
+   "series": "NIKKE",
+   "shipping_seller": [
+    "국내 쇼핑몰 후기 상당수는 제품 평가보다 수령 확인 중심임"
+   ],
+   "sources": [
+    {
+     "checked_at": "2026-12-23",
+     "count": 5,
+     "source": "매니아하우스",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/board/product/read.html?no=203838&board_no=4"
+    },
+    {
+     "checked_at": "2026-12-23",
+     "count": 1,
+     "source": "JGPC Figures 실물 리뷰",
+     "type": "community",
+     "url": "https://www.jgpc-figures.com/anis-sparkling-summer-figure-review/"
+    },
+    {
+     "checked_at": "2026-12-23",
+     "count": 15,
+     "rating": 4.5,
+     "rating_scale": 5,
+     "source": "Animemerchde",
+     "type": "shop_review",
+     "url": "https://www.animemerchde.com/product/goddess-of-victory-nikke-anis-sparkling-summer-1-7-complete-figure/"
+    },
+    {
+     "checked_at": "2026-12-23",
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "Japan Figure",
+     "type": "shop_review",
+     "url": "https://japan-figure.com/it-it/products/good-smile-nikke-anis-sparkling-summer-1-7-figure-by-good-smile-arts-shanghai"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 22,
+   "uid": 77
+  },
+  {
+   "checked_at": "2026-12-23",
+   "complaints": [
+    "확인한 별점과 구매 후기 범위에서는 뚜렷한 제품 불만이 확인되지 않음"
+   ],
+   "manufacturer": "FuRyu",
+   "name": "테니톨 승리의 여신: 니케 앨리스",
+   "notes": "별점은 MyFigureCollection 8.3/10 평가 39건을 4.15/5로 환산하고 요도바시카메라 5.0/5 평가 1건과 건수 가중평균해 4.17로 계산함.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 8.3점으로 집계됨",
+    "니케 피규어 중에서는 비교적 저렴한 편인데 완성도는 상당히 좋다는 구매 후기가 있음"
+   ],
+   "rating_5": 4.17,
+   "rating_count": 40,
+   "rating_label": "4.17 / 5.00 (평가 40건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.15,
+     "count": 39,
+     "rating": 8.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    },
+    {
+     "converted_5": 5.0,
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "요도바시카메라"
+    }
+   ],
+   "release_date": "2024-12",
+   "series": "NIKKE",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-23",
+     "count": 39,
+     "rating": 8.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/goddess-of-victory-nikke-alice-tenitol-furyu"
+    },
+    {
+     "checked_at": "2026-12-23",
+     "count": 1,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "요도바시카메라",
+     "type": "shop_review",
+     "url": "https://www.yodobashi.com/community/product/review/300000zyPof2G00I5Egn0/detail.html"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 40,
+   "uid": 100
   }
  ]
 }

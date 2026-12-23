@@ -180925,5 +180925,65 @@
   ],
   "uid": 2979,
   "year": 2027
+ },
+ {
+  "adult": false,
+  "adult_reason": "",
+  "aliases": [
+   "넨도로이드 3176 승리의 여신: 니케 벨벳",
+   "넨도로이드3176승리의여신:니케벨벳",
+   "Nendoroid 3176 Velvet",
+   "Nendoroid3176Velvet",
+   "NIKKE",
+   "굿스마일",
+   "GOODSMILE",
+   "승리의여신니케",
+   "니케"
+  ],
+  "available_images": [],
+  "category": "Game",
+  "character": "넨도로이드 3176 승리의 여신: 니케 벨벳",
+  "display_name": "넨도로이드 3176 승리의 여신: 니케 벨벳",
+  "donor": "",
+  "english_name": "Nendoroid 3176 Velvet",
+  "external_images": [
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/Qj0qpZhLnzusi1U5XRPYJGbD9vWVcS2M.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/gvFBsPzTZChj5Kabe0Gxq2MHYU63LNQ1.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/QTrdupV7SYt6m5E13wZik8qRbjMBAUs2.jpg"
+  ],
+  "full_name": "넨도로이드 3176 승리의 여신: 니케 벨벳",
+  "image_page": 3,
+  "images": [],
+  "is_new": true,
+  "limited": false,
+  "manufacturer": "GOODSMILE",
+  "memo": "환산 참고가(공식가 7,900 JPY, 환율 기준일 2026-12-15 JPY 1=8.274원 스냅샷, 100원 단위 반올림). 국내 정식가 아님. 발매 2027-07 예정(월 단위). 출처: Good Smile Company 공식 제품 페이지 전고 약 100mm. 가격·발매월은 공식 페이지 및 공식 발표 표기 확인 (2026-12-23).",
+  "missing_images": [],
+  "name_basis": "real_name",
+  "official_url": "https://www.goodsmile.com/en/product/1143943/Nendoroid+Velvet",
+  "original_price": 65400,
+  "original_series": "NIKKE",
+  "photo_attribution": "출처: Good Smile Company 공식 제품 페이지",
+  "photo_credit": {
+   "attribution": "출처: Good Smile Company 공식 제품 페이지",
+   "manufacturer": "GOODSMILE",
+   "page_url": "https://www.goodsmile.com/en/product/1143943/Nendoroid+Velvet",
+   "rights_status": "legacy_official",
+   "source_type": "official_page",
+   "source_url": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/Qj0qpZhLnzusi1U5XRPYJGbD9vWVcS2M.jpg"
+  },
+  "photo_source_url": "https://www.goodsmile.com/en/product/1143943/Nendoroid+Velvet",
+  "position": "Nendoroid",
+  "real_name": "넨도로이드 3176 승리의 여신: 니케 벨벳",
+  "registered_at": "2026-12-23",
+  "release_date": "2027-07",
+  "scale": "100",
+  "search_keyword": "넨도로이드 3176 승리의 여신: 니케 벨벳",
+  "series": "NIKKE",
+  "series_aliases": [
+   "NIKKE"
+  ],
+  "uid": 2980,
+  "year": 2027
  }
 ]
