@@ -139,6 +139,21 @@
    "candidate_id": "ff5e6d4975f7f752",
    "first_seen_at": "2026-12-22T09:09:30.924682+00:00",
    "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1144771/Nendoroid+Doll+P3R+Protagonist+School+Uniform+Ver.": {
+   "candidate_id": "a6579760b9e84c64",
+   "first_seen_at": "2026-12-24T03:27:17.992137+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1144772/Nendoroid+Doll+Outfit+Set+P3R+Protagonist+-+School+Uniform+Ver.": {
+   "candidate_id": "7966147765d6c453",
+   "first_seen_at": "2026-12-24T03:27:21.212502+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1148105/figma+Hiroshi+Nohara": {
+   "candidate_id": "b0d204d2fa0490af",
+   "first_seen_at": "2026-12-24T03:27:24.419292+00:00",
+   "verdict": "new"
   }
  },
  "apex": {
@@ -329,6 +344,11 @@
   "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e7%b7%92%e5%b1%b1%e3%81%bf%e3%81%af%e3%82%8a-1-4-%e3%81%a6%e3%82%93%e3%81%95%e3%81%84t%e3%82%b7%e3%83%a3%e3%83%84ver-%e3%80%9c%e5%a4%a7%e4%ba%ba%e3%81%aa%e4%b8%8b%e7%9d%80%e3%81%ab/": {
    "candidate_id": "693f962f8b0ea27e",
    "first_seen_at": "2026-12-21T09:10:46.830386+00:00",
+   "verdict": "new"
+  },
+  "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e7%be%8e%e9%81%8a%e3%83%bb%e3%82%a8%e3%83%bc%e3%83%87%e3%83%ab%e3%83%95%e3%82%a7%e3%83%ab%e3%83%88-1-4-%e3%82%b9%e3%82%a4%e3%83%bc%e3%83%88%e3%83%87%e3%83%93%e3%83%abver-%e3%80%90/": {
+   "candidate_id": "53b05f84e2ff672d",
+   "first_seen_at": "2026-12-24T03:27:38.720272+00:00",
    "verdict": "new"
   }
  },
