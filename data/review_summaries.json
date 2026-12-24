@@ -1,470 +1,430 @@
 {
- "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null.",
  "entries": [
   {
-   "uid": 4,
-   "name": "승리의 여신: 니케 도로시 하비사쿠라",
-   "manufacturer": "Hobby-sakura",
-   "series": "NIKKE",
-   "release_date": "2026-08-31",
-   "status": "adopted",
    "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
-   "sources": [
-    {
-     "source": "매니아하우스 통상판",
-     "type": "shop_review",
-     "count": 51,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C1%EC%9D%B8%EB%8B%B91%EA%B0%9C%EC%B4%9D%ED%8C%90-%EB%B0%95%EC%8A%A4%EB%8D%B0%EB%AF%B8%EC%A7%80-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%ED%86%B5%EC%83%81%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%8F%84%EB%A1%9C%EC%8B%9C-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-mh%ED%8A%B9%EC%A0%84-0868/19773/"
-    },
-    {
-     "source": "매니아하우스 디럭스판",
-     "type": "shop_review",
-     "count": 93,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C1%EC%9D%B8%EB%8B%B91%EA%B0%9C%EC%B4%9D%ED%8C%90-%EB%B0%95%EC%8A%A4%EB%8D%B0%EB%AF%B8%EC%A7%80-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%EB%94%94%EB%9F%AD%EC%8A%A4%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%8F%84%EB%A1%9C%EC%8B%9C-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-mh%ED%8A%B9%EC%A0%84-0875/17658/"
-    }
-   ],
+   "complaints": [],
+   "manufacturer": "Hobby-sakura",
+   "name": "승리의 여신: 니케 도로시 하비사쿠라",
+   "notes": "통상판·디럭스판 후기를 분리해 기록. 본문 권한 제한으로 제목과 공개 스니펫 범위 요약.",
    "praise": [
     "크기가 크고 품질이 좋다는 평가가 확인됨",
     "최근 구매한 피규어 중 특히 마음에 든다는 강한 만족 후기가 있음",
     "전반적으로 만족도가 높다는 제목이 반복됨"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-08-31",
+   "series": "NIKKE",
    "shipping_seller": [
     "수령과 배송 완료를 알리는 후기가 많고 확인한 제목 범위에서는 배송 문제 언급이 드러나지 않음"
    ],
-   "notes": "통상판·디럭스판 후기를 분리해 기록. 본문 권한 제한으로 제목과 공개 스니펫 범위 요약.",
-   "total_reactions": 144
-  },
-  {
-   "uid": 46,
-   "name": "승리의 여신: 니케 모더니아 세컨드어펙션 굿스마일",
-   "manufacturer": "GOODSMILE",
-   "series": "NIKKE",
-   "release_date": "2026-08",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
-     "source": "매니아하우스",
-     "type": "shop_review",
-     "count": 94,
      "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/detail.html?product_no=20706&cate_no=1&display_group=11"
+     "count": 51,
+     "source": "매니아하우스 통상판",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C1%EC%9D%B8%EB%8B%B91%EA%B0%9C%EC%B4%9D%ED%8C%90-%EB%B0%95%EC%8A%A4%EB%8D%B0%EB%AF%B8%EC%A7%80-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%ED%86%B5%EC%83%81%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%8F%84%EB%A1%9C%EC%8B%9C-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-mh%ED%8A%B9%EC%A0%84-0868/19773/"
     },
     {
-     "source": "루리웹 피규어 정보 게시판",
-     "type": "community",
-     "count": 1,
      "checked_at": "2026-12-21",
-     "url": "https://bbs.ruliweb.com/news/board/300017/read/2435707"
+     "count": 93,
+     "source": "매니아하우스 디럭스판",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C1%EC%9D%B8%EB%8B%B91%EA%B0%9C%EC%B4%9D%ED%8C%90-%EB%B0%95%EC%8A%A4%EB%8D%B0%EB%AF%B8%EC%A7%80-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%EB%94%94%EB%9F%AD%EC%8A%A4%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%8F%84%EB%A1%9C%EC%8B%9C-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-mh%ED%8A%B9%EC%A0%84-0875/17658/"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 144,
+   "uid": 4
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [
+    "커뮤니티 개인 의견으로 가격 부담을 느끼거나 더 저렴한 경장 버전이 있으면 좋겠다는 반응이 있었음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 모더니아 세컨드어펙션 굿스마일",
+   "notes": "가격 관련 반응은 커뮤니티 글 1건의 댓글 범위라 전체 경향으로 쓰지 않음.",
    "praise": [
     "예쁘다는 평가가 구매 후기 제목에서 반복됨",
     "생각보다 디테일이 많고 표정이 마음에 든다는 평가가 확인됨",
     "커뮤니티에서는 뒷모습의 볼륨감이 인상적이라는 개인 의견이 있었음"
    ],
-   "complaints": [
-    "커뮤니티 개인 의견으로 가격 부담을 느끼거나 더 저렴한 경장 버전이 있으면 좋겠다는 반응이 있었음"
-   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-08",
+   "series": "NIKKE",
    "shipping_seller": [
     "수령 확인 위주의 후기가 많고 확인한 제목 범위에서는 배송 문제 언급이 드러나지 않음"
    ],
-   "notes": "가격 관련 반응은 커뮤니티 글 1건의 댓글 범위라 전체 경향으로 쓰지 않음.",
-   "total_reactions": 95
-  },
-  {
-   "uid": 59,
-   "name": "승리의 여신: 니케 앨리스",
-   "manufacturer": "Flare",
-   "series": "NIKKE",
-   "release_date": "2026-02",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": 4.55,
-   "rating_count": 58,
-   "rating_sources": [
-    {
-     "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "rating": 9.1,
-     "rating_scale": 10,
-     "count": 58,
-     "converted_5": 4.55
-    }
-   ],
-   "rating_label": "4.55 / 5.00 (평가 58건)",
    "sources": [
     {
-     "source": "매니아하우스(재판)",
-     "type": "shop_review",
-     "count": 16,
      "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%ED%95%9C%EA%B5%AD%EA%B3%B5%EC%8B%9D%EC%83%98%ED%94%8C%EB%A6%AC%EB%B7%B0-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EC%95%A8%EB%A6%AC%EC%8A%A4-%EC%9E%AC%ED%8C%90-%ED%94%8C%EB%A0%88%EC%96%B4-0788/19525/?page_6=2"
+     "count": 94,
+     "source": "매니아하우스",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/detail.html?product_no=20706&cate_no=1&display_group=11"
     },
     {
-     "source": "코믹스아트(초판)",
-     "type": "shop_review",
-     "count": 15,
      "checked_at": "2026-12-21",
-     "url": "https://comics-art.co.kr/product/%ED%94%8C%EB%A0%88%EC%96%B4-flare-%EC%8A%B9%EB%A6%AC%EC%9D%98-%EC%97%AC%EC%8B%A0-%EB%8B%88%EC%BC%80-%ED%94%BC%EA%B7%9C%EC%96%B4-%EC%95%A8%EB%A6%AC%EC%8A%A4/103490"
-    },
-    {
-     "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "type": "rating",
-     "count": 58,
-     "checked_at": "2026-12-21",
-     "url": "https://figurememo.com/product/goddess-of-victory-nikke-alice-cerberus-project-flare",
-     "rating": 9.1,
-     "rating_scale": 10
+     "count": 1,
+     "source": "루리웹 피규어 정보 게시판",
+     "type": "community",
+     "url": "https://bbs.ruliweb.com/news/board/300017/read/2435707"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 95,
+   "uid": 46
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [
+    "확인한 제목·별점 수준에서는 뚜렷한 불만이 확인되지 않음"
+   ],
+   "manufacturer": "Flare",
+   "name": "승리의 여신: 니케 앨리스",
+   "notes": "초판(2024)과 재판을 같은 제품으로 합산. 별점은 10점 만점 9.1을 5점 만점으로 환산. 가품 유통 주의 표기가 있어 구매처 확인이 필요하다는 정보가 있음.",
    "praise": [
     "쇼핑몰 후기 제목에서 예쁘다는 반응이 확인됨",
     "해외 컬렉터 별점이 10점 만점에 9.1점으로 높게 집계됨"
    ],
-   "complaints": [
-    "확인한 제목·별점 수준에서는 뚜렷한 불만이 확인되지 않음"
+   "rating_5": 4.55,
+   "rating_count": 58,
+   "rating_label": "4.55 / 5.00 (평가 58건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.55,
+     "count": 58,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
    ],
+   "release_date": "2026-02",
+   "series": "NIKKE",
    "shipping_seller": [
     "후기 다수가 수령 확인형 제목임"
    ],
-   "notes": "초판(2024)과 재판을 같은 제품으로 합산. 별점은 10점 만점 9.1을 5점 만점으로 환산. 가품 유통 주의 표기가 있어 구매처 확인이 필요하다는 정보가 있음.",
-   "total_reactions": 89
-  },
-  {
-   "uid": 11,
-   "name": "승리의 여신: 니케 신데렐라 하비사쿠라",
-   "manufacturer": "Hobby-sakura",
-   "series": "NIKKE",
-   "release_date": "2026-08-31",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
-     "source": "매니아하우스 1/10",
-     "type": "shop_review",
-     "count": 70,
      "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8F%85%EC%A0%90%EC%9C%A0%ED%86%B5%EC%B4%9D%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EC%8B%A0%EB%8D%B0%EB%A0%90%EB%9D%BC-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-0037/22000/"
+     "count": 16,
+     "source": "매니아하우스(재판)",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%ED%95%9C%EA%B5%AD%EA%B3%B5%EC%8B%9D%EC%83%98%ED%94%8C%EB%A6%AC%EB%B7%B0-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EC%95%A8%EB%A6%AC%EC%8A%A4-%EC%9E%AC%ED%8C%90-%ED%94%8C%EB%A0%88%EC%96%B4-0788/19525/?page_6=2"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 15,
+     "source": "코믹스아트(초판)",
+     "type": "shop_review",
+     "url": "https://comics-art.co.kr/product/%ED%94%8C%EB%A0%88%EC%96%B4-flare-%EC%8A%B9%EB%A6%AC%EC%9D%98-%EC%97%AC%EC%8B%A0-%EB%8B%88%EC%BC%80-%ED%94%BC%EA%B7%9C%EC%96%B4-%EC%95%A8%EB%A6%AC%EC%8A%A4/103490"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 58,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/goddess-of-victory-nikke-alice-cerberus-project-flare"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 89,
+   "uid": 59
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "Hobby-sakura",
+   "name": "승리의 여신: 니케 신데렐라 하비사쿠라",
+   "notes": "1/4 쿼터스케일 신데렐라 후기와 분리해 1/10 상품 후기만 사용.",
    "praise": [
     "작은 스케일인데도 조형과 디테일이 부족하지 않다는 평가가 있음",
     "품질이 좋고 예쁘다는 만족 후기가 반복됨"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-08-31",
+   "series": "NIKKE",
    "shipping_seller": [
     "수령 확인 위주의 후기가 많고 확인한 제목 범위에서는 배송 문제 언급이 드러나지 않음"
    ],
-   "notes": "1/4 쿼터스케일 신데렐라 후기와 분리해 1/10 상품 후기만 사용.",
-   "total_reactions": 70
-  },
-  {
-   "uid": 5,
-   "name": "승리의 여신: 니케 라피 레드후드 레드플레이버 ver. 하비사쿠라",
-   "manufacturer": "Hobby-sakura",
-   "series": "NIKKE",
-   "release_date": "2026-09-30",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
-     "source": "매니아하우스 통상판",
-     "type": "shop_review",
-     "count": 21,
      "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/detail.html?product_no=22093&cate_no=0&display_group=0"
-    },
-    {
-     "source": "매니아하우스 디럭스판",
+     "count": 70,
+     "source": "매니아하우스 1/10",
      "type": "shop_review",
-     "count": 39,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/detail.html?product_no=22092&cate_no=47&display_group=1"
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8F%85%EC%A0%90%EC%9C%A0%ED%86%B5%EC%B4%9D%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EC%8B%A0%EB%8D%B0%EB%A0%90%EB%9D%BC-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-0037/22000/"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 70,
+   "uid": 11
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "Hobby-sakura",
+   "name": "승리의 여신: 니케 라피 레드후드 레드플레이버 ver. 하비사쿠라",
+   "notes": "통상판 21건+디럭스판 39건(같은 피규어의 판본 차이). 본문은 대부분 회원 전용이라 제목과 노출된 일부만 확인. 제품 불만 확인되지 않음.",
    "praise": [
     "예쁘다는 반응이 제목에서 반복 확인됨",
     "게임을 아는 구매자가 디테일 표현에 만족했다는 후기 일부 확인"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-09-30",
+   "series": "NIKKE",
    "shipping_seller": [
     "꼼꼼한 포장에 대한 만족 언급",
     "수령 확인 위주의 짧은 후기가 다수"
    ],
-   "notes": "통상판 21건+디럭스판 39건(같은 피규어의 판본 차이). 본문은 대부분 회원 전용이라 제목과 노출된 일부만 확인. 제품 불만 확인되지 않음.",
-   "total_reactions": 60
-  },
-  {
-   "uid": 64,
-   "name": "승리의 여신: 니케 블랑 백묘 ver.",
-   "manufacturer": "GOODSMILE",
-   "series": "NIKKE",
-   "release_date": "2026-08",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
-     "source": "매니아하우스",
-     "type": "shop_review",
-     "count": 57,
      "checked_at": "2026-12-21",
-     "url": null
+     "count": 21,
+     "source": "매니아하우스 통상판",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/detail.html?product_no=22093&cate_no=0&display_group=0"
     },
     {
-     "source": "Toy People 언박싱 리뷰",
-     "type": "community",
-     "count": 1,
      "checked_at": "2026-12-21",
-     "url": "https://www.toy-people.com/en/?p=113457"
+     "count": 39,
+     "source": "매니아하우스 디럭스판",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/detail.html?product_no=22092&cate_no=47&display_group=1"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 60,
+   "uid": 5
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [
+    "머리카락에 미세한 질감이 보인다는 지적이 있으나 전체 인상을 해칠 정도는 아니라는 평가"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 블랑 백묘 ver.",
+   "notes": "매니아하우스 후기 본문은 열람 권한이 없어 제목과 건수만 확인. 상품 URL은 게시 전 재확인 필요해 비워 둠. 국내 후기는 2026-02부터 확인됨.",
    "praise": [
     "두 가지 표정 모두 캐릭터의 활발한 인상을 잘 살렸다는 평가",
     "기모노 의상의 디테일과 전체 실루엣이 좋다는 평가",
     "누아르와 나란히 전시할 때 더 돋보인다는 의견",
     "쇼핑몰 후기 제목에서 예쁘다·만족한다는 반응이 반복됨"
    ],
-   "complaints": [
-    "머리카락에 미세한 질감이 보인다는 지적이 있으나 전체 인상을 해칠 정도는 아니라는 평가"
-   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-08",
+   "series": "NIKKE",
    "shipping_seller": [
     "쇼핑몰 후기 상당수가 제품 평가보다 수령 확인 중심임"
    ],
-   "notes": "매니아하우스 후기 본문은 열람 권한이 없어 제목과 건수만 확인. 상품 URL은 게시 전 재확인 필요해 비워 둠. 국내 후기는 2026-02부터 확인됨.",
-   "total_reactions": 58
-  },
-  {
-   "uid": 47,
-   "name": "승리의 여신: 니케 신데렐라 맥스팩토리",
-   "manufacturer": "Max Factory",
-   "series": "NIKKE",
-   "release_date": "2026-07",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
+     "checked_at": "2026-12-21",
+     "count": 57,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 41,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EC%8B%A0%EB%8D%B0%EB%A0%90%EB%9D%BC-%EB%A7%A5%EC%8A%A4%ED%8C%A9%ED%86%A0%EB%A6%AC-mh%ED%8A%B9%EC%A0%84-4193/20459/?page_6=4"
+     "url": null
     },
     {
-     "source": "루리웹 피규어 리뷰 갤러리",
-     "type": "community",
-     "count": 3,
      "checked_at": "2026-12-21",
-     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30573382?"
+     "count": 1,
+     "source": "Toy People 언박싱 리뷰",
+     "type": "community",
+     "url": "https://www.toy-people.com/en/?p=113457"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 58,
+   "uid": 64
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [
+    "1/7 스케일치고 가격이 높게 느껴진다는 의견이 있었음"
+   ],
+   "manufacturer": "Max Factory",
+   "name": "승리의 여신: 니케 신데렐라 맥스팩토리",
+   "notes": "HobbySearch에서 별점 평가는 확인되지 않음. 실제 발매는 카탈로그 표기보다 늦은 2026-09~10월경 후기가 확인됨.",
    "praise": [
     "실물 사진 기준으로 잘 나왔다는 커뮤니티 반응",
     "큰 무기·방패 파츠가 있어 가격에 납득이 간다는 의견",
     "쇼핑몰 후기 제목에서 예쁘다·좋다는 반응이 반복됨"
    ],
-   "complaints": [
-    "1/7 스케일치고 가격이 높게 느껴진다는 의견이 있었음"
-   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-07",
+   "series": "NIKKE",
    "shipping_seller": [
     "쇼핑몰 후기 일부는 수령 확인 중심임"
    ],
-   "notes": "HobbySearch에서 별점 평가는 확인되지 않음. 실제 발매는 카탈로그 표기보다 늦은 2026-09~10월경 후기가 확인됨.",
-   "total_reactions": 44
-  },
-  {
-   "uid": 66,
-   "name": "승리의 여신: 니케 누아르 흑묘 ver.",
-   "manufacturer": "GOODSMILE",
-   "series": "NIKKE",
-   "release_date": "2025-12",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
+     "checked_at": "2026-12-21",
+     "count": 41,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 38,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%88%84%EC%95%84%EB%A5%B4-%ED%9D%91%EB%AC%98-ver-mh%ED%8A%B9%EC%A0%84-8544/19084/?page_4=2&page_6=2"
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EC%8B%A0%EB%8D%B0%EB%A0%90%EB%9D%BC-%EB%A7%A5%EC%8A%A4%ED%8C%A9%ED%86%A0%EB%A6%AC-mh%ED%8A%B9%EC%A0%84-4193/20459/?page_6=4"
     },
     {
+     "checked_at": "2026-12-21",
+     "count": 3,
      "source": "루리웹 피규어 리뷰 갤러리",
      "type": "community",
-     "count": 2,
-     "checked_at": "2026-12-21",
-     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30572772"
-    },
-    {
-     "source": "루리웹 피규어 리뷰 갤러리",
-     "type": "community",
-     "count": 1,
-     "checked_at": "2026-12-21",
-     "url": "https://bbs.ruliweb.com/best/board/300086/read/30572733?m=hobby&t=now&page=5"
+     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30573382?"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 44,
+   "uid": 47
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [
+    "확인한 글에서 뚜렷한 제품 불만은 없음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 누아르 흑묘 ver.",
+   "notes": "매니아하우스 건수는 확인된 최소치. 루리웹 글은 개인 리뷰로 일반화하지 않음.",
    "praise": [
     "화려한 의상의 디테일이 좋고 피부 표현이 안정적이라는 평가",
     "박스와 베이스가 작아 전시 부담이 적다는 의견",
     "표정 교체가 머리 전체를 바꾸는 방식이라 자연스럽다는 평가",
     "블랑과 함께 두면 더 예쁘다는 쇼핑몰 후기 반응"
    ],
-   "complaints": [
-    "확인한 글에서 뚜렷한 제품 불만은 없음"
-   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2025-12",
+   "series": "NIKKE",
    "shipping_seller": [
     "쇼핑몰 후기 다수가 수령 확인형 제목임"
    ],
-   "notes": "매니아하우스 건수는 확인된 최소치. 루리웹 글은 개인 리뷰로 일반화하지 않음.",
-   "total_reactions": 41
-  },
-  {
-   "uid": 39,
-   "name": "승리의 여신: 니케 마스트 파이레츠하트 아마쿠니",
-   "manufacturer": "AMAKUNI",
-   "series": "NIKKE",
-   "release_date": "2026-09",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
+     "checked_at": "2026-12-21",
+     "count": 38,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 32,
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%88%84%EC%95%84%EB%A5%B4-%ED%9D%91%EB%AC%98-ver-mh%ED%8A%B9%EC%A0%84-8544/19084/?page_4=2&page_6=2"
+    },
+    {
      "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%A7%88%EC%8A%A4%ED%8A%B8-%ED%8C%8C%EC%9D%B4%EB%A0%88%EC%B8%A0%ED%95%98%ED%8A%B8-%EC%95%84%EB%A7%88%EC%BF%A0%EB%8B%88-5938/21306/"
+     "count": 2,
+     "source": "루리웹 피규어 리뷰 갤러리",
+     "type": "community",
+     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30572772"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 1,
+     "source": "루리웹 피규어 리뷰 갤러리",
+     "type": "community",
+     "url": "https://bbs.ruliweb.com/best/board/300086/read/30572733?m=hobby&t=now&page=5"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 41,
+   "uid": 66
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "AMAKUNI",
+   "name": "승리의 여신: 니케 마스트 파이레츠하트 아마쿠니",
+   "notes": "후기 본문은 읽기 권한 제한이 있어 공개 제목과 검색 스니펫 범위에서 요약. 불만 제목은 확인되지 않았으나 본문 전체를 본 것은 아님.",
    "praise": [
     "외형이 예쁘고 조형의 존재감이 강하다는 평가가 반복됨",
     "제조사에 대한 신뢰를 전제로 만족감을 드러낸 후기가 여럿 있음",
     "단순하고 깔끔한 인상이라는 평가도 확인됨"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-09",
+   "series": "NIKKE",
    "shipping_seller": [
     "수령 확인 위주의 후기가 많고 확인한 제목 범위에서는 배송 문제 언급이 드러나지 않음"
    ],
-   "notes": "후기 본문은 읽기 권한 제한이 있어 공개 제목과 검색 스니펫 범위에서 요약. 불만 제목은 확인되지 않았으나 본문 전체를 본 것은 아님.",
-   "total_reactions": 32
-  },
-  {
-   "uid": 41,
-   "name": "승리의 여신: 니케 도로시 노스텔지어 ver.",
-   "manufacturer": "GOODSMILE",
-   "series": "NIKKE",
-   "release_date": "2026-08",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
+     "checked_at": "2026-12-21",
+     "count": 32,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 28,
-     "checked_at": "2026-12-21",
-     "url": "https://www.maniahouse.co.kr/product/detail.html?product_no=21065&cate_no=1&display_group=8"
-    },
-    {
-     "source": "루리웹 피규어 리뷰 갤러리",
-     "type": "community",
-     "count": 1,
-     "checked_at": "2026-12-21",
-     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30573412"
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%A7%88%EC%8A%A4%ED%8A%B8-%ED%8C%8C%EC%9D%B4%EB%A0%88%EC%B8%A0%ED%95%98%ED%8A%B8-%EC%95%84%EB%A7%88%EC%BF%A0%EB%8B%88-5938/21306/"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 32,
+   "uid": 39
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 도로시 노스텔지어 ver.",
+   "notes": "커뮤니티 글 1건은 개인 의견으로만 취급.",
    "praise": [
     "실물이 예쁘다는 평가가 구매 후기에서 확인됨",
     "커뮤니티 실물 글에서는 원화 이미지를 잘 옮겼다는 개인 의견이 있었음"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-08",
+   "series": "NIKKE",
    "shipping_seller": [
     "무사히 받았다는 수령 후기가 확인되며 확인한 범위에서는 배송 문제 언급이 드러나지 않음"
    ],
-   "notes": "커뮤니티 글 1건은 개인 의견으로만 취급.",
-   "total_reactions": 29
-  },
-  {
-   "uid": 22,
-   "name": "승리의 여신: 니케 로산나 시크오션 ver.",
-   "manufacturer": "APEX",
-   "series": "NIKKE",
-   "release_date": "2026-10-31",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": 5.0,
-   "rating_count": 5,
-   "rating_sources": [
-    {
-     "source": "HobbySearch",
-     "rating": 5.0,
-     "rating_scale": 5,
-     "count": 5,
-     "converted_5": 5.0
-    }
-   ],
-   "rating_label": "5.00 / 5.00 (평가 5건)",
    "sources": [
     {
+     "checked_at": "2026-12-21",
+     "count": 28,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 22,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/detail.html?product_no=21669&cate_no=46&display_group=1"
+     "url": "https://www.maniahouse.co.kr/product/detail.html?product_no=21065&cate_no=1&display_group=8"
     },
     {
-     "source": "HobbySearch",
-     "type": "rating",
-     "count": 5,
      "checked_at": "2026-12-21",
-     "url": "https://www.1999.co.jp/eng/11277585",
-     "rating": 5.0,
-     "rating_scale": 5
-    },
-    {
+     "count": 1,
      "source": "루리웹 피규어 리뷰 갤러리",
      "type": "community",
-     "count": 1,
-     "checked_at": "2026-12-21",
-     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30573449"
+     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30573412"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 29,
+   "uid": 41
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "APEX",
+   "name": "승리의 여신: 니케 로산나 시크오션 ver.",
+   "notes": "후기가 대체로 짧아 도색 편차 등 세부 평가는 부족. 제품 불만은 확인되지 않음. 정정 후보: 전고 카탈로그 약 290mm vs 공식 약 22.5cm.",
    "praise": [
     "실물 완성도가 좋다는 반응",
     "피부 질감과 펄 표현 칭찬",
@@ -472,282 +432,321 @@
     "가격 대비 만족도",
     "박스가 작아 보관 부담이 적다는 점"
    ],
-   "complaints": [],
+   "rating_5": 5.0,
+   "rating_count": 5,
+   "rating_label": "5.00 / 5.00 (평가 5건)",
+   "rating_sources": [
+    {
+     "converted_5": 5.0,
+     "count": 5,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "HobbySearch"
+    }
+   ],
+   "release_date": "2026-10-31",
+   "series": "NIKKE",
    "shipping_seller": [
     "국내 후기 다수가 수령 확인 중심이라 배송 불만은 확인되지 않음",
     "매니아하우스에는 박스 데미지 상품이 따로 있어 후기 구분 필요"
    ],
-   "notes": "후기가 대체로 짧아 도색 편차 등 세부 평가는 부족. 제품 불만은 확인되지 않음. 정정 후보: 전고 카탈로그 약 290mm vs 공식 약 22.5cm.",
-   "total_reactions": 28
-  },
-  {
-   "uid": 72,
-   "name": "승리의 여신: 니케 모더니아",
-   "manufacturer": "GOODSMILE",
-   "series": "NIKKE",
-   "release_date": "2026-03",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
+     "checked_at": "2026-12-21",
+     "count": 22,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 27,
+     "url": "https://maniahouse.co.kr/product/detail.html?product_no=21669&cate_no=46&display_group=1"
+    },
+    {
      "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%AA%A8%EB%8D%94%EB%8B%88%EC%95%84-%EA%B5%BF%EC%8A%A4%EB%A7%88%EC%9D%BC-mh%ED%8A%B9%EC%A0%84-3945/18720/"
+     "count": 5,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "HobbySearch",
+     "type": "rating",
+     "url": "https://www.1999.co.jp/eng/11277585"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 1,
+     "source": "루리웹 피규어 리뷰 갤러리",
+     "type": "community",
+     "url": "https://bbs.ruliweb.com/hobby/board/300086/read/30573449"
     }
    ],
-   "praise": [
-    "쇼핑몰 후기 제목에서 만족한다는 반응이 확인됨"
-   ],
+   "status": "adopted",
+   "total_reactions": 28,
+   "uid": 22
+  },
+  {
+   "checked_at": "2026-12-21",
    "complaints": [
     "제목 수준에서는 뚜렷한 불만이 확인되지 않음"
    ],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 모더니아",
+   "notes": "본문 열람 권한이 없어 구체적 요약은 제한적. 세컨드 어펙션 등 별도 제품 반응은 제외.",
+   "praise": [
+    "쇼핑몰 후기 제목에서 만족한다는 반응이 확인됨"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-03",
+   "series": "NIKKE",
    "shipping_seller": [
     "후기 다수가 수령 확인형 제목임"
    ],
-   "notes": "본문 열람 권한이 없어 구체적 요약은 제한적. 세컨드 어펙션 등 별도 제품 반응은 제외.",
-   "total_reactions": 27
-  },
-  {
-   "uid": 108,
-   "name": "승리의 여신: 니케 마스트 로망틱메이드 하비사쿠라",
-   "manufacturer": "Hobby-sakura",
-   "series": "NIKKE",
-   "release_date": "2026-09",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
-     "source": "매니아하우스 통상판",
-     "type": "shop_review",
-     "count": 11,
      "checked_at": "2026-12-21",
-     "url": "https://www.maniahouse.co.kr/product/detail.html?product_no=22304&cate_no=1&display_group=16"
-    },
-    {
-     "source": "매니아하우스 디럭스판",
+     "count": 27,
+     "source": "매니아하우스",
      "type": "shop_review",
-     "count": 6,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%94%94%EB%9F%AD%EC%8A%A4%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%A7%88%EC%8A%A4%ED%8A%B8-%EB%A1%9C%9C%9D%ED%8B%B1%EB%A9%94%EC%9D%B4%EB%93%9C-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-0099/22303/"
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%AA%A8%EB%8D%94%EB%8B%88%EC%95%84-%EA%B5%BF%EC%8A%A4%EB%A7%88%EC%9D%BC-mh%ED%8A%B9%EC%A0%84-3945/18720/"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 27,
+   "uid": 72
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "Hobby-sakura",
+   "name": "승리의 여신: 니케 마스트 로망틱메이드 하비사쿠라",
+   "notes": "통상판·디럭스판 후기 수를 나눠 기록. 본문 권한 제한으로 제목 범위 요약.",
    "praise": [
     "실물이 예쁘게 나왔다는 평가가 통상판과 디럭스판 양쪽에서 확인됨"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-09",
+   "series": "NIKKE",
    "shipping_seller": [
     "수령 확인 위주의 후기가 많고 확인한 제목 범위에서는 배송 문제 언급이 드러나지 않음"
    ],
-   "notes": "통상판·디럭스판 후기 수를 나눠 기록. 본문 권한 제한으로 제목 범위 요약.",
-   "total_reactions": 17
-  },
-  {
-   "uid": 40,
-   "name": "승리의 여신: 니케 퀀시 이스케이프 퀸 굿스마일",
-   "manufacturer": "GOODSMILE",
-   "series": "NIKKE",
-   "release_date": "2026-10",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
-     "source": "매니아하우스",
-     "type": "shop_review",
-     "count": 12,
      "checked_at": "2026-12-21",
-     "url": "https://www.maniahouse.co.kr/product/detail.html?product_no=21267&cate_no=1&display_group=8"
+     "count": 11,
+     "source": "매니아하우스 통상판",
+     "type": "shop_review",
+     "url": "https://www.maniahouse.co.kr/product/detail.html?product_no=22304&cate_no=1&display_group=16"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 6,
+     "source": "매니아하우스 디럭스판",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%94%94%EB%9F%AD%EC%8A%A4%ED%8C%90-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%A7%88%EC%8A%A4%ED%8A%B8-%EB%A1%9C%9C%9D%ED%8B%B1%EB%A9%94%EC%9D%B4%EB%93%9C-%ED%95%98%EB%B9%84%EC%82%AC%EC%BF%A0%EB%9D%BC-0099/22303/"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 17,
+   "uid": 108
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 퀀시 이스케이프 퀸 굿스마일",
+   "notes": "후기 12건(2026-10~11). 본문 회원 전용이라 제목 수준까지만 확인.",
    "praise": [
     "마무리가 깔끔하게 나왔다는 제목의 후기가 있음"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-10",
+   "series": "NIKKE",
    "shipping_seller": [
     "수령·배송 확인 위주의 짧은 후기가 다수"
    ],
-   "notes": "후기 12건(2026-10~11). 본문 회원 전용이라 제목 수준까지만 확인.",
-   "total_reactions": 12
-  },
-  {
-   "uid": 98,
-   "name": "승리의 여신: 니케 라피 클래식 바캉스 ver.",
-   "manufacturer": "GOODSMILE",
-   "series": "NIKKE",
-   "release_date": "2025-06",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
-     "source": "코믹스아트",
-     "type": "shop_review",
-     "count": 4,
      "checked_at": "2026-12-21",
-     "url": "https://m.comics-art.co.kr/article/베스트-후기/20/288799"
-    },
-    {
-     "source": "루리웹 피규어 리뷰 갤러리",
-     "type": "community",
-     "count": 1,
-     "checked_at": "2026-12-21",
-     "url": "https://bbs.ruliweb.com/family/242/board/300086/read/30572188"
-    },
-    {
+     "count": 12,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 5,
-     "checked_at": "2026-12-21",
-     "url": "https://m.maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%9D%BC%ED%94%BC-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%B0%94%EC%BA%A1%EC%8A%A4-ver-%EA%B5%BF%EC%8A%A4%EB%A7%88%EC%9D%98-%EB%9D%BC%ED%94%BC-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%B0%94%EC%BA%A1%EC%8A%A4-ver-%EA%B5%BF%EC%8A%A4%EB%A7%88%EC%9D%BC-mh%ED%8A%B9%EC%A0%84-8173/16955/?page_4=2"
+     "url": "https://www.maniahouse.co.kr/product/detail.html?product_no=21267&cate_no=1&display_group=8"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 12,
+   "uid": 40
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [
+    "베이스와 발이 일체형이라 불편하게 느낄 수 있다는 의견이 있으나, 반대로 단단히 고정돼 좋다는 의견도 있음",
+    "장기적으로 색 바램이 생길 수 있는 소재라는 우려를 적은 후기가 있으나 실제 발생은 없었다고 함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "승리의 여신: 니케 라피 클래식 바캉스 ver.",
+   "notes": "매니아하우스 건수는 확인된 최소치. 색 바램은 개인 후기의 우려로 실제 결함 사례로 단정하지 않음.",
    "praise": [
     "피부 광택 표현과 매끄러운 질감이 좋다는 평가",
     "하체 라인과 전체 비율이 시원하게 잘 나왔다는 평가",
     "게임 속 모습 재현도가 높고 샌들 표현도 좋다는 의견",
     "가격 대비 만족도가 높다는 후기가 있음"
    ],
-   "complaints": [
-    "베이스와 발이 일체형이라 불편하게 느낄 수 있다는 의견이 있으나, 반대로 단단히 고정돼 좋다는 의견도 있음",
-    "장기적으로 색 바램이 생길 수 있는 소재라는 우려를 적은 후기가 있으나 실제 발생은 없었다고 함"
-   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2025-06",
+   "series": "NIKKE",
    "shipping_seller": [
     "완충 포장이 충분해 안전하게 도착했다는 후기가 있음",
     "오래 기다려 받았다는 후기가 있어 입고·배송 대기가 길었던 정황이 있음"
    ],
-   "notes": "매니아하우스 건수는 확인된 최소치. 색 바램은 개인 후기의 우려로 실제 결함 사례로 단정하지 않음.",
-   "total_reactions": 10
-  },
-  {
-   "uid": 35,
-   "name": "승리의 여신: 니케 엠마 오피스테라피 후류",
-   "manufacturer": "FuRyu",
-   "series": "NIKKE",
-   "release_date": "2026-10",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
    "sources": [
     {
+     "checked_at": "2026-12-21",
+     "count": 4,
+     "source": "코믹스아트",
+     "type": "shop_review",
+     "url": "https://m.comics-art.co.kr/article/베스트-후기/20/288799"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 1,
+     "source": "루리웹 피규어 리뷰 갤러리",
+     "type": "community",
+     "url": "https://bbs.ruliweb.com/family/242/board/300086/read/30572188"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 5,
      "source": "매니아하우스",
      "type": "shop_review",
-     "count": 6,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/detail.html?cate_no=0&display_group=0&product_no=21404"
+     "url": "https://m.maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C%EB%8B%A8%EB%8F%85%ED%8A%B9%EC%A0%84-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%EB%9D%BC%ED%94%BC-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%B0%94%EC%BA%A1%EC%8A%A4-ver-%EA%B5%BF%EC%8A%A4%EB%A7%88%EC%9D%98-%EB%9D%BC%ED%94%BC-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%B0%94%EC%BA%A1%EC%8A%A4-ver-%EA%B5%BF%EC%8A%A4%EB%A7%88%EC%9D%BC-mh%ED%8A%B9%EC%A0%84-8173/16955/?page_4=2"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 10,
+   "uid": 98
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "FuRyu",
+   "name": "승리의 여신: 니케 엠마 오피스테라피 후류",
+   "notes": "후기 6건(2026-10~12). 본문이 회원 전용이라 제목 수준까지만 확인 가능해 구체적 경향은 단정할 수 없음.",
    "praise": [
     "품질이 좋다는 제목의 후기가 있음"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-10",
+   "series": "NIKKE",
    "shipping_seller": [
     "수령 확인 위주의 짧은 후기가 다수"
    ],
-   "notes": "후기 6건(2026-10~12). 본문이 회원 전용이라 제목 수준까지만 확인 가능해 구체적 경향은 단정할 수 없음.",
-   "total_reactions": 6
-  },
-  {
-   "uid": 2948,
-   "name": "약사의 혼잣말 마오마오 1/7 G.S. Collection",
-   "manufacturer": "GOODSMILE",
-   "series": "약사의 혼잣말",
-   "release_date": "2025-06",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": 5.0,
-   "rating_count": 4,
-   "rating_sources": [
-    {
-     "source": "1001hobbies",
-     "rating": 5.0,
-     "rating_scale": 5,
-     "count": 4,
-     "converted_5": 5.0
-    }
-   ],
-   "rating_label": "5.00 / 5.00 (평가 4건)",
    "sources": [
     {
-     "source": "UK Anime Network 리뷰",
-     "type": "community",
-     "count": 1,
      "checked_at": "2026-12-21",
-     "url": "https://www.uk-anime.net/toys/The_Apothecary_Diaries_-_Maomao.html"
-    },
-    {
-     "source": "1001hobbies",
-     "type": "rating",
-     "count": 4,
-     "checked_at": "2026-12-21",
-     "url": "https://www.1001hobbies.co.uk/mini-figures/743414-good-smile-company-bm-234811-the-apothecary-diaries-1-7-maomao-18-cm-4580590197121.html",
-     "rating": 5.0,
-     "rating_scale": 5
+     "count": 6,
+     "source": "매니아하우스",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/detail.html?cate_no=0&display_group=0&product_no=21404"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 6,
+   "uid": 35
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [
+    "머리카락과 소매의 접합선이 다소 눈에 띈다는 지적",
+    "치마 하단 무늬가 생략된 점이 아쉽다는 의견",
+    "절구 소품은 고정되지 않아 분실에 주의가 필요하다는 지적"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "약사의 혼잣말 마오마오 1/7 G.S. Collection",
+   "notes": "상세 실물 리뷰 1건 기준 채택. 별도 버전 반응은 제외. 재판이 2027년 예정으로 안내되고 있음.",
    "praise": [
     "무심한 표정과 큰 눈, 주근깨 등 얼굴 조형이 캐릭터답다는 평가",
     "탁자에 앉은 포즈와 절구·공이 소품이 장면 연출을 완성한다는 평가",
     "치마 주름과 소매 주름 등 의상 조형이 섬세하다는 평가",
     "치마가 탁자를 감싸는 구조라 전시 시 안정감이 있다는 의견"
    ],
-   "complaints": [
-    "머리카락과 소매의 접합선이 다소 눈에 띈다는 지적",
-    "치마 하단 무늬가 생략된 점이 아쉽다는 의견",
-    "절구 소품은 고정되지 않아 분실에 주의가 필요하다는 지적"
-   ],
-   "shipping_seller": [],
-   "notes": "상세 실물 리뷰 1건 기준 채택. 별도 버전 반응은 제외. 재판이 2027년 예정으로 안내되고 있음.",
-   "total_reactions": 5
-  },
-  {
-   "uid": 45,
-   "name": "승리의 여신: 니케 홍련 흑영 GNF",
-   "manufacturer": "GNFTOYZ",
-   "series": "NIKKE",
-   "release_date": "2026-10",
-   "status": "adopted",
-   "checked_at": "2026-12-21",
-   "rating_5": null,
-   "rating_count": 0,
-   "rating_sources": [],
-   "rating_label": "별점 없음(텍스트 반응만)",
-   "sources": [
+   "rating_5": 5.0,
+   "rating_count": 4,
+   "rating_label": "5.00 / 5.00 (평가 4건)",
+   "rating_sources": [
     {
-     "source": "매니아하우스",
-     "type": "shop_review",
+     "converted_5": 5.0,
      "count": 4,
-     "checked_at": "2026-12-21",
-     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%ED%8A%B9%EC%A0%84%ED%8F%AC%ED%95%A8-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%ED%99%8D%EB%A0%A8-%ED%9D%91%EC%98%81-gnf-4204/20736/"
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "1001hobbies"
     }
    ],
+   "release_date": "2025-06",
+   "series": "약사의 혼잣말",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-21",
+     "count": 1,
+     "source": "UK Anime Network 리뷰",
+     "type": "community",
+     "url": "https://www.uk-anime.net/toys/The_Apothecary_Diaries_-_Maomao.html"
+    },
+    {
+     "checked_at": "2026-12-21",
+     "count": 4,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "1001hobbies",
+     "type": "rating",
+     "url": "https://www.1001hobbies.co.uk/mini-figures/743414-good-smile-company-bm-234811-the-apothecary-diaries-1-7-maomao-18-cm-4580590197121.html"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 5,
+   "uid": 2948
+  },
+  {
+   "checked_at": "2026-12-21",
+   "complaints": [],
+   "manufacturer": "GNFTOYZ",
+   "name": "승리의 여신: 니케 홍련 흑영 GNF",
+   "notes": "후기 4건으로 채택 기준은 충족하나 내용이 얇아 경향 요약에 한계가 큼. 1/4 스케일 GNF 제품.",
    "praise": [
     "전반적으로 아주 좋다는 제목의 후기 1건"
    ],
-   "complaints": [],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2026-10",
+   "series": "NIKKE",
    "shipping_seller": [
     "나머지는 수령 확인 위주의 짧은 후기"
    ],
-   "notes": "후기 4건으로 채택 기준은 충족하나 내용이 얇아 경향 요약에 한계가 큼. 1/4 스케일 GNF 제품.",
-   "total_reactions": 4
+   "sources": [
+    {
+     "checked_at": "2026-12-21",
+     "count": 4,
+     "source": "매니아하우스",
+     "type": "shop_review",
+     "url": "https://maniahouse.co.kr/product/%EC%9E%85%EA%B3%A0%EC%99%84%EB%A3%8C-%EB%A6%AC%EB%B7%B0%EC%98%81%EC%83%81-%ED%8A%B9%EC%A0%84%ED%8F%AC%ED%95%A8-%EC%8A%B9%EB%A6%AC%EC%9D%98%EC%97%AC%EC%8B%A0%EB%8B%88%EC%BC%80-%ED%99%8D%EB%A0%A8-%ED%9D%91%EC%98%81-gnf-4204/20736/"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 4,
+   "uid": 45
   },
   {
    "checked_at": "2026-12-22",
@@ -1125,6 +1124,162 @@
    "status": "adopted",
    "total_reactions": 40,
    "uid": 100
+  },
+  {
+   "checked_at": "2026-12-24",
+   "complaints": [
+    "머리카락 색이 애니메이션보다 회색빛이 강하게 느껴진다는 의견이 있음",
+    "한쪽 어깨 망토가 등 쪽 홈에 헐겁게 고정돼 움직일 때 떨어질 수 있다는 지적이 있음",
+    "바지 부분의 접합선이 일부 눈에 띈다는 평가가 있음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 2367 장송의 프리렌 프리렌",
+   "notes": "별점은 상세 실물 리뷰 1건의 종합 8.5/10을 5점 만점으로 환산한 값이라 구매자 전체 평균으로 일반화하면 안 됨. 요도바시카메라 5.0 표기는 평가 건수를 확인하지 못해 계산에서 제외함.",
+   "praise": [
+    "표정 파츠와 지팡이·마도서·청월초·여행 가방 등 소품이 많아 장면 재현과 포징의 폭이 넓다는 평가가 있음",
+    "작은 붉은 단추와 귀걸이의 메탈릭 표현까지 도색이 깔끔하다는 평가가 확인됨",
+    "의상 주름과 얼굴 조형이 안정적이고, 귀여운 표정 파츠의 만족도가 높다는 리뷰가 있음"
+   ],
+   "rating_5": 4.25,
+   "rating_count": 1,
+   "rating_label": "4.25 / 5.00 (평가 1건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.25,
+     "count": 1,
+     "rating": 8.5,
+     "rating_scale": 10,
+     "source": "The Otaku Review 실물 리뷰"
+    }
+   ],
+   "release_date": "2024-07",
+   "series": "장송의 프리렌",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-24",
+     "count": 1,
+     "source": "The Otaku Review 실물 리뷰",
+     "type": "review",
+     "url": "https://theotaku.review/figure/18/Frieren-Nendoroid-review/"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 1,
+   "uid": 776
+  },
+  {
+   "checked_at": "2026-12-24",
+   "complaints": [
+    "키메라 인형 외 소품이 적고, 팔 교체 중심이라 포즈 변화의 폭은 좁다는 지적이 있음",
+    "일부 개체에서 의상 자락에 도색 오염이 보였다는 리뷰가 있음",
+    "다른 아냐 피규어와 비교하면 가격이 다소 높게 느껴질 수 있다는 의견이 있음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1902 스파이×패밀리 아냐 포저",
+   "notes": "별점은 MyFigureCollection 8.9/10 평가 323건을 5점 만점으로 환산함. 도색 오염은 리뷰 개체에서 확인된 사례라 전체 제품의 결함으로 단정하지 않음.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 8.9점으로 높게 집계됨",
+    "제복의 세부 디자인과 머리 색상, 눈 표현이 원작 이미지에 가깝다는 실물 리뷰가 있음",
+    "표정이 4종이라 평소보다 전시와 장면 연출의 폭이 넓다는 평가가 확인됨",
+    "팔짱 파츠는 틈 없이 자연스럽게 재현된다는 평가가 있음"
+   ],
+   "rating_5": 4.45,
+   "rating_count": 323,
+   "rating_label": "4.45 / 5.00 (평가 323건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.45,
+     "count": 323,
+     "rating": 8.9,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
+   ],
+   "release_date": "2023-01",
+   "series": "스파이 패밀리",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-24",
+     "count": 323,
+     "rating": 8.9,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/anya-forger-nendoroid-1902"
+    },
+    {
+     "checked_at": "2026-12-24",
+     "count": 1,
+     "source": "일본 실물 리뷰 블로그",
+     "type": "review",
+     "url": "https://hacchaka.net/archives/52092483.html"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 324,
+   "uid": 1429
+  },
+  {
+   "checked_at": "2026-12-24",
+   "complaints": [
+    "확인한 별점 범위에서는 뚜렷한 제품 불만이 확인되지 않음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1528 주술회전 고죠 사토루",
+   "notes": "별점은 MyFigureCollection 9.3/10 평가 484건과 Japan Figure 5.0/5 평가 3건을 건수 가중평균해 4.65/5.00으로 계산함. 요도바시카메라 5.0 표기는 평가 건수를 확인하지 못해 계산에서 제외함. 고전 버전·극장판 버전 등 별도 제품 반응은 제외함.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 9.3점으로 높게 집계됨",
+    "쇼핑몰 구매 평가 3건이 모두 5점 만점으로 확인됨",
+    "안대를 쓴 모습과 벗은 모습을 모두 재현할 수 있어 전시 변화가 크다는 점이 장점으로 언급됨"
+   ],
+   "rating_5": 4.65,
+   "rating_count": 487,
+   "rating_label": "4.65 / 5.00 (평가 487건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.65,
+     "count": 484,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    },
+    {
+     "converted_5": 5.0,
+     "count": 3,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "Japan Figure"
+    }
+   ],
+   "release_date": "2021-07",
+   "series": "주술회전",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-24",
+     "count": 484,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/gojou-satoru-nendoroid-1528"
+    },
+    {
+     "checked_at": "2026-12-24",
+     "count": 3,
+     "rating": 5.0,
+     "rating_scale": 5,
+     "source": "Japan Figure",
+     "type": "shop_review",
+     "url": "https://japan-figure.com/it/products/nendoroid-no-1528-jujutsu-kaisen-satoru-gojo-figure-good-smile-company"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 487,
+   "uid": 1810
   }
- ]
+ ],
+ "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
 }
