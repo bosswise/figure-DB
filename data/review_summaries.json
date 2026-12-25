@@ -1279,6 +1279,133 @@
    "status": "adopted",
    "total_reactions": 487,
    "uid": 1810
+  },
+  {
+   "checked_at": "2026-12-25",
+   "complaints": [
+    "일부 개체에서 도색의 작은 흠과 포징의 까다로움이 지적됨"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1193 귀멸의칼날 카마도탄지로",
+   "notes": "별점은 MyFigureCollection 9.2/10 평가 484건을 5점 만점으로 환산함. 최종선별 버전 등 별도 제품 반응은 제외함.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 9.2점으로 높게 집계됨",
+    "물의 호흡 이펙트 파츠와 일륜도로 명장면 재현 폭이 넓다는 점이 장점으로 언급됨",
+    "조형 완성도에 대한 평가가 특히 높음"
+   ],
+   "rating_5": 4.6,
+   "rating_count": 484,
+   "rating_label": "4.60 / 5.00 (평가 484건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.6,
+     "count": 484,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
+   ],
+   "release_date": "2020-05",
+   "series": "귀멸의 칼날",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-25",
+     "count": 484,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/kamado-tanjirou-nendoroid-1193"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 484,
+   "uid": 465
+  },
+  {
+   "checked_at": "2026-12-25",
+   "complaints": [
+    "확인한 별점 범위에서는 뚜렷한 제품 불만이 확인되지 않음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1948 귀멸의칼날 카마도네즈코 귀화진행시 Ver",
+   "notes": "별점은 MyFigureCollection 9.1/10 평가 55건을 5점 만점으로 환산함. 기본 버전(1194) 반응은 제외함.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 9.1점으로 높게 집계됨",
+    "귀화 진행 시 모습의 박력을 작은 크기로 재현한 점이 장점으로 언급됨"
+   ],
+   "rating_5": 4.55,
+   "rating_count": 55,
+   "rating_label": "4.55 / 5.00 (평가 55건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.55,
+     "count": 55,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
+   ],
+   "release_date": "2023-01",
+   "series": "귀멸의 칼날",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-25",
+     "count": 55,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/kamado-nezuko-nendoroid-1948"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 55,
+   "uid": 1368
+  },
+  {
+   "checked_at": "2026-12-25",
+   "complaints": [
+    "확인한 별점 범위에서는 뚜렷한 제품 불만이 확인되지 않음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 2004 체인소맨 마키마",
+   "notes": "별점은 MyFigureCollection 8.8/10 평가 217건을 5점 만점으로 환산함. 바니 버전 등 별도 제품 반응은 제외함.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 8.8점으로 집계됨",
+    "표정 파츠 3종과 코트·막대사탕 파츠로 캐릭터 인상이 잘 산다는 점이 장점으로 언급됨"
+   ],
+   "rating_5": 4.4,
+   "rating_count": 217,
+   "rating_label": "4.40 / 5.00 (평가 217건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.4,
+     "count": 217,
+     "rating": 8.8,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
+   ],
+   "release_date": "2023-06",
+   "series": "체인소 맨",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-25",
+     "count": 217,
+     "rating": 8.8,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/makima-nendoroid-2004"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 217,
+   "uid": 431
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."

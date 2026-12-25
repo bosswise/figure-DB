@@ -2526,5 +2526,27 @@
    "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/gvFBsPzTZChj5Kabe0Gxq2MHYU63LNQ1.jpg",
    "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1143943/QTrdupV7SYt6m5E13wZik8qRbjMBAUs2.jpg"
   ]
+ },
+ "2981": {
+  "registered_at": "2026-12-25",
+  "candidate_id": "b0d204d2fa0490af",
+  "source_url": "https://www.goodsmile.com/en/product/1148105/figma+Hiroshi+Nohara",
+  "attribution": "출처: Good Smile Company 공식 제품 페이지",
+  "images": [
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/UQNZuAi0fL6eHPvtsG3RpFknDbmxV2aM.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/FYnDGwNiUvy2JSufLHkj4KVQpzThCtMR.jpg",
+   "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1148105/u2wWer6bym3BT7Lqk91GvAiEcFgQjVxa.jpg"
+  ]
+ },
+ "2982": {
+  "registered_at": "2026-12-25",
+  "candidate_id": "53b05f84e2ff672d",
+  "source_url": "https://www.medicos-e.net/gallery/re%e2%96%bcdress-%e7%be%8e%e9%81%8a%e3%83%bb%e3%82%a8%e3%83%bc%e3%83%87%e3%83%ab%e3%83%95%e3%82%a7%e3%83%ab%e3%83%88-1-4-%e3%82%b9%e3%82%a4%e3%83%bc%e3%83%88%e3%83%87%e3%83%93%e3%83%abver-%e3%80%90/",
+  "attribution": "출처: MEDICOS ENTERTAINMENT 공식 제품 페이지",
+  "images": [
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/miyu_sRGB_01-1-768x1024.jpg",
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/miyu_sRGB_02-1-1024x768.jpg",
+   "https://www.medicos-e.net/wp-content/uploads/2026/12/miyu_sRGB_03-1-1024x768.jpg"
+  ]
  }
 }
