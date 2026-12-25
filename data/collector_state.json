@@ -154,6 +154,56 @@
    "candidate_id": "b0d204d2fa0490af",
    "first_seen_at": "2026-12-24T03:27:24.419292+00:00",
    "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1144802/Nendoroid+Haru+Urara": {
+   "candidate_id": "3eec484eea0587e2",
+   "first_seen_at": "2026-12-25T06:25:41.492377+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1145326/Nendoroid+Tanya+Degurechaff+Battle+Outfit+Ver.": {
+   "candidate_id": "58c39a5eec0e1164",
+   "first_seen_at": "2026-12-25T06:25:44.692404+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1145331/Nendoroid+Rei": {
+   "candidate_id": "762cc9bc3ca2e39c",
+   "first_seen_at": "2026-12-25T06:25:47.534975+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1145722/Nendoroid+Maomao+Season+3+Standard+Outfit+Ver.": {
+   "candidate_id": "56a6c74fc5d79873",
+   "first_seen_at": "2026-12-25T06:25:50.175341+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1148485/Nendoroid+Maomao+Garden+Party+Ver.+Basic+": {
+   "candidate_id": "46c558ce6563ad79",
+   "first_seen_at": "2026-12-25T06:25:53.278443+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1144958/POP+UP+PARADE+SP+Kirby+Dragoon": {
+   "candidate_id": "d6618d779a9c7259",
+   "first_seen_at": "2026-12-25T06:25:56.403099+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1142295/POP+UP+PARADE+Tomoe+L+Size": {
+   "candidate_id": "98d3ba682688a283",
+   "first_seen_at": "2026-12-25T06:25:59.392457+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1144963/POP+UP+PARADE+Swacchao+Satone+L+Size": {
+   "candidate_id": "0a620447c82f9ae2",
+   "first_seen_at": "2026-12-25T06:26:02.558398+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1146926/Nendoroid+Plus+Hatsune+Miku+Rubber+Charm": {
+   "candidate_id": "1abeda4594c3d664",
+   "first_seen_at": "2026-12-25T06:26:04.980709+00:00",
+   "verdict": "new"
+  },
+  "https://www.goodsmile.com/en/product/1146927/Nendoroid+Plus+Rei+Ayanami+Rubber+Charm": {
+   "candidate_id": "8c297be6e90553b2",
+   "first_seen_at": "2026-12-25T06:26:08.410032+00:00",
+   "verdict": "new"
   }
  },
  "apex": {
@@ -247,6 +297,11 @@
   "https://alter-web.jp/products/596/": {
    "candidate_id": "a1c9d1034915fa05",
    "first_seen_at": "2026-12-15T15:05:47.407854+00:00",
+   "verdict": "new"
+  },
+  "https://alter-web.jp/products/668/": {
+   "candidate_id": "bfbda4a910d85fb8",
+   "first_seen_at": "2026-12-25T06:26:21.298611+00:00",
    "verdict": "new"
   }
  },
