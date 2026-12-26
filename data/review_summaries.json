@@ -1406,6 +1406,163 @@
    "status": "adopted",
    "total_reactions": 217,
    "uid": 431
+  },
+  {
+   "uid": 1180,
+   "name": "넨도로이드 1434 카구야님은고백받고싶어 후지와라치카",
+   "series": "카구야 님은 고백받고 싶어",
+   "manufacturer": "toy tec(Toytec)",
+   "release_date": "2021-03",
+   "status": "adopted",
+   "checked_at": "2026-12-26",
+   "rating_5": 3.85,
+   "rating_count": 198,
+   "rating_label": "3.85 / 5.00 (평가 198건)",
+   "total_reactions": 198,
+   "rating_sources": [
+    {
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "rating": 7.7,
+     "rating_scale": 10,
+     "count": 198,
+     "converted_5": 3.85
+    }
+   ],
+   "praise": [
+    "탐정 모자와 대사 플레이트 등 장면 연출용 소품이 많아 팬 소장 가치가 있다는 반응",
+    "표정 파츠와 캐릭터 특유의 밝은 인상을 살린 구성이 긍정적으로 언급됨"
+   ],
+   "complaints": [
+    "구성품이 단순하다는 지적",
+    "얼굴 교체 때 뒷머리가 쉽게 분리되고 목 조인트 결합이 약하다는 지적"
+   ],
+   "shipping_seller": [
+    "발매 연기 불만과 가품 유통 경고는 제품 평가와 분리함"
+   ],
+   "notes": "별점은 MyFigureCollection 7.7/10 평가 198건을 5점 만점으로 환산함. 표본 1건인 쇼핑몰 평점은 제외함.",
+   "sources": [
+    {
+     "type": "rating",
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "url": "https://figurememo.com/product/fujiwara-chika-nendoroid-1434",
+     "rating": 7.7,
+     "rating_scale": 10,
+     "count": 198,
+     "checked_at": "2026-12-26"
+    },
+    {
+     "type": "reaction",
+     "source": "국내 개봉 후기",
+     "url": "https://duckuzine.tistory.com/category/%EB%84%A8%EB%8F%84%EB%A1%9C%EC%9D%B4%EB%93%9C/%EA%B8%B0%ED%83%80%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98",
+     "checked_at": "2026-12-26"
+    },
+    {
+     "type": "reaction",
+     "source": "PlayAsia 상품 페이지",
+     "url": "https://www.play-asia.com/ja/nendoroid-no-1434-kaguya-sama-love-is-war-chika-fujiwara/13/70dojp",
+     "checked_at": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "uid": 1625,
+   "name": "넨도로이드 1541 귀멸의칼날 렌고쿠쿄쥬로",
+   "series": "귀멸의 칼날",
+   "manufacturer": "GOODSMILE컴퍼니",
+   "release_date": "2021-08",
+   "status": "adopted",
+   "checked_at": "2026-12-26",
+   "rating_5": 4.65,
+   "rating_count": 341,
+   "rating_label": "4.65 / 5.00 (평가 341건)",
+   "total_reactions": 341,
+   "rating_sources": [
+    {
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "rating": 9.3,
+     "rating_scale": 10,
+     "count": 341,
+     "converted_5": 4.65
+    }
+   ],
+   "praise": [
+    "넨도로이드다운 품질과 만족도를 긍정적으로 평가한 구매 반응",
+    "포즈와 액세서리가 풍부해 보유 넨도로이드 중에서도 만족도가 높다는 경향"
+   ],
+   "complaints": [
+    "확인한 범위에서는 조형·도색·결합 불량을 반복적으로 지적한 자료가 확인되지 않음"
+   ],
+   "shipping_seller": [
+    "가품 유통 경고는 구매처 문제로 분리함"
+   ],
+   "notes": "별점은 MyFigureCollection 9.3/10 평가 341건을 5점 만점으로 환산함. 본문과 점수가 맞지 않는 표본 1건 쇼핑몰 평점은 제외함.",
+   "sources": [
+    {
+     "type": "rating",
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "url": "https://figurememo.com/product/rengoku-kyoujurou-nendoroid-1541",
+     "rating": 9.3,
+     "rating_scale": 10,
+     "count": 341,
+     "checked_at": "2026-12-26"
+    },
+    {
+     "type": "reaction",
+     "source": "PlayAsia 상품 페이지",
+     "url": "https://www.play-asia.com/de/nendoroid-no-1541-demon-slayer-kimetsu-no-yaiba-kyojuro-rengoku-/13/70eplv",
+     "checked_at": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "uid": 1728,
+   "name": "넨도로이드 903 유루캠 카가미하라나데시코",
+   "series": "유루캠△",
+   "manufacturer": "Max Factory",
+   "release_date": "2018-11",
+   "status": "adopted",
+   "checked_at": "2026-12-26",
+   "rating_5": 4.65,
+   "rating_count": 427,
+   "rating_label": "4.65 / 5.00 (평가 427건)",
+   "total_reactions": 427,
+   "rating_sources": [
+    {
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "rating": 9.3,
+     "rating_scale": 10,
+     "count": 427,
+     "converted_5": 4.65
+    }
+   ],
+   "praise": [
+    "표정 3종, 캠핑 음식·조리 소품, 모자를 벗은 머리 파츠, 앉은 하체 등 구성품이 풍부해 연출 폭이 넓다는 평가",
+    "제품 만족도가 매우 높다는 구매 후기"
+   ],
+   "complaints": [
+    "양갈래 머리 파츠 연결부가 가늘어 자주 교체하면 파손이 걱정된다는 지적"
+   ],
+   "shipping_seller": [
+    "가품 유통 경고는 판매처 문제로 분리함"
+   ],
+   "notes": "별점은 MyFigureCollection 9.3/10 평가 427건을 5점 만점으로 환산함. 본문과 점수가 맞지 않는 표본 1건 쇼핑몰 평점은 제외함.",
+   "sources": [
+    {
+     "type": "rating",
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "url": "https://figurememo.com/product/kagamihara-nadeshiko-nendoroid-903",
+     "rating": 9.3,
+     "rating_scale": 10,
+     "count": 427,
+     "checked_at": "2026-12-26"
+    },
+    {
+     "type": "reaction",
+     "source": "PlayAsia 상품 페이지",
+     "url": "https://www.play-asia.com/ko/nendoroid-no-903-laid-back-camp-nadeshiko-kagamihara-re-run/13/70bz1d",
+     "checked_at": "2026-12-26"
+    }
+   ]
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
