@@ -1408,161 +1408,279 @@
    "uid": 431
   },
   {
-   "uid": 1180,
-   "name": "넨도로이드 1434 카구야님은고백받고싶어 후지와라치카",
-   "series": "카구야 님은 고백받고 싶어",
-   "manufacturer": "toy tec(Toytec)",
-   "release_date": "2021-03",
-   "status": "adopted",
    "checked_at": "2026-12-26",
-   "rating_5": 3.85,
-   "rating_count": 198,
-   "rating_label": "3.85 / 5.00 (평가 198건)",
-   "total_reactions": 198,
-   "rating_sources": [
-    {
-     "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "rating": 7.7,
-     "rating_scale": 10,
-     "count": 198,
-     "converted_5": 3.85
-    }
-   ],
-   "praise": [
-    "탐정 모자와 대사 플레이트 등 장면 연출용 소품이 많아 팬 소장 가치가 있다는 반응",
-    "표정 파츠와 캐릭터 특유의 밝은 인상을 살린 구성이 긍정적으로 언급됨"
-   ],
    "complaints": [
     "구성품이 단순하다는 지적",
     "얼굴 교체 때 뒷머리가 쉽게 분리되고 목 조인트 결합이 약하다는 지적"
    ],
+   "manufacturer": "toy tec(Toytec)",
+   "name": "넨도로이드 1434 카구야님은고백받고싶어 후지와라치카",
+   "notes": "별점은 MyFigureCollection 7.7/10 평가 198건을 5점 만점으로 환산함. 표본 1건인 쇼핑몰 평점은 제외함.",
+   "praise": [
+    "탐정 모자와 대사 플레이트 등 장면 연출용 소품이 많아 팬 소장 가치가 있다는 반응",
+    "표정 파츠와 캐릭터 특유의 밝은 인상을 살린 구성이 긍정적으로 언급됨"
+   ],
+   "rating_5": 3.85,
+   "rating_count": 198,
+   "rating_label": "3.85 / 5.00 (평가 198건)",
+   "rating_sources": [
+    {
+     "converted_5": 3.85,
+     "count": 198,
+     "rating": 7.7,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
+   ],
+   "release_date": "2021-03",
+   "series": "카구야 님은 고백받고 싶어",
    "shipping_seller": [
     "발매 연기 불만과 가품 유통 경고는 제품 평가와 분리함"
    ],
-   "notes": "별점은 MyFigureCollection 7.7/10 평가 198건을 5점 만점으로 환산함. 표본 1건인 쇼핑몰 평점은 제외함.",
    "sources": [
     {
-     "type": "rating",
-     "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "url": "https://figurememo.com/product/fujiwara-chika-nendoroid-1434",
+     "checked_at": "2026-12-26",
+     "count": 198,
      "rating": 7.7,
      "rating_scale": 10,
-     "count": 198,
-     "checked_at": "2026-12-26"
-    },
-    {
-     "type": "reaction",
-     "source": "국내 개봉 후기",
-     "url": "https://duckuzine.tistory.com/category/%EB%84%A8%EB%8F%84%EB%A1%9C%EC%9D%B4%EB%93%9C/%EA%B8%B0%ED%83%80%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98",
-     "checked_at": "2026-12-26"
-    },
-    {
-     "type": "reaction",
-     "source": "PlayAsia 상품 페이지",
-     "url": "https://www.play-asia.com/ja/nendoroid-no-1434-kaguya-sama-love-is-war-chika-fujiwara/13/70dojp",
-     "checked_at": "2026-12-26"
-    }
-   ]
-  },
-  {
-   "uid": 1625,
-   "name": "넨도로이드 1541 귀멸의칼날 렌고쿠쿄쥬로",
-   "series": "귀멸의 칼날",
-   "manufacturer": "GOODSMILE컴퍼니",
-   "release_date": "2021-08",
-   "status": "adopted",
-   "checked_at": "2026-12-26",
-   "rating_5": 4.65,
-   "rating_count": 341,
-   "rating_label": "4.65 / 5.00 (평가 341건)",
-   "total_reactions": 341,
-   "rating_sources": [
-    {
      "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "rating": 9.3,
-     "rating_scale": 10,
-     "count": 341,
-     "converted_5": 4.65
+     "type": "rating",
+     "url": "https://figurememo.com/product/fujiwara-chika-nendoroid-1434"
+    },
+    {
+     "checked_at": "2026-12-26",
+     "source": "국내 개봉 후기",
+     "type": "reaction",
+     "url": "https://duckuzine.tistory.com/category/%EB%84%A8%EB%8F%84%EB%A1%9C%EC%9D%B4%EB%93%9C/%EA%B8%B0%ED%83%80%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98"
+    },
+    {
+     "checked_at": "2026-12-26",
+     "source": "PlayAsia 상품 페이지",
+     "type": "reaction",
+     "url": "https://www.play-asia.com/ja/nendoroid-no-1434-kaguya-sama-love-is-war-chika-fujiwara/13/70dojp"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 198,
+   "uid": 1180
+  },
+  {
+   "checked_at": "2026-12-26",
+   "complaints": [
+    "확인한 범위에서는 조형·도색·결합 불량을 반복적으로 지적한 자료가 확인되지 않음"
+   ],
+   "manufacturer": "GOODSMILE컴퍼니",
+   "name": "넨도로이드 1541 귀멸의칼날 렌고쿠쿄쥬로",
+   "notes": "별점은 MyFigureCollection 9.3/10 평가 341건을 5점 만점으로 환산함. 본문과 점수가 맞지 않는 표본 1건 쇼핑몰 평점은 제외함.",
    "praise": [
     "넨도로이드다운 품질과 만족도를 긍정적으로 평가한 구매 반응",
     "포즈와 액세서리가 풍부해 보유 넨도로이드 중에서도 만족도가 높다는 경향"
    ],
-   "complaints": [
-    "확인한 범위에서는 조형·도색·결합 불량을 반복적으로 지적한 자료가 확인되지 않음"
+   "rating_5": 4.65,
+   "rating_count": 341,
+   "rating_label": "4.65 / 5.00 (평가 341건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.65,
+     "count": 341,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
    ],
+   "release_date": "2021-08",
+   "series": "귀멸의 칼날",
    "shipping_seller": [
     "가품 유통 경고는 구매처 문제로 분리함"
    ],
-   "notes": "별점은 MyFigureCollection 9.3/10 평가 341건을 5점 만점으로 환산함. 본문과 점수가 맞지 않는 표본 1건 쇼핑몰 평점은 제외함.",
    "sources": [
     {
-     "type": "rating",
-     "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "url": "https://figurememo.com/product/rengoku-kyoujurou-nendoroid-1541",
+     "checked_at": "2026-12-26",
+     "count": 341,
      "rating": 9.3,
      "rating_scale": 10,
-     "count": 341,
-     "checked_at": "2026-12-26"
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/rengoku-kyoujurou-nendoroid-1541"
     },
     {
-     "type": "reaction",
+     "checked_at": "2026-12-26",
      "source": "PlayAsia 상품 페이지",
-     "url": "https://www.play-asia.com/de/nendoroid-no-1541-demon-slayer-kimetsu-no-yaiba-kyojuro-rengoku-/13/70eplv",
-     "checked_at": "2026-12-26"
-    }
-   ]
-  },
-  {
-   "uid": 1728,
-   "name": "넨도로이드 903 유루캠 카가미하라나데시코",
-   "series": "유루캠△",
-   "manufacturer": "Max Factory",
-   "release_date": "2018-11",
-   "status": "adopted",
-   "checked_at": "2026-12-26",
-   "rating_5": 4.65,
-   "rating_count": 427,
-   "rating_label": "4.65 / 5.00 (평가 427건)",
-   "total_reactions": 427,
-   "rating_sources": [
-    {
-     "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "rating": 9.3,
-     "rating_scale": 10,
-     "count": 427,
-     "converted_5": 4.65
+     "type": "reaction",
+     "url": "https://www.play-asia.com/de/nendoroid-no-1541-demon-slayer-kimetsu-no-yaiba-kyojuro-rengoku-/13/70eplv"
     }
    ],
+   "status": "adopted",
+   "total_reactions": 341,
+   "uid": 1625
+  },
+  {
+   "checked_at": "2026-12-26",
+   "complaints": [
+    "양갈래 머리 파츠 연결부가 가늘어 자주 교체하면 파손이 걱정된다는 지적"
+   ],
+   "manufacturer": "Max Factory",
+   "name": "넨도로이드 903 유루캠 카가미하라나데시코",
+   "notes": "별점은 MyFigureCollection 9.3/10 평가 427건을 5점 만점으로 환산함. 본문과 점수가 맞지 않는 표본 1건 쇼핑몰 평점은 제외함.",
    "praise": [
     "표정 3종, 캠핑 음식·조리 소품, 모자를 벗은 머리 파츠, 앉은 하체 등 구성품이 풍부해 연출 폭이 넓다는 평가",
     "제품 만족도가 매우 높다는 구매 후기"
    ],
-   "complaints": [
-    "양갈래 머리 파츠 연결부가 가늘어 자주 교체하면 파손이 걱정된다는 지적"
+   "rating_5": 4.65,
+   "rating_count": 427,
+   "rating_label": "4.65 / 5.00 (평가 427건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.65,
+     "count": 427,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
    ],
+   "release_date": "2018-11",
+   "series": "유루캠△",
    "shipping_seller": [
     "가품 유통 경고는 판매처 문제로 분리함"
    ],
-   "notes": "별점은 MyFigureCollection 9.3/10 평가 427건을 5점 만점으로 환산함. 본문과 점수가 맞지 않는 표본 1건 쇼핑몰 평점은 제외함.",
    "sources": [
     {
-     "type": "rating",
-     "source": "MyFigureCollection(FigureMemo 경유 표기)",
-     "url": "https://figurememo.com/product/kagamihara-nadeshiko-nendoroid-903",
+     "checked_at": "2026-12-26",
+     "count": 427,
      "rating": 9.3,
      "rating_scale": 10,
-     "count": 427,
-     "checked_at": "2026-12-26"
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/kagamihara-nadeshiko-nendoroid-903"
     },
     {
-     "type": "reaction",
+     "checked_at": "2026-12-26",
      "source": "PlayAsia 상품 페이지",
-     "url": "https://www.play-asia.com/ko/nendoroid-no-903-laid-back-camp-nadeshiko-kagamihara-re-run/13/70bz1d",
-     "checked_at": "2026-12-26"
+     "type": "reaction",
+     "url": "https://www.play-asia.com/ko/nendoroid-no-903-laid-back-camp-nadeshiko-kagamihara-re-run/13/70bz1d"
     }
-   ]
+   ],
+   "status": "adopted",
+   "total_reactions": 427,
+   "uid": 1728
+  },
+  {
+   "checked_at": "2026-12-27",
+   "complaints": [
+    "확인한 별점 범위에서는 뚜렷한 제품 불만이 확인되지 않음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1361 귀멸의칼날 하시비라이노스케",
+   "notes": "별점은 MyFigureCollection 9.2/10 평가 315건을 5점 만점으로 환산함. 같은 제품의 중복 카탈로그 행 uid 656은 별도 반응으로 세지 않음.",
+   "praise": [
+    "해외 컬렉터 평점이 10점 만점에 9.2점으로 높게 집계됨",
+    "626명의 컬렉터가 소장 희망 목록에 올린 것으로 집계돼 수요가 꾸준한 제품으로 보임"
+   ],
+   "rating_5": 4.6,
+   "rating_count": 315,
+   "rating_label": "4.60 / 5.00 (평가 315건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.6,
+     "count": 315,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)"
+    }
+   ],
+   "release_date": "2020-11",
+   "series": "귀멸의 칼날",
+   "shipping_seller": [
+    "가품 유통 경고는 제품 평가와 분리함"
+   ],
+   "sources": [
+    {
+     "checked_at": "2026-12-27",
+     "count": 315,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection(FigureMemo 경유 표기)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/hashibira-inosuke-nendoroid-1361"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 315,
+   "uid": 1792
+  },
+  {
+   "checked_at": "2026-12-27",
+   "complaints": [
+    "긴 머리가 포즈와 스탠드 결합을 방해하고, 팔 파츠를 끼우려면 머리를 분리해야 할 만큼 교체가 어렵다는 지적",
+    "거울 소품이 손에 잘 들어가지 않고 가볍게 건드려도 떨어질 수 있다는 지적"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1935 그비스크돌은사랑을한다 키타가와마린",
+   "notes": "공개 리뷰 1건만 확인해 전체 경향으로 일반화하지 않음. 해당 개인 리뷰의 총점은 7/10, 도색 10/10, 포징 4/10, 구성품·표정 9/10이었으나 표본 1건이라 집계 별점에는 넣지 않음.",
+   "praise": [
+    "도색 흠이 눈에 띄지 않고 머리카락 그라데이션이 잘 표현됐다는 평가",
+    "오므라이스·게임 상자·거울·바디필로 등 캐릭터에 맞는 소품과 표정 파츠가 많아 명장면 연출 폭이 넓다는 평가",
+    "천으로 만든 바디필로와 게임 상자 그림 재현 같은 작은 디테일이 좋게 언급됨"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2023-03",
+   "series": "그 비스크 돌은 사랑을 한다",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-27",
+     "count": 1,
+     "source": "MyFigureCollection 공개 리뷰",
+     "type": "reaction",
+     "url": "https://myfigurecollection.net/blogpost/58281"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 1,
+   "uid": 448
+  },
+  {
+   "checked_at": "2026-12-27",
+   "complaints": [
+    "지팡이를 잡는 손 파츠가 팔에 잘 고정되지 않거나 지팡이 그립이 느슨해 포즈 조정 중 빠지기 쉽다는 지적",
+    "모자가 머리 위에 얹힌 수준이라 단단히 고정되지 않는다는 지적"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 725 이멋진세계에축복을 메구밍 코노스바 2차",
+   "notes": "공개 리뷰 2건만 확인해 전체 경향으로 일반화하지 않음. 한 리뷰는 굿스마일 특전 베이스 포함 구성을 다뤘고, 특전 베이스에 별도 스탠드가 없는 점은 사소한 아쉬움으로만 언급됨. 집계 별점은 확인하지 못해 점수를 만들지 않음.",
+   "praise": [
+    "품질·디테일·구성이 좋고 애니메이션 이미지와 잘 맞는다는 평가",
+    "표정·모자·망토·지팡이·폭렬 이펙트 등 부속품과 포징 선택지가 많아 전시와 놀이 가치가 높다는 평가"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2017-09",
+   "series": "이 멋진 세계에 축복을!",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-27",
+     "count": 1,
+     "source": "MyFigureCollection 공개 리뷰",
+     "type": "reaction",
+     "url": "https://myfigurecollection.net/blogpost/34658"
+    },
+    {
+     "checked_at": "2026-12-27",
+     "count": 1,
+     "source": "DoubleSama 공개 리뷰",
+     "type": "reaction",
+     "url": "https://doublesama.com/megumin-nendoroid/"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 2,
+   "uid": 1445
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
