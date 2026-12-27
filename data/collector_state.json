@@ -266,6 +266,11 @@
    "candidate_id": "8b24f37d9482e117",
    "first_seen_at": "2026-12-20T18:35:48.046470+00:00",
    "verdict": "new"
+  },
+  "https://apex-toys.com/product/apex-toys/apextoys-my2w0vgr": {
+   "candidate_id": "303debb1c16d75cc",
+   "first_seen_at": "2026-12-27T13:37:26.678346+00:00",
+   "verdict": "new"
   }
  },
  "alter": {
