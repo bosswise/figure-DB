@@ -1681,6 +1681,128 @@
    "status": "adopted",
    "total_reactions": 2,
    "uid": 1445
+  },
+  {
+   "checked_at": "2026-12-28",
+   "complaints": [
+    "개별 리뷰 본문을 확인하지 못해 구체적인 불만 경향은 확인되지 않음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1901 스파이X패밀리 로이드포저",
+   "notes": "요르 포저보다 로이드 포저 쪽이 상품 일치와 평점·리뷰 수를 확인하기 쉬워 로이드를 선택함. Animemerchde 페이지는 넨도로이드 No.1901 로이드 포저 상품이며 평점 5, 리뷰 9건으로 표기됨. 개별 리뷰 본문은 페이지에서 확인하지 못해 칭찬·불만 경향은 수치 중심으로만 적고 일반화하지 않음.",
+   "praise": [
+    "확인한 쇼핑몰 평점에서 리뷰 9건 기준 만점에 가까운 높은 평가가 집계됨"
+   ],
+   "rating_5": 5.0,
+   "rating_count": 9,
+   "rating_label": "5.00 / 5.00 (평가 9건)",
+   "rating_sources": [
+    {
+     "converted_5": 5.0,
+     "count": 9,
+     "rating": 5,
+     "rating_scale": 5,
+     "source": "Animemerchde 상품 평점"
+    }
+   ],
+   "release_date": "2022-11",
+   "series": "스파이 패밀리",
+   "shipping_seller": [
+    "중고 상품 안내에 박스·상품의 경미한 손상 가능성과 반품·교환 불가 조건이 적혀 있어 구매 전 상태 확인이 필요함"
+   ],
+   "sources": [
+    {
+     "checked_at": "2026-12-28",
+     "count": 9,
+     "rating": 5,
+     "rating_scale": 5,
+     "source": "Animemerchde 상품 평점",
+     "type": "rating",
+     "url": "https://www.animemerchde.com/product/nendoroid-no-1901-lloyd-forger-spyxfamily/"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 9,
+   "uid": 1428
+  },
+  {
+   "checked_at": "2026-12-28",
+   "complaints": [
+    "약 10cm 크기라 처음 구매하는 사람은 실제 크기가 작게 느껴질 수 있다는 지적",
+    "균형을 잡으려면 전용 스탠드가 필요하다는 지적"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1479 주술회전 이타도리유우지",
+   "notes": "시트에 같은 넨도로이드 1479 행이 uid 1788과 1859로 중복되어 있어 낮은 uid인 1788을 사용함. 사멸회유 Ver. 등 별도 제품 반응은 섞지 않음. 집계 별점은 상품 일치와 건수를 충분히 확정하지 못해 점수를 만들지 않고 텍스트 반응만 사용함.",
+   "praise": [
+    "표정 파츠 3종, 스쿠나 손가락, 전투 이펙트 등 크기 대비 파츠 구성이 풍부하다는 평가",
+    "경정권 이펙트는 빛나지 않지만 홈 조형으로 유령불처럼 보이는 연출이 가능하다는 평가",
+    "프라이즈 피규어와 달리 포징해 전시할 수 있다는 점이 장점으로 언급됨"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2021-03",
+   "series": "주술회전",
+   "shipping_seller": [
+    "수입 상품 리스팅은 판매자, 미개봉 상태, 정확한 1479 박스인지 확인이 필요하다는 안내가 있음"
+   ],
+   "sources": [
+    {
+     "checked_at": "2026-12-28",
+     "count": 1,
+     "source": "The Find Store 공개 리뷰",
+     "type": "reaction",
+     "url": "https://thefindstore.store/finds/nendoroid-yuji-itadori-1479/"
+    },
+    {
+     "checked_at": "2026-12-28",
+     "count": 1,
+     "source": "Siliconera 추천 기사",
+     "type": "reaction",
+     "url": "https://www.siliconera.com/best-jujutsu-kaisen-nendoroids/"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 2,
+   "uid": 1788
+  },
+  {
+   "checked_at": "2026-12-28",
+   "complaints": [
+    "코트 부분 몰드라인이 거슬린다는 지적",
+    "앞머리 음영이 부족하다는 지적",
+    "칼집을 단단히 잡지 못하는 점이 아쉽다는 지적"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1334 귀멸의칼날 아가츠마젠이츠",
+   "notes": "시트에 같은 넨도로이드 1334 행이 uid 464와 1694로 중복되어 있어 낮은 uid인 464를 사용함. MyFigureCollection 공개 리뷰 1건의 항목별 점수는 집계 별점이 아니므로 별점으로 환산하지 않음. 요도바시 표기는 평가 건수를 확정하지 못해 별점 계산에서 제외함.",
+   "praise": [
+    "캐릭터 디자인과 색감이 뛰어나고 SD 비율에서 더 귀엽게 느껴진다는 평가",
+    "특유의 머리 조형과 머리끝 하이라이트 도색이 좋다는 평가",
+    "표정 파츠 4종, 번개 이펙트, 다리·팔 파츠가 많아 구성이 풍부하고 가치가 높다는 평가",
+    "츄타로를 머리 위에 얹어 전시할 수 있는 연출이 언급됨"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2020-10",
+   "series": "귀멸의 칼날",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-28",
+     "count": 1,
+     "source": "MyFigureCollection 공개 리뷰",
+     "type": "reaction",
+     "url": "https://myfigurecollection.net/blogpost/47005"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 1,
+   "uid": 464
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
