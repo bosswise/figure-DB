@@ -271,6 +271,21 @@
    "candidate_id": "303debb1c16d75cc",
    "first_seen_at": "2026-12-27T13:37:26.678346+00:00",
    "verdict": "new"
+  },
+  "https://apex-toys.com/product/apex-toys/apextoys-my2w8q12": {
+   "candidate_id": "3857256b8d1f81e2",
+   "first_seen_at": "2026-12-28T11:52:13.652218+00:00",
+   "verdict": "new"
+  },
+  "https://apex-toys.com/product/apex-toys/apextoys-my2w35ar": {
+   "candidate_id": "3519f52a5a2cc36d",
+   "first_seen_at": "2026-12-28T11:52:17.238783+00:00",
+   "verdict": "new"
+  },
+  "https://apex-toys.com/product/apex-toys/apextoys-my2w5cs4": {
+   "candidate_id": "3860688f6f7fc414",
+   "first_seen_at": "2026-12-28T11:52:19.695923+00:00",
+   "verdict": "new"
   }
  },
  "alter": {
