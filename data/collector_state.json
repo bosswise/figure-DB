@@ -632,6 +632,11 @@
    "candidate_id": "6fb18eb9d71af65d",
    "first_seen_at": "2026-12-22T09:09:49.054750+00:00",
    "verdict": "new"
+  },
+  "https://furyu-hm.com/products/tnl-ur3qei4j": {
+   "candidate_id": "5862913c8351d6fa",
+   "first_seen_at": "2026-12-28T02:56:20.459632+00:00",
+   "verdict": "new"
   }
  }
 }
