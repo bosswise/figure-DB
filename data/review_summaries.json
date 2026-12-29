@@ -1803,6 +1803,133 @@
    "status": "adopted",
    "total_reactions": 1,
    "uid": 464
+  },
+  {
+   "checked_at": "2026-12-29",
+   "complaints": [
+    "파티 안경 등 관련 소품이 더 있었으면 한다는 아쉬움",
+    "비슷한 피규어 대비 가격이 다소 높다는 의견"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 2369 봇치더락 고토히토리 승인욕구 몬스터 ver.",
+   "notes": "별점은 MyFigureCollection 평가 59건 9.2/10을 5점 만점으로 환산. 텍스트 경향은 구매 후기·커뮤니티 반응에서 확인된 것만 요약.",
+   "praise": [
+    "츠치노코(봇치노코) 미니 파츠가 하이라이트라는 반응",
+    "봇치의 과장된 표정과 카오스한 에너지를 잘 살렸다는 평가",
+    "다양한 봇치 버전이 나오는 것 자체를 반기는 반응"
+   ],
+   "rating_5": 4.6,
+   "rating_count": 59,
+   "rating_label": "4.60 / 5.00 (평가 59건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.6,
+     "count": 59,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2024-09",
+   "series": "봇치 더 락!",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-29",
+     "count": 59,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/gotou-hitori-nendoroid-2369"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 59,
+   "uid": 974
+  },
+  {
+   "checked_at": "2026-12-29",
+   "complaints": [
+    "특정 소품이 있었으면 한다는 아쉬움이 후기에 있음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 2003 체인소맨 하야카와아키",
+   "notes": "별점은 MyFigureCollection 평가 233건 9.0/10을 5점 만점으로 환산. 텍스트 경향은 구매 후기에서 확인된 것만 요약.",
+   "praise": [
+    "아키 특유의 분위기를 잘 살린 파츠 구성이 좋다는 구매 후기",
+    "귀엽게 잘 나왔다는 평가"
+   ],
+   "rating_5": 4.5,
+   "rating_count": 233,
+   "rating_label": "4.50 / 5.00 (평가 233건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.5,
+     "count": 233,
+     "rating": 9.0,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2023-06",
+   "series": "체인소 맨",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-29",
+     "count": 233,
+     "rating": 9.0,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/hayakawa-aki-nendoroid-2003"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 233,
+   "uid": 432
+  },
+  {
+   "checked_at": "2026-12-29",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1612 5등분의신부 나카노니노",
+   "notes": "별점은 MyFigureCollection 평가 196건 9.2/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 196건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.6,
+   "rating_count": 196,
+   "rating_label": "4.60 / 5.00 (평가 196건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.6,
+     "count": 196,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2021-12",
+   "series": "5등분의 신부",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-29",
+     "count": 196,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/nakano-nino-nendoroid-1612"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 196,
+   "uid": 1697
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
