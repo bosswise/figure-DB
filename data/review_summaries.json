@@ -1930,6 +1930,129 @@
    "status": "adopted",
    "total_reactions": 196,
    "uid": 1697
+  },
+  {
+   "checked_at": "2026-12-30",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1655 귀멸의칼날 코쵸우시노부",
+   "notes": "별점은 MyFigureCollection 평가 319건 9.3/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 319건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.65,
+   "rating_count": 319,
+   "rating_label": "4.65 / 5.00 (평가 319건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.65,
+     "count": 319,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2022-01",
+   "series": "귀멸의 칼날",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-30",
+     "count": 319,
+     "rating": 9.3,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/kochou-shinobu-nendoroid-1655"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 319,
+   "uid": 657
+  },
+  {
+   "checked_at": "2026-12-30",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 2205 주술회전 고죠사토루 주술고전 ver.",
+   "notes": "별점은 MyFigureCollection 평가 175건 9.4/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 175건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.7,
+   "rating_count": 175,
+   "rating_label": "4.70 / 5.00 (평가 175건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.7,
+     "count": 175,
+     "rating": 9.4,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2023-12",
+   "series": "주술회전",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-30",
+     "count": 175,
+     "rating": 9.4,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/gojou-satoru-nendoroid-2205"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 175,
+   "uid": 929
+  },
+  {
+   "checked_at": "2026-12-30",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 2206 주술회전 게토스구루 주술고전 ver.",
+   "notes": "별점은 MyFigureCollection 평가 100건 9.2/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 100건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.6,
+   "rating_count": 100,
+   "rating_label": "4.60 / 5.00 (평가 100건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.6,
+     "count": 100,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2023-12",
+   "series": "주술회전",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-30",
+     "count": 100,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/getou-suguru-nendoroid-2206"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 100,
+   "uid": 928
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
