@@ -662,6 +662,31 @@
    "candidate_id": "3b28f63f5b0812c4",
    "first_seen_at": "2026-12-29T04:42:51.680306+00:00",
    "verdict": "new"
+  },
+  "https://furyuprize.com/item/23077": {
+   "candidate_id": "22f97f6e77800fa8",
+   "first_seen_at": "2026-12-31T15:28:38.451709+00:00",
+   "verdict": "new"
+  },
+  "https://furyuprize.com/item/23078": {
+   "candidate_id": "0996bd02acb7395d",
+   "first_seen_at": "2026-12-31T15:28:41.204147+00:00",
+   "verdict": "new"
+  },
+  "https://furyuprize.com/item/22979": {
+   "candidate_id": "289d1f2ded51a7b2",
+   "first_seen_at": "2026-12-31T15:28:44.192435+00:00",
+   "verdict": "new"
+  },
+  "https://furyuprize.com/item/22983": {
+   "candidate_id": "99492a229135d68f",
+   "first_seen_at": "2026-12-31T15:28:47.268139+00:00",
+   "verdict": "new"
+  },
+  "https://furyuprize.com/item/23071": {
+   "candidate_id": "a9b14eb4d360b64d",
+   "first_seen_at": "2026-12-31T15:28:50.159906+00:00",
+   "verdict": "new"
   }
  }
 }
