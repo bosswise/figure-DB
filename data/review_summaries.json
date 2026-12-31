@@ -2053,6 +2053,129 @@
    "status": "adopted",
    "total_reactions": 100,
    "uid": 928
+  },
+  {
+   "checked_at": "2026-12-31",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1398 단간론파 에노시마준코",
+   "notes": "별점은 MyFigureCollection 평가 160건 9.4/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 160건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.7,
+   "rating_count": 160,
+   "rating_label": "4.70 / 5.00 (평가 160건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.7,
+     "count": 160,
+     "rating": 9.4,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2023-01",
+   "series": "단간론파",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-31",
+     "count": 160,
+     "rating": 9.4,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/enoshima-junko-monokuma-nendoroid-1398"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 160,
+   "uid": 770
+  },
+  {
+   "checked_at": "2026-12-31",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1194 귀멸의칼날 카마도네즈코",
+   "notes": "별점은 MyFigureCollection 평가 568건 9.1/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 568건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.55,
+   "rating_count": 568,
+   "rating_label": "4.55 / 5.00 (평가 568건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.55,
+     "count": 568,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2020-06",
+   "series": "귀멸의 칼날",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-31",
+     "count": 568,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/kamado-nezuko-nendoroid-1194"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 568,
+   "uid": 659
+  },
+  {
+   "checked_at": "2026-12-31",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1523 5등분의신부 나카노요츠바",
+   "notes": "별점은 MyFigureCollection 평가 135건 9.2/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 135건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.6,
+   "rating_count": 135,
+   "rating_label": "4.60 / 5.00 (평가 135건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.6,
+     "count": 135,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2021-06",
+   "series": "5등분의 신부",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2026-12-31",
+     "count": 135,
+     "rating": 9.2,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/nakano-yotsuba-nendoroid-1523"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 135,
+   "uid": 1809
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
