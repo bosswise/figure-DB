@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31",
+ "checked_at": "2027-01-01",
  "events": [
   {
    "address": "서울 마포구 양화로 188",
@@ -480,6 +480,28 @@
    "title": "카드캡터 사쿠라 클리어카드편 콜라보 카페",
    "type": "cafe",
    "venue": "카페 리스퐁 4F"
+  },
+  {
+   "address": null,
+   "area": "홍대",
+   "checked_at": "2027-01-01",
+   "city": "서울·부산·수원",
+   "end": "2027-01-17",
+   "id": "evt-2026-023",
+   "image": "https://cdn-pro-web-250-117.cdn-nhncommerce.com/animatete13_godomall_com/data/editor/board/event/3dbdcd773ba8f4caac5b6974318bdb78_150528.jpeg",
+   "image_credit": "애니메이트코리아 공식 이미지",
+   "note": "관련 상품 구매 30,000원당 코스터(전 12종) 랜덤 1장, 소진 시 종료",
+   "reservation": "none",
+   "series": [
+    "고스트 바둑왕"
+   ],
+   "source_name": "애니메이트코리아 공식",
+   "source_url": "https://www.animate-onlineshop.co.kr/board/view.php?bdId=event&sno=541",
+   "start": "2027-01-02",
+   "status": "published",
+   "title": "고스트 바둑왕 25주년 기념 페어 ~盤上絵巻~ by 스튜디오 피에로 스토어",
+   "type": "fair",
+   "venue": "애니메이트 홍대·잠실롯데·부산·수원점/온라인샵"
   }
  ],
  "note": "행사 캘린더 1단계 초기 데이터. 모든 행사에 공식 출처 링크와 마지막 확인일을 표시한다. 재고는 보장하지 않으며, 방문 전 공식 안내를 확인해야 한다."
