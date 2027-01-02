@@ -2299,6 +2299,119 @@
    "status": "adopted",
    "total_reactions": 94,
    "uid": 1628
+  },
+  {
+   "checked_at": "2027-01-02",
+   "complaints": [
+    "개별 텍스트 후기의 불만 경향은 이번 확인 범위에서 특정하지 못함"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 1317 크레용신짱 노하라신노스케",
+   "notes": "별점은 MyFigureCollection 평가 48건 9.1/10을 5점 만점으로 환산. 개별 텍스트 후기 경향은 출처를 특정해 확인하지 못해 수치 중심으로만 적음.",
+   "praise": [
+    "확인한 평가 집계에서 평가 48건 기준 높은 점수가 집계됨"
+   ],
+   "rating_5": 4.55,
+   "rating_count": 48,
+   "rating_label": "4.55 / 5.00 (평가 48건)",
+   "rating_sources": [
+    {
+     "converted_5": 4.55,
+     "count": 48,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)"
+    }
+   ],
+   "release_date": "2020-10",
+   "series": "크레용신짱",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2027-01-02",
+     "count": 48,
+     "rating": 9.1,
+     "rating_scale": 10,
+     "source": "MyFigureCollection 평가 (FigureMemo 집계 확인)",
+     "type": "rating",
+     "url": "https://figurememo.com/product/crayon-shin-chan-nohara-shinnosuke-shiro-nendoroid-1317"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 48,
+   "uid": 1186
+  },
+  {
+   "checked_at": "2027-01-02",
+   "complaints": [
+    "관절이 헐거워 파츠가 떨어지기 쉽고 포징이 어렵다는 지적이 반복됨",
+    "망토가 약하고 팔 움직임을 제한한다는 아쉬움이 있음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 390 진격의거인 리바이",
+   "notes": "실제 별점 집계를 특정해 확인하지 못해 점수 없이 텍스트 반응만 적음. 원문·닉네임은 가져오지 않음.",
+   "praise": [
+    "망토·제복·입체기동장치 디테일이 작은 크기에서도 잘 살아 있다는 평가가 확인됨",
+    "표정 파츠와 쌍검·회전 이펙트로 액션 장면을 재현하기 좋다는 반응이 있음"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2014-06",
+   "series": "진격의 거인",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2027-01-02",
+     "count": 1,
+     "source": "Shelf Life Figures 리뷰",
+     "type": "review",
+     "url": "https://shelflifefigures.com/2015/03/03/review-nendoroid-390-levi/"
+    },
+    {
+     "checked_at": "2027-01-02",
+     "count": 1,
+     "source": "Gundam Planet 구매 후기",
+     "type": "shop_review",
+     "url": "https://www.gundamplanet.com/collections/attack-on-titan/products/nendoroid-390-levi-attack-on-titan"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 2,
+   "uid": 688
+  },
+  {
+   "checked_at": "2027-01-02",
+   "complaints": [
+    "가동 범위는 넨도로이드 특성상 제한적이라는 언급이 있음"
+   ],
+   "manufacturer": "GOODSMILE",
+   "name": "넨도로이드 포켓몬스터 사토시&피카츄",
+   "notes": "실제 별점 집계를 특정해 확인하지 못해 점수 없이 텍스트 반응만 적음. 원문·닉네임은 가져오지 않음.",
+   "praise": [
+    "초기 애니 의상과 거꾸로 쓴 모자 등 원작을 이해한 구성이 좋다는 평가가 확인됨",
+    "피카츄 동봉과 전기 이펙트가 만족도를 높인다는 반응이 있음"
+   ],
+   "rating_5": null,
+   "rating_count": 0,
+   "rating_label": "별점 없음(텍스트 반응만)",
+   "rating_sources": [],
+   "release_date": "2017-12",
+   "series": "포켓몬스터",
+   "shipping_seller": [],
+   "sources": [
+    {
+     "checked_at": "2027-01-02",
+     "count": 1,
+     "source": "My Shiny Toy Robots 리뷰",
+     "type": "review",
+     "url": "https://www.myshinytoyrobots.com/2018/01/nendoroid-pokemon-satoshi-ash-pikachu.html"
+    }
+   ],
+   "status": "adopted",
+   "total_reactions": 1,
+   "uid": 2552
   }
  ],
  "policy": "후기 원문·사진·작성자 닉네임 미수집. 후기 수·별점 사실 수치와 우리 말 경향 요약, 출처 링크만. 별점은 실제 평점이 있는 출처만 평가 건수 가중평균해 5점 만점 소수점 둘째 자리로 환산. 별점 없는 항목은 null."
